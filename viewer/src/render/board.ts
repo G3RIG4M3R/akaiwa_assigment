@@ -1,7 +1,7 @@
 // Pure canvas rendering, kept free of React so it stays testable and fast.
 
 import type { Annotation, Replay } from '../episode/model';
-import { CRATER, ICE, ORE, TEAM_COLORS, TERRAIN_FILL, isDay } from '../episode/parse';
+import { CRATER, ICE, ORE, TEAM_PALETTES, TERRAIN_FILL, isDay } from '../episode/parse';
 
 export const BOARD_PX = 1024;
 
@@ -57,13 +57,14 @@ export function buildTerrainLayer(replay: Replay): HTMLCanvasElement {
 
 function drawAnnotations(
   ctx: CanvasRenderingContext2D, replay: Replay, step: number, ts: number,
+  colors: string[],
 ): void {
   const acts = replay.actions?.[step];
   if (!acts) return;
   for (const [agent, action] of Object.entries(acts)) {
     const notes: Annotation[] = action?.annotations ?? [];
     if (!notes.length) continue;
-    const color = TEAM_COLORS[parseInt(agent.split('_')[1], 10)] ?? '#ffffff';
+    const color = colors[parseInt(agent.split('_')[1], 10)] ?? '#ffffff';
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
     ctx.lineWidth = 2;
@@ -108,6 +109,7 @@ export function drawBoard(
   step: number,
   hoverTile: [number, number] | null,
   showAnnotations = true,
+  colors: string[] = TEAM_PALETTES.dark,
 ): void {
   const snap = replay.states[step];
   const n = replay.params.map_size;
@@ -115,7 +117,7 @@ export function drawBoard(
   ctx.drawImage(terrainLayer, 0, 0);
 
   for (const b of snap.buildings) {
-    const c = TEAM_COLORS[b.team];
+    const c = colors[b.team];
     const span = b.btype === 0 ? 2 : 1;
     const px = b.x * ts, py = b.y * ts, w = span * ts;
     ctx.fillStyle = c + '55';
@@ -134,7 +136,7 @@ export function drawBoard(
     const cx = (u.x + 0.5) * ts, cy = (u.y + 0.5) * ts;
     ctx.beginPath();
     ctx.arc(cx, cy, ts * 0.31, 0, 7);
-    ctx.fillStyle = TEAM_COLORS[u.team];
+    ctx.fillStyle = colors[u.team];
     ctx.fill();
     ctx.lineWidth = 2;
     ctx.strokeStyle = '#0d0d0d';
@@ -149,7 +151,7 @@ export function drawBoard(
     }
   }
 
-  if (showAnnotations) drawAnnotations(ctx, replay, step, ts);
+  if (showAnnotations) drawAnnotations(ctx, replay, step, ts, colors);
 
   if (!isDay(snap.step, replay.params)) {
     ctx.fillStyle = 'rgba(10, 10, 40, 0.28)';

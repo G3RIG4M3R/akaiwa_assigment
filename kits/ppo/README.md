@@ -1,12 +1,12 @@
 # PPO baseline
 
-Self-contained CleanRL-style PPO (torch + numpy, no RL framework) that
-learns Akaiwa against the scripted `RulesBot`. This is the phase-5 gate of
-[ARCHITECTURE.md](../../docs/ARCHITECTURE.md): if this can't learn on
-Colab-class compute, the game gets simpler, not the students' job harder.
+Self-contained PPO (torch + numpy, no RL framework) that learns Akaiwa
+against the scripted `RulesBot`. It doubles as the project's trainability
+benchmark: the game is kept simple enough that this baseline can learn on
+Colab-class compute.
 
 | file | role |
-|---|---|
+| --- | --- |
 | `wrappers.py` | `AkaiwaSoloEnv` - single-team gym-style view: PPO controls all rover slots (10 actions each), spawning scripted, build directions auto-resolved, shaped reward, RulesBot opponents |
 | `policy.py` | small CNN + 16 categorical heads + value head |
 | `train.py` | PPO loop, checkpoints `model.pt`, logs `log.csv` |

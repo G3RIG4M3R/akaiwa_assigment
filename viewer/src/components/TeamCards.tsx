@@ -1,10 +1,11 @@
-import { TEAM_COLORS } from '../episode/parse';
+import { TEAM_PALETTES } from '../episode/parse';
 import { useStore } from '../store';
 
 export function TeamCards() {
   const replay = useStore(s => s.replay)!;
   const step = useStore(s => s.step);
   const names = useStore(s => s.names);
+  const TEAM_COLORS = TEAM_PALETTES[useStore(s => s.theme)];
   const snap = replay.states[step];
 
   return (

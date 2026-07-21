@@ -6,8 +6,15 @@ export const TERRAIN_NAMES = ['plain', 'ice deposit', 'ore deposit', 'crater', '
 export const BTYPE_NAMES = ['habitat', 'solar array', 'greenhouse', 'atmosphere processor'];
 export const BTYPE_GLYPH = ['H', 'S', 'G', 'A'];
 
-// Categorical slots 1-4 of the validated dark-mode palette (all-pairs safe).
-export const TEAM_COLORS = ['#3987e5', '#d55181', '#c98500', '#008300'];
+// Validated categorical team palettes, all-pairs checked per mode against the
+// mars-tinted surfaces (dark #1d1614, light #f7f1ea). Sub-3:1 light entries
+// rely on the relief rule: marks are outlined and every color sits next to a
+// name label.
+export type Theme = 'dark' | 'light';
+export const TEAM_PALETTES: Record<Theme, string[]> = {
+  dark: ['#3987e5', '#d55181', '#c98500', '#008300'],
+  light: ['#2a78d6', '#e87ba4', '#eda100', '#008300'],
+};
 
 export const TERRAIN_FILL: Record<number, string> = {
   [PLAIN]: '#52362a',

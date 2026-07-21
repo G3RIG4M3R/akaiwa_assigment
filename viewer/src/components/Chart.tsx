@@ -3,7 +3,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 
-import { TEAM_COLORS } from '../episode/parse';
+import { TEAM_PALETTES } from '../episode/parse';
 import { useStore } from '../store';
 
 const CW = 306, CH = 150, ML = 36, MR = 10, MT = 8, MB = 20;
@@ -16,6 +16,7 @@ export function Chart() {
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<{ i: number; cx: number; cy: number } | null>(null);
   const dragging = useRef(false);
+  const TEAM_COLORS = TEAM_PALETTES[useStore(s => s.theme)];
 
   const { series, maxTp } = useMemo(() => {
     const series = replay.states[0].teams.map((_, ti) =>

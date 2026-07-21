@@ -8,6 +8,10 @@ generated grid. Built for the Collective Intelligence course; teams submit
 trained Python agents that face each other in a bracket tournament at the
 end of the semester.
 
+**Participating in the course? Start with the
+[student guide](docs/STUDENT_GUIDE.md)** - it covers everything from setup
+to a validated submission.
+
 **Play in the browser:** [replay viewer](https://tamastheactual.github.io/akaiwa/)
 (load the built-in demo match or demo tournament from the landing page).
 
@@ -21,7 +25,9 @@ map is a torus with fog of war, day/night cycles, and periodic dust storms.
 Several physics parameters are randomized per game and hidden, so strong
 agents estimate them in play. Win by completing terraforming (colonization),
 destroying all rival habitats (domination), or leading on terraform points
-at step 1024. Full rules: [docs/SPEC.md](docs/SPEC.md).
+at step 1024. The rules summary and full interface reference live in the
+[student guide](docs/STUDENT_GUIDE.md); the engine source
+([src/akaiwa/env.py](src/akaiwa/env.py)) is the ground truth.
 
 ## Why it is interesting to play (and to teach)
 
@@ -38,9 +44,7 @@ at step 1024. Full rules: [docs/SPEC.md](docs/SPEC.md).
 
 | path | contents |
 | --- | --- |
-| [docs/SPEC.md](docs/SPEC.md) | complete game rules |
 | [docs/STUDENT_GUIDE.md](docs/STUDENT_GUIDE.md) | participant walkthrough: setup to submission |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | engineering design and roadmap |
 | [src/akaiwa/](src/akaiwa/) | engine, match runner, tournament runner, CLI |
 | [kits/](kits/) | starter template, RL baseline, scripted opponent |
 | [viewer/](viewer/) | browser replay viewer (React + TypeScript) |

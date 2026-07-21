@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 
-import { TEAM_COLORS, isDay, victoryType } from '../episode/parse';
+import { TEAM_PALETTES, isDay, victoryType } from '../episode/parse';
 import { BOARD_PX, buildTerrainLayer, drawBoard } from '../render/board';
 import { useStore } from '../store';
 
@@ -12,13 +12,15 @@ export function Board() {
   const names = useStore(s => s.names);
   const setHover = useStore(s => s.setHover);
   const showAnnotations = useStore(s => s.showAnnotations);
+  const TEAM_COLORS = TEAM_PALETTES[useStore(s => s.theme)];
 
   const terrainLayer = useMemo(() => buildTerrainLayer(replay), [replay]);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d');
-    if (ctx) drawBoard(ctx, terrainLayer, replay, step, hoverTile, showAnnotations);
-  }, [terrainLayer, replay, step, hoverTile, showAnnotations]);
+    if (ctx) drawBoard(ctx, terrainLayer, replay, step, hoverTile,
+                       showAnnotations, TEAM_COLORS);
+  }, [terrainLayer, replay, step, hoverTile, showAnnotations, TEAM_COLORS]);
 
   const tileAt = (ev: React.MouseEvent): [number, number] | null => {
     const rect = canvasRef.current!.getBoundingClientRect();

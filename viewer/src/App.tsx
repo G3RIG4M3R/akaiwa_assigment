@@ -97,12 +97,24 @@ export default function App() {
           ].filter(Boolean).join(', ')}
         </div>
         <div className="spacer" />
-        {tournament && viewMode === 'single' && (
-          <button className="btn" onClick={() => setViewMode('grid')}>
-            ▦ grid view
+        {(replay || tournament) && (
+          <button className="btn" onClick={() => useStore.getState().goHome()}>
+            menu
           </button>
         )}
-        <label className="btn" htmlFor="file-input">Open replay…</label>
+        {tournament && viewMode === 'single' && (
+          <button className="btn" onClick={() => setViewMode('grid')}>
+            grid view
+          </button>
+        )}
+        <button
+          className="btn"
+          onClick={() => useStore.getState().setTheme(
+            useStore.getState().theme === 'dark' ? 'light' : 'dark')}
+        >
+          {useStore(s => s.theme) === 'dark' ? 'light mode' : 'dark mode'}
+        </button>
+        <label className="btn" htmlFor="file-input">Open replay</label>
         <input
           type="file" id="file-input" accept=".json" hidden
           onChange={ev => ev.target.files?.[0] && loadFile(ev.target.files[0])}

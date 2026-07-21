@@ -1,4 +1,4 @@
-import { BTYPE_NAMES, TEAM_COLORS, TERRAIN_NAMES } from '../episode/parse';
+import { BTYPE_NAMES, TEAM_PALETTES, TERRAIN_NAMES } from '../episode/parse';
 import { useStore } from '../store';
 
 export function Inspector() {
@@ -6,6 +6,7 @@ export function Inspector() {
   const step = useStore(s => s.step);
   const names = useStore(s => s.names);
   const hoverTile = useStore(s => s.hoverTile);
+  const TEAM_COLORS = TEAM_PALETTES[useStore(s => s.theme)];
 
   if (!hoverTile) return <div id="inspector" className="muted">hover the board</div>;
 

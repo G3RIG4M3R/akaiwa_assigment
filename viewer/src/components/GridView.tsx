@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { Replay, TournamentMatch } from '../episode/model';
-import { TEAM_COLORS, decompress, isAkaiwaReplay } from '../episode/parse';
+import { TEAM_PALETTES, decompress, isAkaiwaReplay } from '../episode/parse';
 import { BOARD_PX, buildTerrainLayer, drawBoard } from '../render/board';
 import { useStore } from '../store';
 
@@ -29,13 +29,15 @@ function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const step = useStore(s => s.step);
   const showAnnotations = useStore(s => s.showAnnotations);
+  const TEAM_COLORS = TEAM_PALETTES[useStore(s => s.theme)];
   const terrainLayer = useMemo(() => buildTerrainLayer(replay), [replay]);
   const local = Math.min(step, replay.states.length - 1);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d');
-    if (ctx) drawBoard(ctx, terrainLayer, replay, local, null, showAnnotations);
-  }, [terrainLayer, replay, local, showAnnotations]);
+    if (ctx) drawBoard(ctx, terrainLayer, replay, local, null,
+                       showAnnotations, TEAM_COLORS);
+  }, [terrainLayer, replay, local, showAnnotations, TEAM_COLORS]);
 
   const snap = replay.states[local];
   const finished = snap.done && local === replay.states.length - 1;
@@ -122,16 +124,23 @@ export function GridView() {
           {tournament.champion && round === lastRound
             && <span className="champion">, {tournament.champion} takes the red rock</span>}
         </h2>
+        <span className="muted stage-indicator">
+          stage {round + 1} of {tournament.rounds.length}
+        </span>
         <div className="spacer" />
         {hidden.size > 0 && (
           <button className="btn" onClick={() => setHidden(new Set())}>
             show hidden ({hidden.size})
           </button>
         )}
-        <button className="btn" disabled={round <= 0}
-          onClick={() => setGridStage(round - 1)}>◀ prev stage</button>
-        <button className="btn" disabled={round >= lastRound}
-          onClick={() => setGridStage(round + 1)}>next stage ▶</button>
+        {round > 0 && (
+          <button className="btn"
+            onClick={() => setGridStage(round - 1)}>◀ prev stage</button>
+        )}
+        {round < lastRound && (
+          <button className="btn"
+            onClick={() => setGridStage(round + 1)}>next stage ▶</button>
+        )}
       </div>
       <div className="grid-cells" data-count={shown.length}>
         {matches.map(m => hidden.has(m.id) ? null : (

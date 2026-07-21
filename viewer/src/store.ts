@@ -2,6 +2,16 @@ import { create } from 'zustand';
 
 import type { Replay, Tournament } from './episode/model';
 import { decompress, isAkaiwaReplay, teamNames } from './episode/parse';
+import type { Theme } from './episode/parse';
+
+function initialTheme(): Theme {
+  const fromUrl = new URLSearchParams(location.search).get('theme');
+  if (fromUrl === 'light' || fromUrl === 'dark') return fromUrl;
+  const saved = localStorage.getItem('akaiwa-theme');
+  if (saved === 'light' || saved === 'dark') return saved;
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches
+    ? 'light' : 'dark';
+}
 
 interface ViewerState {
   replay: Replay | null;
@@ -17,8 +27,11 @@ interface ViewerState {
   viewMode: 'single' | 'grid';
   gridStage: number;
   clockMax: number; // grid-view clock bound (longest replay on screen)
+  theme: Theme;
 
   load: (data: unknown, sourceName: string) => void;
+  setTheme: (t: Theme) => void;
+  goHome: () => void;
   seek: (step: number) => void;
   setPlaying: (on: boolean) => void;
   setSpeed: (s: number) => void;
@@ -45,6 +58,18 @@ export const useStore = create<ViewerState>((set, get) => ({
   viewMode: 'single',
   gridStage: 0,
   clockMax: 0,
+  theme: initialTheme(),
+
+  setTheme: theme => {
+    localStorage.setItem('akaiwa-theme', theme);
+    document.documentElement.dataset.theme = theme;
+    set({ theme });
+  },
+
+  goHome: () => set({
+    replay: null, tournament: null, tournamentUrl: null,
+    loadedReplayName: null, playing: false, step: 0, viewMode: 'single',
+  }),
 
   load: (data, sourceName) => {
     if (!isAkaiwaReplay(data)) {

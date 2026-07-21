@@ -16,3 +16,7 @@ dist/
 .idea/
 .DS_Store
 *.tsbuildinfo
+
+# instructor-only design docs (kept local, not published)
+docs/SPEC.md
+docs/ARCHITECTURE.md

@@ -47,7 +47,9 @@ that outcome.
 
 ## 2. Understand the game
 
-The authoritative rules live in [SPEC.md](SPEC.md). The short version:
+The rules, in short (the engine source,
+[src/akaiwa/env.py](../src/akaiwa/env.py), is the authoritative version -
+it is a few hundred lines of readable numpy):
 
 - 2-4 teams on a 32x32 grid that wraps around (a torus). Fog of war: you see
   only what your rovers and buildings can see.
