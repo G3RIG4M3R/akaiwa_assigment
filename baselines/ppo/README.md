@@ -7,7 +7,7 @@ Colab-class compute, the game gets simpler, not the students' job harder.
 
 | file | role |
 |---|---|
-| `wrappers.py` | `AkaiwaSoloEnv` — single-team gym-style view: PPO controls all rover slots (10 actions each), spawning scripted, build directions auto-resolved, shaped reward, RulesBot opponents |
+| `wrappers.py` | `AkaiwaSoloEnv` - single-team gym-style view: PPO controls all rover slots (10 actions each), spawning scripted, build directions auto-resolved, shaped reward, RulesBot opponents |
 | `policy.py` | small CNN + 16 categorical heads + value head |
 | `train.py` | PPO loop, checkpoints `model.pt`, logs `log.csv` |
 | `evaluate.py` | greedy win-rate vs RulesBot on fresh seeds |

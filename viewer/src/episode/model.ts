@@ -43,15 +43,63 @@ export interface Snapshot {
   done: boolean;
 }
 
+export interface Annotation {
+  t: 'line' | 'circle' | 'mark' | 'text';
+  x?: number; y?: number; r?: number; s?: string;
+  x1?: number; y1?: number; x2?: number; y2?: number;
+}
+
+export interface AgentAction {
+  units?: Record<string, number[]>; // slot -> [type, dx, dy], noops omitted
+  spawn?: number[];                 // building slots that spawned
+  annotations?: Annotation[];
+}
+
+/** Delta entry: only what changed vs the previous step. */
+export interface StateDelta {
+  step: number;
+  storm_active?: boolean;
+  winner?: number | null;
+  done?: boolean;
+  units?: { added?: ReplayUnit[]; removed?: number[]; changed?: Partial<ReplayUnit>[] };
+  buildings?: { added?: ReplayBuilding[]; removed?: number[]; changed?: Partial<ReplayBuilding>[] };
+  teams?: (Partial<ReplayTeam> & { team: number })[];
+}
+
 export interface Replay {
   version: string;
   engine: string;
+  format?: 'full' | 'delta';
   num_teams: number;
   params: Record<string, number>;
   revealed_params: Record<string, number>;
   terrain: number[][]; // indexed [x][y]
-  states: Snapshot[];
-  actions: unknown[];
+  states: Snapshot[]; // decompressed at load time if format === 'delta'
+  actions: Record<string, AgentAction>[];
   teams_meta?: { agent: string; name: string; path?: string }[];
   result?: { seed?: number; [k: string]: unknown };
+}
+
+export interface TournamentGame {
+  seed: number;
+  replay: string;
+  winner: string | null;
+  steps: number;
+}
+
+export interface TournamentMatch {
+  id: string;
+  p1: string;
+  p2: string | null;
+  games: TournamentGame[];
+  score: [number, number];
+  winner: string | null;
+}
+
+export interface Tournament {
+  name: string;
+  map_seeds: number[];
+  players: string[];
+  rounds: TournamentMatch[][];
+  champion: string | null;
 }

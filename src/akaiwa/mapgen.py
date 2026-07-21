@@ -40,7 +40,7 @@ def _blur(a: np.ndarray, passes: int = 2) -> np.ndarray:
 
 def _sym_noise(rng: np.random.Generator, n: int) -> np.ndarray:
     # elementwise max over the four rotations: exactly rotation-invariant
-    # (averaging is not — float addition order differs per cell)
+    # (averaging is not - float addition order differs per cell)
     a = _blur(rng.random((n, n)))
     return np.maximum(np.maximum(a, np.rot90(a, 1)),
                       np.maximum(np.rot90(a, 2), np.rot90(a, 3)))

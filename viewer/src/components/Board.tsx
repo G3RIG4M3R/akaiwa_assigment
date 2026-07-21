@@ -11,13 +11,14 @@ export function Board() {
   const hoverTile = useStore(s => s.hoverTile);
   const names = useStore(s => s.names);
   const setHover = useStore(s => s.setHover);
+  const showAnnotations = useStore(s => s.showAnnotations);
 
   const terrainLayer = useMemo(() => buildTerrainLayer(replay), [replay]);
 
   useEffect(() => {
     const ctx = canvasRef.current?.getContext('2d');
-    if (ctx) drawBoard(ctx, terrainLayer, replay, step, hoverTile);
-  }, [terrainLayer, replay, step, hoverTile]);
+    if (ctx) drawBoard(ctx, terrainLayer, replay, step, hoverTile, showAnnotations);
+  }, [terrainLayer, replay, step, hoverTile, showAnnotations]);
 
   const tileAt = (ev: React.MouseEvent): [number, number] | null => {
     const rect = canvasRef.current!.getBoundingClientRect();
@@ -51,8 +52,8 @@ export function Board() {
           style={{ '--winner-color': snap.winner !== null ? TEAM_COLORS[snap.winner] : undefined } as React.CSSProperties}
         >
           {snap.winner === null
-            ? 'Draw — everyone lost the red rock'
-            : `🏆 ${names[snap.winner]} — ${victoryType(snap, replay.params)}`}
+            ? 'Draw: everyone lost the red rock'
+            : `${names[snap.winner]}: ${victoryType(snap, replay.params)}`}
         </div>
       )}
     </div>

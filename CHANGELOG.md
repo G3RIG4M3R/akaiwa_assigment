@@ -1,0 +1,41 @@
+# Changelog
+
+Rule changes that affect agents get a version bump and a note here.
+The engine version is `akaiwa.__version__` / `pyproject.toml`; replays embed
+the version they were recorded with. `v0.1.0` will be tagged when the SPEC
+freezes for the semester (roadmap phase 7) - until then everything below is
+pre-release and may change without a bump.
+
+## [Unreleased]
+
+### Added
+
+- Engine: 32×32 4-fold-symmetric maps, fog of war, day/night + global dust
+  storms, mining/refining, three terraforming stages, beams, colonization /
+  domination / timeout endings, 10 hidden randomized parameters with a
+  revealed whitelist.
+- `RulesBot` scripted sparring bot (`akaiwa.bots`).
+- Stdio match runner + `akaiwa` CLI (best-of-N with seat rotation), Python
+  starter kit, per-step 3 s soft limit + 60 s overage bank.
+- `akaiwa bracket`: single-elimination tournament over a folder of kit
+  folders/zips; best-of-3 on three different map seeds per pairing;
+  live-updating `tournament.json`.
+- Replay viewer (React/TS/Vite): board, scrubber, TP chart, tile inspector,
+  bracket strip, watch-party grid with shared clock + stage progression.
+- Debug annotation channel: agents return `annotations` (line / circle /
+  mark / text); sanitized, capped, rendered in team color.
+- Delta-compressed replays (~4-5x smaller); `akaiwa.replay.load_replay`
+  transparently decompresses.
+- PPO baseline + Colab notebook + submission kit template.
+
+### Balance
+
+- Habitat RTG 2→8 energy/step, solar efficiency 3/4/5, start energy 150,
+  `tp_per_habitat = 1` trickle (stage 2 was unreachable without it).
+
+### Fixed
+
+- Team energy could go negative via simultaneous move overdraft; movement now
+  reserves energy per team in unit-id order.
+- Map symmetry broke under floating-point rotation averaging; symmetrized
+  noise now uses an order-independent max.

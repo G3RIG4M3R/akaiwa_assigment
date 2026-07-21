@@ -1,4 +1,4 @@
-"""Obs/action JSON <-> numpy conversion — DO NOT EDIT.
+"""Obs/action JSON <-> numpy conversion - DO NOT EDIT.
 
 (Local copy so your submission is self-contained; mirrors akaiwa.kit.)
 """

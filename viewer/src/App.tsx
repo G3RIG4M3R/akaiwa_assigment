@@ -1,16 +1,21 @@
 import { useEffect } from 'react';
 
 import { Board } from './components/Board';
+import { Bracket } from './components/Bracket';
 import { Chart } from './components/Chart';
 import { Controls } from './components/Controls';
 import { Inspector } from './components/Inspector';
 import { Legend } from './components/Legend';
+import { PartyView } from './components/PartyView';
 import { TeamCards } from './components/TeamCards';
 import { useStore } from './store';
 
 export default function App() {
   const replay = useStore(s => s.replay);
+  const tournament = useStore(s => s.tournament);
+  const viewMode = useStore(s => s.viewMode);
   const load = useStore(s => s.load);
+  const setViewMode = useStore(s => s.setViewMode);
 
   // ?replay=<url>[&step=<n>] auto-load (e.g. ?replay=demo.json when deployed)
   useEffect(() => {
@@ -26,6 +31,20 @@ export default function App() {
       })
       .catch(e => console.error('failed to fetch replay:', e));
   }, [load]);
+
+  // ?tournament=<url> - bracket + watch-party grid, live-updating
+  useEffect(() => {
+    const url = new URLSearchParams(location.search).get('tournament');
+    if (!url) return;
+    fetch(url, { cache: 'no-store' })
+      .then(r => r.json())
+      .then(t => {
+        const s = useStore.getState();
+        s.setTournament(t, url);
+        s.setViewMode('party');
+      })
+      .catch(e => console.error('failed to fetch tournament:', e));
+  }, []);
 
   const loadFile = (file: File) =>
     file.text().then(t => load(JSON.parse(t), file.name));
@@ -56,10 +75,15 @@ export default function App() {
       <header>
         <h1>赤岩 <span className="latin">AKAIWA</span></h1>
         <div id="match-info" className="muted">
-          {replay && `${replay.num_teams} teams · ${replay.states.length - 1} steps`}
-          {seed !== undefined && ` · seed ${seed}`}
+          {replay && `${replay.num_teams} teams, ${replay.states.length - 1} steps`}
+          {seed !== undefined && `, seed ${seed}`}
         </div>
         <div className="spacer" />
+        {tournament && viewMode === 'single' && (
+          <button className="btn" onClick={() => setViewMode('party')}>
+            ▦ party view
+          </button>
+        )}
         <label className="btn" htmlFor="file-input">Open replay…</label>
         <input
           type="file" id="file-input" accept=".json" hidden
@@ -67,7 +91,9 @@ export default function App() {
         />
       </header>
 
-      {replay ? (
+      {tournament && viewMode === 'party' ? (
+        <PartyView />
+      ) : replay ? (
         <main id="app">
           <Board />
           <aside id="sidebar">
@@ -95,6 +121,7 @@ export default function App() {
           <p>
             Drop a replay JSON here, use <em>Open replay…</em>,<br />
             or serve with <code>?replay=path/to/replay.json</code>
+            {' '}/ <code>?tournament=path/to/tournament.json</code>
           </p>
           <p className="muted">
             Generate one: <code>akaiwa botA/main.py botB/main.py -o replays/game</code>
@@ -102,7 +129,8 @@ export default function App() {
         </div>
       )}
 
-      {replay && <Controls />}
+      {tournament && <Bracket />}
+      {(replay || (tournament && viewMode === 'party')) && <Controls />}
     </>
   );
 }

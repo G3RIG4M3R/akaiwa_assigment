@@ -1,7 +1,7 @@
 # Akaiwa viewer
 
 Watch replays in the browser. React 18 + TypeScript + Vite + zustand with a
-Canvas 2D board, built for Akaiwa's full-state-snapshot replays — no
+Canvas 2D board, built for Akaiwa's full-state-snapshot replays - no
 re-simulation layer.
 
 ## Use
@@ -14,8 +14,8 @@ npm run build      # static site in dist/
 
 Open the page and drop any replay JSON on it, or deep-link:
 
-- `?replay=<url>` — auto-load a replay (a bundled demo lives at `?replay=demo.json`)
-- `&step=<n>` — start scrubbed to a step
+- `?replay=<url>` - auto-load a replay (a bundled demo lives at `?replay=demo.json`)
+- `&step=<n>` - start scrubbed to a step
 
 Controls: Space play/pause · ←/→ step (Shift = ×10) · Home/End · click or
 drag the TP chart to seek · hover the board for the tile inspector.

@@ -1,4 +1,4 @@
-"""Project Akaiwa (赤岩) — Mars-colonization MARL competition environment."""
+"""Project Akaiwa (赤岩) - Mars-colonization MARL competition environment."""
 
 from .env import AkaiwaEnv
 from .params import EnvParams, sample_params, revealed_dict

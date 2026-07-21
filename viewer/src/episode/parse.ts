@@ -1,4 +1,4 @@
-import type { Replay, Snapshot } from './model';
+import type { Replay, Snapshot, StateDelta } from './model';
 
 export const PLAIN = 0, ICE = 1, ORE = 2, CRATER = 3, DUST = 4;
 
@@ -21,6 +21,43 @@ export function isAkaiwaReplay(data: unknown): data is Replay {
   const d = data as Replay;
   return !!d && d.engine === 'akaiwa' && Array.isArray(d.states)
     && Array.isArray(d.terrain);
+}
+
+function applyDelta(prev: Snapshot, d: StateDelta): Snapshot {
+  const cur: Snapshot = {
+    step: d.step,
+    storm_active: d.storm_active ?? prev.storm_active,
+    winner: d.winner !== undefined ? d.winner : prev.winner,
+    done: d.done ?? prev.done,
+    units: prev.units.map(u => ({ ...u })),
+    buildings: prev.buildings.map(b => ({ ...b })),
+    teams: prev.teams.map(t => ({ ...t })),
+  };
+  if (d.units) {
+    const removed = new Set(d.units.removed ?? []);
+    const byId = new Map(cur.units.filter(u => !removed.has(u.uid)).map(u => [u.uid, u]));
+    for (const ch of d.units.changed ?? []) Object.assign(byId.get(ch.uid!)!, ch);
+    for (const a of d.units.added ?? []) byId.set(a.uid, { ...a });
+    cur.units = [...byId.values()];
+  }
+  if (d.buildings) {
+    const removed = new Set(d.buildings.removed ?? []);
+    const byId = new Map(cur.buildings.filter(b => !removed.has(b.bid)).map(b => [b.bid, b]));
+    for (const ch of d.buildings.changed ?? []) Object.assign(byId.get(ch.bid!)!, ch);
+    for (const a of d.buildings.added ?? []) byId.set(a.bid, { ...a });
+    cur.buildings = [...byId.values()];
+  }
+  for (const ch of d.teams ?? []) Object.assign(cur.teams[ch.team], ch);
+  return cur;
+}
+
+/** Delta replays are expanded to full snapshots once, at load time. */
+export function decompress(replay: Replay): Replay {
+  if (replay.format !== 'delta') return replay;
+  const states: Snapshot[] = [replay.states[0]];
+  const deltas = replay.states as unknown as StateDelta[];
+  for (let i = 1; i < deltas.length; i++) states.push(applyDelta(states[i - 1], deltas[i]));
+  return { ...replay, states, format: 'full' };
 }
 
 export function teamNames(replay: Replay): string[] {

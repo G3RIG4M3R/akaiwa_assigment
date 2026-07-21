@@ -2,7 +2,7 @@
 
 AkaiwaSoloEnv: you are player_0; every opponent is a scripted RulesBot.
 The policy controls all rover slots each step (MultiDiscrete). Spawning is
-scripted (macro), build *directions* are auto-resolved — the policy decides
+scripted (macro), build *directions* are auto-resolved - the policy decides
 WHAT to do, the wrapper handles the fiddly geometry:
 
   per-slot actions (10):

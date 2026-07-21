@@ -23,13 +23,13 @@ export function Inspector() {
       {buildings.map(b => (
         <div key={b.bid}>
           <span className="dot" style={{ background: TEAM_COLORS[b.team] }} />
-          {names[b.team]} {BTYPE_NAMES[b.btype]} · {b.hp} hp
+          {names[b.team]} {BTYPE_NAMES[b.btype]}, {b.hp} hp
         </div>
       ))}
       {units.map(u => (
         <div key={u.uid}>
           <span className="dot" style={{ background: TEAM_COLORS[u.team] }} />
-          {names[u.team]} rover #{u.slot} · {u.hp} hp · {u.ice} ice, {u.ore} ore
+          {names[u.team]} rover #{u.slot}, {u.hp} hp, {u.ice} ice, {u.ore} ore
         </div>
       ))}
     </div>

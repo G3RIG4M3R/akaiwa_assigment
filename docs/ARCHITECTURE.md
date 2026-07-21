@@ -1,7 +1,7 @@
-# Project Akaiwa — Engineering Plan (draft v0.1)
+# Project Akaiwa - Engineering Plan (draft v0.1)
 
 Core split: a fast in-process engine for training, a language-agnostic stdio
-protocol for competition, and a static web viewer for replays — sized for a
+protocol for competition, and a static web viewer for replays - sized for a
 two-person build (instructor + Claude) and Colab-class student compute.
 
 ## Repo layout (monorepo)
@@ -21,11 +21,11 @@ akaiwa/
 ├── src/akaiwa/runner/        # match runner + CLI (`akaiwa` cmd)
 │   ├── bot_process.py        # async subprocess, stdio JSON, overage timer
 │   ├── episode.py            # best-of-N with seat rotation
-│   └── tournament/           # matchmaking + TrueSkill (openskill), leaderboard export
+│   └── tournament.py         # bracket runner (`akaiwa bracket`), Canvas zips
 ├── kits/python/starter/      # student starter kit (self-contained)
 │   ├── main.py               # do-not-edit stdio loop
 │   ├── kit.py                # obs JSON -> numpy helpers
-│   └── agent.py              # Agent.act(obs, remaining_overage) — the edit surface
+│   └── agent.py              # Agent.act(obs, remaining_overage) - the edit surface
 ├── src/akaiwa/bots/          # scripted sparring bots (not submittable)
 ├── baselines/
 │   └── ppo/                  # CleanRL-style PPO self-play, Colab notebook
@@ -36,7 +36,7 @@ akaiwa/
 ## Key decisions (and why)
 
 1. **Engine: pure Python + numpy, PettingZoo `ParallelEnv`** (not JAX).
-   Students train on Colab in-process — `import akaiwa`, no stdio during training.
+   Students train on Colab in-process - `import akaiwa`, no stdio during training.
    JAX would give 100× rollouts but neither of us wants to write crafting logic in
    `lax.scan`, and students must be able to read the rules in the source.
    Target: >2,000 env-steps/s single-core at 32×32 (profile early; vectorize board
@@ -68,7 +68,7 @@ akaiwa/
 | 3 | Runner + kit: stdio protocol, timeouts, best-of-3 rotation | `akaiwa a/main.py b/main.py -o r.json` works | ✅ |
 | 4 | Replay viewer + GitHub Pages deploy | watchable game in browser | ✅ |
 | 5 | PPO baseline + Colab notebook + student docs | PPO beats rules_bot after ≤2 h Colab training | code ✅, gate run pending |
-| 6 | Tournament CLI + TrueSkill + leaderboard | dry-run ladder with 4 seeded bots | |
+| 6 | Tournament CLI + TrueSkill + leaderboard | dry-run ladder with 4 seeded bots | bracket + party view ✅, TrueSkill ladder pending |
 | 7 | Balance passes from self-play data; freeze SPEC | version-tagged release for students | |
 
 Phase 5 is the go/no-go gate: **if PPO can't learn on Colab, cut mechanics**
@@ -78,7 +78,7 @@ budget by simplifying everything around it.
 
 ## Balancing levers (expect to tune)
 
-- TP thresholds (200/600) vs 400-step matches — colonization should land ~step
-  300–380 for two competent bots, not before 200.
-- Beam energy cost — domination rush should be viable, not dominant.
-- Starter resources — first rover-build decision should matter by step ~20.
+- TP thresholds (200/600) vs 400-step matches - colonization should land ~step
+  300-380 for two competent bots, not before 200.
+- Beam energy cost - domination rush should be viable, not dominant.
+- Starter resources - first rover-build decision should matter by step ~20.

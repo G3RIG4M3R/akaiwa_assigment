@@ -42,4 +42,5 @@ def obs_from_json(obs: dict) -> dict:
 
 
 def actions_to_json(actions: dict) -> dict:
-    return {k: np.asarray(v).tolist() for k, v in actions.items()}
+    return {k: (v if k == "annotations" else np.asarray(v).tolist())
+            for k, v in actions.items()}

@@ -3,14 +3,16 @@ import { useEffect } from 'react';
 import { useStore } from '../store';
 
 export function Controls() {
-  const replay = useStore(s => s.replay)!;
+  const replay = useStore(s => s.replay);
+  const viewMode = useStore(s => s.viewMode);
+  const clockMax = useStore(s => s.clockMax);
   const step = useStore(s => s.step);
   const playing = useStore(s => s.playing);
   const speed = useStore(s => s.speed);
   const seek = useStore(s => s.seek);
   const setPlaying = useStore(s => s.setPlaying);
   const setSpeed = useStore(s => s.setSpeed);
-  const last = replay.states.length - 1;
+  const last = viewMode === 'party' ? clockMax : replay ? replay.states.length - 1 : 0;
 
   // playback loop
   useEffect(() => {
@@ -40,8 +42,8 @@ export function Controls() {
       const s = useStore.getState();
       const jump = ev.shiftKey ? 10 : 1;
       if (ev.code === 'Space') { ev.preventDefault(); s.setPlaying(!s.playing); }
-      else if (ev.key === 'ArrowLeft') s.seek(s.step - jump);
-      else if (ev.key === 'ArrowRight') s.seek(s.step + jump);
+      else if (ev.key === 'ArrowLeft' && !s.playing) s.seek(s.step - jump);
+      else if (ev.key === 'ArrowRight' && !s.playing) s.seek(s.step + jump);
       else if (ev.key === 'Home') s.seek(0);
       else if (ev.key === 'End') s.seek(Infinity);
     };
@@ -52,11 +54,13 @@ export function Controls() {
   return (
     <footer id="controls">
       <button title="to start (Home)" onClick={() => seek(0)}>⏮</button>
-      <button title="step back (←)" onClick={() => seek(step - 1)}>⇤</button>
+      <button title="step back (←), pause first" disabled={playing}
+        onClick={() => seek(step - 1)}>⇤</button>
       <button title="play/pause (Space)" onClick={() => setPlaying(!playing)}>
         {playing ? '⏸' : '▶'}
       </button>
-      <button title="step forward (→)" onClick={() => seek(step + 1)}>⇥</button>
+      <button title="step forward (→), pause first" disabled={playing}
+        onClick={() => seek(step + 1)}>⇥</button>
       <button title="to end (End)" onClick={() => seek(Infinity)}>⏭</button>
       <input
         type="range" id="scrubber" min={0} max={last} step={1} value={step}

@@ -1,4 +1,4 @@
-"""Your agent. Replace the logic in act() — this template just mines whatever
+"""Your agent. Replace the logic in act() - this template just mines whatever
 it is standing on, wanders, hauls home when full, and spawns rovers.
 
 Observation cheat sheet (n = num_teams, U = max_units, B = max_buildings):
@@ -20,9 +20,15 @@ Actions: {"units": (U,3) int [action_type, dx, dy], "spawn": (B,) 0/1}
   action types: 0 noop, 1 north(y-1), 2 east(x+1), 3 south(y+1), 4 west(x-1),
   5 mine, 6 transfer (needs an own habitat tile within distance 1),
   7 beam(dx,dy), 8/9/10/11 build solar/greenhouse/habitat/atmo at (dx,dy)
+
+Debug annotations: also return "annotations": [kit.line(...), kit.circle(...),
+kit.mark(...), kit.text(...)] - the viewer draws them in your team color on
+the step you issued them. Use them to see what your policy is thinking.
 """
 
 import numpy as np
+
+import kit
 
 ICE, ORE = 1, 2
 NOOP, N, E, S, W, MINE, TRANSFER = 0, 1, 2, 3, 4, 5, 6
@@ -72,4 +78,10 @@ class Agent:
                         and obs["buildings_stat"][me][i][0] == 0):
                     spawn[i] = 1
                     break
-        return {"units": units, "spawn": spawn}
+
+        annotations = []
+        if hab_tiles:  # example: label home base in the viewer
+            hx, hy = hab_tiles[0]
+            annotations.append(kit.circle(hx + 0.5, hy + 0.5, 2))
+            annotations.append(kit.text(hx + 0.5, hy - 1.2, "home"))
+        return {"units": units, "spawn": spawn, "annotations": annotations}

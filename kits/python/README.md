@@ -1,6 +1,6 @@
 # Python kit
 
-Copy `starter/` and edit `agent.py` — that file is your whole submission
+Copy `starter/` and edit `agent.py` - that file is your whole submission
 surface. `main.py` and `kit.py` are the protocol glue; don't touch them.
 
 ## Run a match locally
@@ -11,7 +11,7 @@ akaiwa my_bot/main.py kits/python/rules/main.py --seed 42 -o replays/game
 ```
 
 `kits/python/rules/` is the built-in scripted opponent (not submittable).
-2–4 bots per match; best-of-3 with seat rotation by default.
+2-4 bots per match; best-of-3 with seat rotation by default.
 
 ## Protocol (what main.py handles for you)
 
@@ -33,6 +33,31 @@ You have 3 seconds per step; overruns drain a 60-second per-match bank, after
 which your bot is frozen (plays noops). Print debug info to **stderr**, never
 stdout.
 
-Train however you like — `from akaiwa import AkaiwaEnv` gives you the exact
-engine in-process (fast, no JSON) — then load your policy inside `agent.py`.
+You have 3 seconds per step; overruns drain a 60-second per-match bank, after
+which your bot is frozen (plays noops). Print debug info to **stderr**, never
+stdout.
+
+## Debug annotations
+
+Return an extra `"annotations"` list to draw on the viewer in your team
+color - invaluable for debugging what your policy is doing:
+
+```python
+import kit
+return {"units": units, "spawn": spawn,
+        "annotations": [kit.line(x, y, tx, ty), kit.text(x, y - 1, "target")]}
+```
+
+`kit.line / circle / mark / text`, max 64 per step. Purely cosmetic - the
+engine ignores them.
+
+## Submitting (Canvas)
+
+Zip your kit folder - `main.py` at the top level (or one folder deep) - and
+name it `teamname.zip`. The tournament runner unzips and discovers kits
+automatically. Your zip must contain everything it needs besides `akaiwa`,
+`numpy`, and `torch` (weights files included).
+
+Train however you like - `from akaiwa import AkaiwaEnv` gives you the exact
+engine in-process (fast, no JSON) - then load your policy inside `agent.py`.
 Remember: several physics parameters are hidden and randomized per game.

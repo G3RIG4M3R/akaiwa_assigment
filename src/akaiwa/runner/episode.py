@@ -1,7 +1,7 @@
 """Match and game (best-of-N series) orchestration.
 
 A *game* is best-of-N matches on the SAME map and hidden parameters (same
-seed), with bots rotating seats between matches — the SPEC's fairness fix
+seed), with bots rotating seats between matches - the SPEC's fairness fix
 for 3-player games, and what makes in-game parameter inference pay off.
 """
 

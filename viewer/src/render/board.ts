@@ -1,6 +1,6 @@
 // Pure canvas rendering, kept free of React so it stays testable and fast.
 
-import type { Replay } from '../episode/model';
+import type { Annotation, Replay } from '../episode/model';
 import { CRATER, ICE, ORE, TEAM_COLORS, TERRAIN_FILL, isDay } from '../episode/parse';
 
 export const BOARD_PX = 1024;
@@ -55,12 +55,59 @@ export function buildTerrainLayer(replay: Replay): HTMLCanvasElement {
   return cv;
 }
 
+function drawAnnotations(
+  ctx: CanvasRenderingContext2D, replay: Replay, step: number, ts: number,
+): void {
+  const acts = replay.actions?.[step];
+  if (!acts) return;
+  for (const [agent, action] of Object.entries(acts)) {
+    const notes: Annotation[] = action?.annotations ?? [];
+    if (!notes.length) continue;
+    const color = TEAM_COLORS[parseInt(agent.split('_')[1], 10)] ?? '#ffffff';
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    for (const a of notes) {
+      if (a.t === 'line') {
+        ctx.beginPath();
+        ctx.moveTo((a.x1! + 0.5) * ts, (a.y1! + 0.5) * ts);
+        ctx.lineTo((a.x2! + 0.5) * ts, (a.y2! + 0.5) * ts);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc((a.x2! + 0.5) * ts, (a.y2! + 0.5) * ts, 3, 0, 7);
+        ctx.fill();
+      } else if (a.t === 'circle') {
+        ctx.beginPath();
+        ctx.arc((a.x! + 0.5) * ts, (a.y! + 0.5) * ts, (a.r ?? 1) * ts, 0, 7);
+        ctx.stroke();
+      } else if (a.t === 'mark') {
+        const cx = (a.x! + 0.5) * ts, cy = (a.y! + 0.5) * ts, s = ts * 0.3;
+        ctx.beginPath();
+        ctx.moveTo(cx - s, cy - s); ctx.lineTo(cx + s, cy + s);
+        ctx.moveTo(cx - s, cy + s); ctx.lineTo(cx + s, cy - s);
+        ctx.stroke();
+      } else if (a.t === 'text' && a.s) {
+        ctx.font = `600 13px system-ui`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+        ctx.lineWidth = 3;
+        ctx.strokeText(a.s, (a.x! + 0.5) * ts, (a.y! + 0.5) * ts);
+        ctx.fillText(a.s, (a.x! + 0.5) * ts, (a.y! + 0.5) * ts);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+      }
+    }
+  }
+}
+
 export function drawBoard(
   ctx: CanvasRenderingContext2D,
   terrainLayer: HTMLCanvasElement,
   replay: Replay,
   step: number,
   hoverTile: [number, number] | null,
+  showAnnotations = true,
 ): void {
   const snap = replay.states[step];
   const n = replay.params.map_size;
@@ -101,6 +148,8 @@ export function drawBoard(
       ctx.stroke();
     }
   }
+
+  if (showAnnotations) drawAnnotations(ctx, replay, step, ts);
 
   if (!isDay(snap.step, replay.params)) {
     ctx.fillStyle = 'rgba(10, 10, 40, 0.28)';

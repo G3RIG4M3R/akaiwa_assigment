@@ -1,7 +1,7 @@
 """Game parameters: fixed constants, hidden randomized parameters, and the
 whitelist of parameters revealed to agents.
 
-All numeric values are v0.1 placeholders pending self-play balancing — see
+All numeric values are v0.1 placeholders pending self-play balancing - see
 docs/SPEC.md "Balancing levers".
 """
 

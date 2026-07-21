@@ -1,7 +1,11 @@
-"""The `akaiwa` command: run matches between bot entrypoints.
+"""The `akaiwa` command.
 
+Match mode:
     akaiwa kits/python/starter/main.py kits/python/rules/main.py \
         --seed 42 --best-of 3 -o replays/game
+
+Bracket tournament mode (Canvas zips or kit folders):
+    akaiwa bracket submissions/ -o party/ --seeds 3 --seed 42
 """
 
 from __future__ import annotations
@@ -9,11 +13,48 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import sys
 
-from .episode import run_game
+
+def bracket_main(argv):
+    from .tournament import run_bracket
+
+    ap = argparse.ArgumentParser(
+        prog="akaiwa bracket",
+        description="Single-elimination watch-party bracket. Each pairing is "
+                    "a best-of-N on N different map seeds, seats swapping.")
+    ap.add_argument("submissions", help="dir of kit folders and/or Canvas zips")
+    ap.add_argument("-o", "--out", required=True,
+                    help="output dir (tournament.json + replays)")
+    ap.add_argument("--seeds", type=int, default=3,
+                    help="games per pairing, each on its own map seed (default 3)")
+    ap.add_argument("--seed", type=int, default=42, help="tournament seed")
+    ap.add_argument("--play-all", action="store_true",
+                    help="play every game even after the pairing is decided")
+    ap.add_argument("--soft-limit", type=float, default=3.0)
+    ap.add_argument("--overage", type=float, default=60.0)
+    args = ap.parse_args(argv)
+
+    t = asyncio.run(run_bracket(
+        args.submissions, args.out, num_seeds=args.seeds, seed=args.seed,
+        play_all=args.play_all, soft_limit=args.soft_limit,
+        overage=args.overage, log_dir=f"{args.out}/logs"))
+    for r, matches in enumerate(t["rounds"]):
+        for m in matches:
+            print(f"round {r}: {m['p1']} vs {m['p2'] or '(bye)'} "
+                  f"-> {m['winner']} ({m['score'][0]}-{m['score'][1]})")
+    print(f"\nchampion: {t['champion']}")
+    print(f"bracket + replays: {args.out}/  (open the viewer with "
+          f"?tournament=.../tournament.json)")
 
 
 def main(argv=None):
+    from .episode import run_game
+
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "bracket":
+        return bracket_main(argv[1:])
     ap = argparse.ArgumentParser(
         prog="akaiwa",
         description="Project Akaiwa match runner (2-4 bots, best-of-N series)")

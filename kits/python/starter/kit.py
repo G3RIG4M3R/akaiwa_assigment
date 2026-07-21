@@ -1,4 +1,4 @@
-"""Obs/action JSON <-> numpy conversion — DO NOT EDIT.
+"""Obs/action JSON <-> numpy conversion - DO NOT EDIT.
 
 (Local copy so your submission is self-contained; mirrors akaiwa.kit.)
 """
@@ -20,4 +20,25 @@ def obs_from_json(obs):
 
 
 def actions_to_json(actions):
-    return {k: np.asarray(v).tolist() for k, v in actions.items()}
+    return {k: (v if k == "annotations" else np.asarray(v).tolist())
+            for k, v in actions.items()}
+
+
+# ---- debug annotations -----------------------------------------------------
+# Add an "annotations" list to the dict you return from Agent.act; the viewer
+# draws them in your team color on the step you issued them. Max 64 per step.
+
+def line(x1, y1, x2, y2):
+    return {"t": "line", "x1": x1, "y1": y1, "x2": x2, "y2": y2}
+
+
+def circle(x, y, r=1):
+    return {"t": "circle", "x": x, "y": y, "r": r}
+
+
+def mark(x, y):
+    return {"t": "mark", "x": x, "y": y}
+
+
+def text(x, y, s):
+    return {"t": "text", "x": x, "y": y, "s": str(s)}

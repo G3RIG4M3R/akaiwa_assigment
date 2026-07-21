@@ -86,7 +86,7 @@ class GameState:
     done: bool = False
 
     # fixed-slot indices, shape (num_teams, max_units) / (num_teams, max_buildings),
-    # holding uid/bid or -1 — this is what keeps agent action indexing stable
+    # holding uid/bid or -1 - this is what keeps agent action indexing stable
     unit_slots: np.ndarray | None = None
     building_slots: np.ndarray | None = None
 

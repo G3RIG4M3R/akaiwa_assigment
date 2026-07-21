@@ -1,7 +1,7 @@
 # Project Akaiwa (赤岩)
 
 A multi-agent reinforcement learning competition for the Collective Intelligence
-course: 2–4 teams race to colonize Mars on a partially observable 2D grid.
+course: 2-4 teams race to colonize Mars on a partially observable 2D grid.
 Students submit trained Python agents; the semester ends with a watch-party
 tournament.
 
@@ -42,8 +42,34 @@ physics parameters are randomized per game and hidden, so agents must infer them
 in play. Win by completing terraforming (colonization), destroying all rival
 habitats (domination), or leading on terraform points at step 400.
 
+## Tournament (watch party)
+
+Students zip their kit folder (`main.py` at the top level or one folder deep,
+zip named `teamname.zip`) and upload it to Canvas. Download all submissions
+into one folder, then:
+
+```bash
+akaiwa bracket submissions/ -o viewer/dist/party --seed 42
+cd viewer && npm run preview
+# open http://localhost:4173/?tournament=party/tournament.json
+```
+
+Single-elimination bracket; every pairing is a **best-of-3 on three different
+map seeds** with seats swapping. The runner rewrites `tournament.json` after
+each game, so the viewer's bracket and watch-party grid update live - you can
+start the preview before the bracket finishes. Party mode shows every game of
+the current stage at once on a shared clock: click a board to zoom in, hide
+tiles for absent students, and hit *next stage ▶* as the bracket narrows.
+
+## Debug annotations
+
+Agents can return an `annotations` list with their actions (see
+`kits/python/starter/kit.py`: `line`, `circle`, `mark`, `text`); the viewer
+draws them in the team's color on the step they were issued. Great for seeing
+what a policy is "thinking".
+
 ## Status
 
-Engine core (v0.1) — rules, map generation, fog of war, replays. Runner,
+Engine core (v0.1) - rules, map generation, fog of war, replays. Runner,
 starter kit, RL baseline, and the web viewer are on the roadmap in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

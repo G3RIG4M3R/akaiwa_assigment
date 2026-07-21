@@ -1,4 +1,4 @@
-// TP over time — one line per team, single y-axis, crosshair + tooltip,
+// TP over time - one line per team, single y-axis, crosshair + tooltip,
 // click/drag seeks the playback (chart doubles as a timeline).
 
 import { useMemo, useRef, useState } from 'react';

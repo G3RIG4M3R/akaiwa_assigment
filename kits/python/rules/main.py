@@ -1,4 +1,4 @@
-"""RulesBot as a stdio kit — the built-in scripted opponent, runnable via
+"""RulesBot as a stdio kit - the built-in scripted opponent, runnable via
 `akaiwa your_bot/main.py kits/python/rules/main.py`. Requires the akaiwa
 package (not a submission template; students: start from kits/python/starter)."""
 

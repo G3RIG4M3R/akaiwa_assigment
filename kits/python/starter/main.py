@@ -1,4 +1,4 @@
-"""Stdio driver — DO NOT EDIT. Put your strategy in agent.py.
+"""Stdio driver - DO NOT EDIT. Put your strategy in agent.py.
 
 Reads one JSON message per step from stdin, calls Agent.act, prints one JSON
 action line to stdout. Anything you print to stderr shows up in the runner's

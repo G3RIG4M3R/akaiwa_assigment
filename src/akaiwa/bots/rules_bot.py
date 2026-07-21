@@ -1,4 +1,4 @@
-"""Scripted sparring bot. NOT submittable in the competition — it exists to
+"""Scripted sparring bot. NOT submittable in the competition - it exists to
 validate game balance, give students an opponent, and gate the RL baseline
 (ARCHITECTURE.md phase 5: PPO must beat this).
 
