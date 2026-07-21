@@ -1,5 +1,5 @@
 """Game parameters: fixed constants, hidden randomized parameters, and the
-whitelist of parameters revealed to agents (Lux S3 pattern).
+whitelist of parameters revealed to agents.
 
 All numeric values are v0.1 placeholders pending self-play balancing — see
 docs/SPEC.md "Balancing levers".
@@ -93,7 +93,7 @@ class EnvParams:
         return step % self.cycle_length() < self.day_length
 
 
-# Sampling ranges for the hidden parameters (S3 env_params_ranges pattern).
+# Sampling ranges for the hidden parameters (one draw per game).
 HIDDEN_PARAM_RANGES: dict[str, list] = {
     "move_cost": [1, 2, 3],
     "sensor_range": [2, 3, 4],

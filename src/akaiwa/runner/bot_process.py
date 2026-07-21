@@ -1,6 +1,6 @@
 """One agent subprocess speaking newline-delimited JSON over stdio.
 
-Timing follows the Lux convention: `soft_limit` seconds per step are free;
+Timing: `soft_limit` seconds per step are free;
 anything beyond drains a per-match overage bank. An empty bank, a dead
 process, or repeated garbage output freezes the bot (it plays noops from
 then on) — the match itself always continues.

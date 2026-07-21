@@ -2,7 +2,7 @@
 
 A *game* is best-of-N matches on the SAME map and hidden parameters (same
 seed), with bots rotating seats between matches — the SPEC's fairness fix
-for 3-player games and the S3-style adaptation hook.
+for 3-player games, and what makes in-game parameter inference pay off.
 """
 
 from __future__ import annotations

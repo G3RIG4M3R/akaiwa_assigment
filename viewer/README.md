@@ -1,8 +1,8 @@
 # Akaiwa viewer
 
-Watch replays in the browser. Same stack as Lux AI's lux-eye (React 18 +
-TypeScript + Vite + zustand, Canvas 2D board), but built for Akaiwa's
-full-state-snapshot replays — no re-simulation layer.
+Watch replays in the browser. React 18 + TypeScript + Vite + zustand with a
+Canvas 2D board, built for Akaiwa's full-state-snapshot replays — no
+re-simulation layer.
 
 ## Use
 

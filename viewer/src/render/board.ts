@@ -1,4 +1,4 @@
-// Pure canvas rendering (no React) — the lux-eye Board.tsx pattern.
+// Pure canvas rendering, kept free of React so it stays testable and fast.
 
 import type { Replay } from '../episode/model';
 import { CRATER, ICE, ORE, TEAM_COLORS, TERRAIN_FILL, isDay } from '../episode/parse';

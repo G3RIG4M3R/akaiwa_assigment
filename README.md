@@ -3,7 +3,7 @@
 A multi-agent reinforcement learning competition for the Collective Intelligence
 course: 2–4 teams race to colonize Mars on a partially observable 2D grid.
 Students submit trained Python agents; the semester ends with a watch-party
-tournament. Inspired by [Lux AI](https://github.com/Lux-AI-Challenge) S1–S3.
+tournament.
 
 - **Rules:** [docs/SPEC.md](docs/SPEC.md)
 - **Engineering plan / roadmap:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)

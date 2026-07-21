@@ -1,5 +1,5 @@
 """Replay recording: full JSON snapshots per step (v0.1 — delta compression
-comes with the viewer phase). The file is what the forked lux-eye will parse."""
+planned). The file is what the web viewer parses."""
 
 from __future__ import annotations
 
