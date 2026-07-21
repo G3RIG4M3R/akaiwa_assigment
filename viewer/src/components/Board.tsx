@@ -1,3 +1,4 @@
+import { Moon, Wind } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
 
 import { TEAM_PALETTES, isDay, victoryType } from '../episode/parse';
@@ -45,8 +46,10 @@ export function Board() {
         onMouseLeave={() => setHover(null)}
       />
       <div id="board-badges">
-        {!day && <span className="badge">☾ night</span>}
-        {snap.storm_active && <span className="badge storm">⌁ dust storm</span>}
+        {!day && <span className="badge"><Moon size={12} /> night</span>}
+        {snap.storm_active && (
+          <span className="badge storm"><Wind size={12} /> dust storm</span>
+        )}
       </div>
       {atEnd && snap.done && (
         <div

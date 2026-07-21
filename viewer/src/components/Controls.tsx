@@ -1,3 +1,6 @@
+import {
+  ChevronLeft, ChevronRight, Pause, Play, SkipBack, SkipForward,
+} from 'lucide-react';
 import { useEffect } from 'react';
 
 import { useStore } from '../store';
@@ -53,15 +56,23 @@ export function Controls() {
 
   return (
     <footer id="controls">
-      <button title="to start (Home)" onClick={() => seek(0)}>⏮</button>
+      <button title="to start (Home)" onClick={() => seek(0)}>
+        <SkipBack size={15} />
+      </button>
       <button title="step back (←), pause first" disabled={playing}
-        onClick={() => seek(step - 1)}>⇤</button>
+        onClick={() => seek(step - 1)}>
+        <ChevronLeft size={15} />
+      </button>
       <button title="play/pause (Space)" onClick={() => setPlaying(!playing)}>
-        {playing ? '⏸' : '▶'}
+        {playing ? <Pause size={15} /> : <Play size={15} />}
       </button>
       <button title="step forward (→), pause first" disabled={playing}
-        onClick={() => seek(step + 1)}>⇥</button>
-      <button title="to end (End)" onClick={() => seek(Infinity)}>⏭</button>
+        onClick={() => seek(step + 1)}>
+        <ChevronRight size={15} />
+      </button>
+      <button title="to end (End)" onClick={() => seek(Infinity)}>
+        <SkipForward size={15} />
+      </button>
       <input
         type="range" id="scrubber" min={0} max={last} step={1} value={step}
         onChange={ev => seek(+ev.target.value)}

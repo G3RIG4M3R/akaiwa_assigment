@@ -1,3 +1,7 @@
+import {
+  Film, FolderOpen, LayoutGrid, Map, Moon, Search, Settings2, Sun, Swords,
+  TrendingUp,
+} from 'lucide-react';
 import { useEffect } from 'react';
 
 import { Board } from './components/Board';
@@ -87,7 +91,10 @@ export default function App() {
   return (
     <>
       <header>
-        <h1>赤岩 <span className="latin">AKAIWA</span></h1>
+        <button className="brand" title="back to start"
+          onClick={() => useStore.getState().goHome()}>
+          <h1>赤岩 <span className="latin">AKAIWA</span></h1>
+        </button>
         <div id="match-info" className="muted">
           {replay && viewMode === 'single' && [
             useStore.getState().loadedReplayName,
@@ -97,24 +104,25 @@ export default function App() {
           ].filter(Boolean).join(', ')}
         </div>
         <div className="spacer" />
-        {(replay || tournament) && (
-          <button className="btn" onClick={() => useStore.getState().goHome()}>
-            menu
-          </button>
-        )}
         {tournament && viewMode === 'single' && (
           <button className="btn" onClick={() => setViewMode('grid')}>
-            grid view
+            <LayoutGrid size={14} /> grid view
           </button>
         )}
         <button
-          className="btn"
+          className="btn icon-btn"
+          aria-label="toggle color theme"
+          title={useStore(s => s.theme) === 'dark'
+            ? 'switch to light mode' : 'switch to dark mode'}
           onClick={() => useStore.getState().setTheme(
             useStore.getState().theme === 'dark' ? 'light' : 'dark')}
         >
-          {useStore(s => s.theme) === 'dark' ? 'light mode' : 'dark mode'}
+          {useStore(s => s.theme) === 'dark'
+            ? <Sun size={16} /> : <Moon size={16} />}
         </button>
-        <label className="btn" htmlFor="file-input">Open replay</label>
+        <label className="btn" htmlFor="file-input">
+          <FolderOpen size={14} /> Open replay
+        </label>
         <input
           type="file" id="file-input" accept=".json" hidden
           onChange={ev => ev.target.files?.[0] && loadFile(ev.target.files[0])}
@@ -129,33 +137,41 @@ export default function App() {
           <aside id="sidebar">
             <TeamCards />
             <section className="panel">
-              <h2>Terraform points</h2>
+              <h2><TrendingUp size={12} /> Terraform points</h2>
               <Chart />
             </section>
             <section className="panel">
-              <h2>Tile inspector</h2>
+              <h2><Search size={12} /> Tile inspector</h2>
               <Inspector />
             </section>
             <details className="panel">
-              <summary>Game parameters <span className="muted">(spoilers: includes hidden)</span></summary>
+              <summary>
+                <Settings2 size={12} /> Game parameters{' '}
+                <span className="muted">(spoilers: includes hidden)</span>
+              </summary>
               <pre id="params">{JSON.stringify(replay.params, null, 1)}</pre>
             </details>
             <section className="panel">
-              <h2>Legend</h2>
+              <h2><Map size={12} /> Legend</h2>
               <Legend />
             </section>
           </aside>
         </main>
       ) : (
         <div id="drop-hint">
+          <div className="mars-logo" aria-hidden="true" />
           <h2>Akaiwa replay viewer</h2>
           <p>
             Drop a replay JSON anywhere, use <em>Open replay…</em>, or link with{' '}
             <code>?replay=&lt;url&gt;</code> / <code>?tournament=&lt;url&gt;</code>
           </p>
           <div className="demo-buttons">
-            <button className="btn" onClick={loadDemoReplay}>View a demo match</button>
-            <button className="btn" onClick={loadDemoTournament}>View a demo tournament</button>
+            <button className="btn" onClick={loadDemoReplay}>
+              <Film size={14} /> View a demo match
+            </button>
+            <button className="btn" onClick={loadDemoTournament}>
+              <Swords size={14} /> View a demo tournament
+            </button>
           </div>
           <p className="muted">
             Generate your own: <code>akaiwa botA/main.py botB/main.py -o replays/game</code>

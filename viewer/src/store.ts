@@ -28,9 +28,11 @@ interface ViewerState {
   gridStage: number;
   clockMax: number; // grid-view clock bound (longest replay on screen)
   theme: Theme;
+  revealResults: boolean; // bracket scores/winners are spoilers until toggled
 
   load: (data: unknown, sourceName: string) => void;
   setTheme: (t: Theme) => void;
+  setRevealResults: (on: boolean) => void;
   goHome: () => void;
   seek: (step: number) => void;
   setPlaying: (on: boolean) => void;
@@ -59,10 +61,16 @@ export const useStore = create<ViewerState>((set, get) => ({
   gridStage: 0,
   clockMax: 0,
   theme: initialTheme(),
+  revealResults: false,
+
+  setRevealResults: revealResults => set({ revealResults }),
 
   setTheme: theme => {
     localStorage.setItem('akaiwa-theme', theme);
-    document.documentElement.dataset.theme = theme;
+    const root = document.documentElement;
+    root.classList.add('theming');       // enables the color crossfade
+    root.dataset.theme = theme;
+    window.setTimeout(() => root.classList.remove('theming'), 450);
     set({ theme });
   },
 

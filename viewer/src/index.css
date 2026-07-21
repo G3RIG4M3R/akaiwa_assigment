@@ -38,7 +38,24 @@ body {
   color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* theme switch: brief crossfade of every painted color (class is added by
+   setTheme and removed ~450ms later, so hover states stay snappy) */
+:root.theming, :root.theming *, :root.theming *::before, :root.theming *::after {
+  transition: background-color 0.4s ease, color 0.4s ease,
+    border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease,
+    box-shadow 0.4s ease !important;
+}
+
+button, .btn, select, input[type="range"] {
+  transition: color 0.15s ease, background-color 0.15s ease,
+    border-color 0.15s ease, opacity 0.15s ease, transform 0.06s ease;
+}
+button:active:not(:disabled), .btn:active { transform: translateY(1px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button svg, .btn svg, label.btn svg { vertical-align: -2px; }
 #root { display: flex; flex-direction: column; }
 .muted { color: var(--muted); }
 .mono { font-variant-numeric: tabular-nums; }
@@ -54,22 +71,36 @@ body {
 
 header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--border);
 }
+.brand {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.brand:hover { background: var(--surface); }
 header h1 { font-size: 18px; margin: 0; color: var(--accent); }
 header h1 .latin { color: var(--ink); font-weight: 600; letter-spacing: 0.18em; }
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 6px 12px;
   cursor: pointer;
   color: var(--ink-2);
+  font-size: 13px;
 }
 .btn:hover { color: var(--ink); border-color: var(--muted); }
+.icon-btn { padding: 6px 8px; }
 
 main {
   flex: 1;
@@ -125,8 +156,12 @@ main {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 .panel h2, .panel summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -134,6 +169,8 @@ main {
   margin: 0 0 8px;
   cursor: default;
 }
+.panel summary { display: block; }
+.panel h2 svg { flex-shrink: 0; }
 details.panel summary { cursor: pointer; margin: 0; }
 details.panel[open] summary { margin-bottom: 8px; }
 #params { font-size: 11px; color: var(--ink-2); overflow-x: auto; margin: 0; }
@@ -214,6 +251,14 @@ details.panel[open] summary { margin-bottom: 8px; }
   line-height: 1.8;
 }
 #drop-hint h2 { font-size: 22px; margin: 0 0 4px; }
+.mars-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e2703a 0%, #b3401f 45%, #6e2410 100%);
+  box-shadow: 0 4px 24px rgba(193, 68, 14, 0.35);
+  margin-bottom: 14px;
+}
 #drop-hint code {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -233,12 +278,31 @@ body.dragover #root { outline: 2px dashed var(--accent); outline-offset: -8px; }
   overflow-x: auto;
 }
 #bracket h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
   margin: 0 0 6px;
 }
+#bracket .reveal-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+#bracket .reveal-toggle:hover { color: var(--ink); border-color: var(--muted); }
 #bracket .champion { color: var(--accent); text-transform: none; letter-spacing: 0; }
 #bracket .rounds { display: flex; gap: 22px; align-items: stretch; }
 #bracket .round { display: flex; flex-direction: column; gap: 6px; min-width: 168px; }

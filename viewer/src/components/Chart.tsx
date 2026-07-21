@@ -62,13 +62,15 @@ export function Chart() {
         {[0, Math.floor((steps - 1) / 2), steps - 1].map(i => (
           <text key={i} className="tick" x={xs(i)} y={CH - 6} textAnchor="middle">{i}</text>
         ))}
+        {/* lines reveal with playback so the outcome is not spoiled at step 0 */}
         {series.map((vals, ti) => (
           <polyline
             key={ti}
             fill="none"
             stroke={TEAM_COLORS[ti]}
             strokeWidth={2}
-            points={vals.map((v, i) => `${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(' ')}
+            points={vals.slice(0, step + 1)
+              .map((v, i) => `${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(' ')}
           />
         ))}
         <line className="axis" x1={xs(step)} x2={xs(step)} y1={MT} y2={CH - MB} />
@@ -79,12 +81,13 @@ export function Chart() {
       {hover && (
         <div id="chart-tip" style={{ left: hover.cx + 12, top: hover.cy - 10 }}>
           <b>step {hover.i}</b>
-          {series.map((vals, ti) => (
+          {hover.i <= step && series.map((vals, ti) => (
             <div key={ti}>
               <span className="dot" style={{ background: TEAM_COLORS[ti] }} />
               {names[ti]}: {vals[hover.i]}
             </div>
           ))}
+          {hover.i > step && <div className="muted">click to jump ahead</div>}
         </div>
       )}
     </div>

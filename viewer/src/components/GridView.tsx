@@ -3,6 +3,7 @@
 // hide tiles for absent students; "next stage" advances as the bracket
 // narrows.
 
+import { ChevronLeft, ChevronRight, Eye, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { Replay, TournamentMatch } from '../episode/model';
@@ -58,6 +59,7 @@ function GridTile({ match, base }: { match: TournamentMatch; base: string }) {
   const [game, setGame] = useState(0);
   const [replay, setReplay] = useState<Replay | null>(null);
   const load = useStore(s => s.load);
+  const reveal = useStore(s => s.revealResults);
   const g = match.games[Math.min(game, match.games.length - 1)];
 
   useEffect(() => {
@@ -71,7 +73,9 @@ function GridTile({ match, base }: { match: TournamentMatch; base: string }) {
     <div className="grid-tile">
       <div className="tile-head">
         <span className="p1">{match.p1}</span>
-        <span className="vs">{match.score[0]}-{match.score[1]}</span>
+        <span className="vs">
+          {reveal ? `${match.score[0]}-${match.score[1]}` : 'vs'}
+        </span>
         <span className="p2">{match.p2}</span>
         <span className="tile-games">
           {match.games.map((_, i) => (
@@ -121,7 +125,8 @@ export function GridView() {
         <h2>
           {round === lastRound && matches.length <= 1 ? 'Final' : `Stage ${round + 1}`}
           <span className="muted"> ({shown.length} game{shown.length === 1 ? '' : 's'})</span>
-          {tournament.champion && round === lastRound
+          {useStore(s => s.revealResults) && tournament.champion
+            && round === lastRound
             && <span className="champion">, {tournament.champion} takes the red rock</span>}
         </h2>
         <span className="muted stage-indicator">
@@ -130,23 +135,27 @@ export function GridView() {
         <div className="spacer" />
         {hidden.size > 0 && (
           <button className="btn" onClick={() => setHidden(new Set())}>
-            show hidden ({hidden.size})
+            <Eye size={14} /> show hidden ({hidden.size})
           </button>
         )}
         {round > 0 && (
-          <button className="btn"
-            onClick={() => setGridStage(round - 1)}>◀ prev stage</button>
+          <button className="btn" onClick={() => setGridStage(round - 1)}>
+            <ChevronLeft size={14} /> prev stage
+          </button>
         )}
         {round < lastRound && (
-          <button className="btn"
-            onClick={() => setGridStage(round + 1)}>next stage ▶</button>
+          <button className="btn" onClick={() => setGridStage(round + 1)}>
+            next stage <ChevronRight size={14} />
+          </button>
         )}
       </div>
       <div className="grid-cells" data-count={shown.length}>
         {matches.map(m => hidden.has(m.id) ? null : (
           <div key={m.id} className="grid-cell">
             <button className="tile-hide" title="hide (student absent)"
-              onClick={() => setHidden(new Set([...hidden, m.id]))}>×</button>
+              onClick={() => setHidden(new Set([...hidden, m.id]))}>
+              <X size={14} />
+            </button>
             <GridTile match={m} base={base} />
           </div>
         ))}
