@@ -75,6 +75,9 @@ async def run_match(bot_paths: list[str], names: list[str], seed: int,
         "teams": [{"stage": t.stage, "tp": t.tp, "alive": t.alive}
                   for t in st.teams],
         "frozen": {b.agent: b.freeze_reason for b in bots if b.frozen},
+        "timing": {b.agent: {"max_step_s": round(b.max_step_time, 3),
+                             "overage_left_s": round(b.overage_left, 1)}
+                   for b in bots},
     }
     if out:
         env.replay["result"] = result

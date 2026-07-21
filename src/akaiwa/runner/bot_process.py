@@ -27,6 +27,8 @@ class BotProcess:
         self.overage_left = overage
         self.frozen = False
         self.freeze_reason: str | None = None
+        self.max_step_time = 0.0
+        self.steps_answered = 0
         self._errors = 0
         self.log_path = Path(log_dir) / f"{agent}.log" if log_dir else None
         if self.log_path:
@@ -79,6 +81,8 @@ class BotProcess:
                 self.proc.stdout.readline(),
                 timeout=self.soft_limit + self.overage_left)
             elapsed = time.monotonic() - t0
+            self.max_step_time = max(self.max_step_time, elapsed)
+            self.steps_answered += 1
             if elapsed > self.soft_limit:
                 self.overage_left -= elapsed - self.soft_limit
                 if self.overage_left <= 0:

@@ -27,6 +27,11 @@ pre-release and may change without a bump.
 - Delta-compressed replays (~4-5x smaller); `akaiwa.replay.load_replay`
   transparently decompresses.
 - PPO baseline + Colab notebook + submission kit template.
+- `akaiwa validate` submission checker (structure, protocol, both seats,
+  timing) and an eval Docker image (`Dockerfile`) so students test against
+  the exact tournament environment.
+- Sample tournament bundled with the viewer
+  (`?tournament=party-demo/tournament.json`).
 
 ### Balance
 

@@ -1,0 +1,100 @@
+{
+ "name": "subs",
+ "seed": 9,
+ "map_seeds": [
+  286817,
+  114359,
+  603148
+ ],
+ "players": [
+  "dave",
+  "alice",
+  "carol",
+  "bob"
+ ],
+ "rounds": [
+  [
+   {
+    "id": "r0m0",
+    "p1": "dave",
+    "p2": "alice",
+    "games": [
+     {
+      "seed": 286817,
+      "replay": "r0m0_g0.json",
+      "winner": "dave",
+      "steps": 400,
+      "frozen": {}
+     },
+     {
+      "seed": 114359,
+      "replay": "r0m0_g1.json",
+      "winner": "dave",
+      "steps": 361,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     2,
+     0
+    ],
+    "winner": "dave"
+   },
+   {
+    "id": "r0m1",
+    "p1": "carol",
+    "p2": "bob",
+    "games": [
+     {
+      "seed": 286817,
+      "replay": "r0m1_g0.json",
+      "winner": "bob",
+      "steps": 400,
+      "frozen": {}
+     },
+     {
+      "seed": 114359,
+      "replay": "r0m1_g1.json",
+      "winner": "bob",
+      "steps": 400,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "bob"
+   }
+  ],
+  [
+   {
+    "id": "r1m0",
+    "p1": "dave",
+    "p2": "bob",
+    "games": [
+     {
+      "seed": 286817,
+      "replay": "r1m0_g0.json",
+      "winner": "dave",
+      "steps": 400,
+      "frozen": {}
+     },
+     {
+      "seed": 114359,
+      "replay": "r1m0_g1.json",
+      "winner": "dave",
+      "steps": 361,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     2,
+     0
+    ],
+    "winner": "dave"
+   }
+  ]
+ ],
+ "champion": "dave"
+}

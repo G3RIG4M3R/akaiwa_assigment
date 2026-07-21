@@ -61,6 +61,26 @@ start the preview before the bracket finishes. Party mode shows every game of
 the current stage at once on a shared clock: click a board to zoom in, hide
 tiles for absent students, and hit *next stage ▶* as the bracket narrows.
 
+A sample tournament ships with the viewer: open it with
+`?tournament=party-demo/tournament.json` (works on the deployed page too).
+
+## Submission validation (Docker)
+
+The eval image is the source of truth for "does my bot run":
+
+```bash
+docker build -t akaiwa-eval .
+docker run --rm -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
+    akaiwa-eval validate /sub.zip
+```
+
+`akaiwa validate` checks the zip structure, boots the bot in both seats,
+enforces the step time limits, and confirms it issues real actions; exit code
+0 means ready to submit. Without Docker, `akaiwa validate teamname.zip` works
+anywhere the package is installed, but the image is what tournament day uses
+(memory/CPU limits come from the `docker run` flags). The bracket itself can
+run in the same image; see the comments in the [Dockerfile](Dockerfile).
+
 ## Debug annotations
 
 Agents can return an `annotations` list with their actions (see

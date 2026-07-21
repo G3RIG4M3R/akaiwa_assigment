@@ -1,0 +1,8 @@
+reference/
+viewer/
+replays/
+baselines/
+tests/
+.git/
+**/__pycache__/
+*.egg-info/

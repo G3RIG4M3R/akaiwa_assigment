@@ -48,6 +48,21 @@ def bracket_main(argv):
           f"?tournament=.../tournament.json)")
 
 
+def validate_main(argv):
+    from .validate import validate
+
+    ap = argparse.ArgumentParser(
+        prog="akaiwa validate",
+        description="Check a submission zip/folder: structure, protocol, "
+                    "both seats, timing. Run inside the eval Docker image.")
+    ap.add_argument("submission", help="path to teamname.zip or a kit folder")
+    ap.add_argument("--steps", type=int, default=40)
+    ap.add_argument("--soft-limit", type=float, default=3.0)
+    args = ap.parse_args(argv)
+    raise SystemExit(validate(args.submission, steps=args.steps,
+                              soft_limit=args.soft_limit))
+
+
 def main(argv=None):
     from .episode import run_game
 
@@ -55,6 +70,8 @@ def main(argv=None):
         argv = sys.argv[1:]
     if argv and argv[0] == "bracket":
         return bracket_main(argv[1:])
+    if argv and argv[0] == "validate":
+        return validate_main(argv[1:])
     ap = argparse.ArgumentParser(
         prog="akaiwa",
         description="Project Akaiwa match runner (2-4 bots, best-of-N series)")

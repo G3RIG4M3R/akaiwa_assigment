@@ -58,6 +58,17 @@ name it `teamname.zip`. The tournament runner unzips and discovers kits
 automatically. Your zip must contain everything it needs besides `akaiwa`,
 `numpy`, and `torch` (weights files included).
 
+**Validate before uploading** (a failing submission plays noops on
+tournament day):
+
+```bash
+akaiwa validate teamname.zip
+# or, to match the exact eval environment:
+docker build -t akaiwa-eval .   # once, from the repo root
+docker run --rm -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
+    akaiwa-eval validate /sub.zip
+```
+
 Train however you like - `from akaiwa import AkaiwaEnv` gives you the exact
 engine in-process (fast, no JSON) - then load your policy inside `agent.py`.
 Remember: several physics parameters are hidden and randomized per game.

@@ -12,8 +12,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
+# policy.py + wrappers.py live next to this file in a packaged submission
+# (the notebook copies them in); fall back to baselines/ppo during development
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parent))  # baselines/ppo for policy.py + wrappers.py
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
 
 from policy import Policy                      # noqa: E402
 from wrappers import AkaiwaSoloEnv, MAP_PLANES  # noqa: E402, F401
