@@ -27,7 +27,7 @@ akaiwa/
 ├── src/akaiwa/bots/          # scripted sparring bots (not submittable)
 ├── baselines/
 │   └── ppo/                  # CleanRL-style PPO self-play, Colab notebook
-├── viewer/                   # forked lux-eye (S3 version): React+TS+Canvas
+├── viewer/                   # lux-eye-style React+TS+Vite+zustand, GH Pages
 └── tests/                    # rule unit tests + golden replays
 ```
 
@@ -47,10 +47,11 @@ akaiwa/
    to tensors trivially.
 4. **Replays: JSON, full state at step 0 + per-step deltas** (S2 compression).
    Also `-o replay.html` self-contained mode for sharing.
-5. **Viewer: fork lux-eye-s3** (`Lux-Design-S3/lux-eye/`, MIT). Only
-   `src/episode/luxai.ts` + the Board renderer are game-specific — replace the
-   parser with ours, reskin tiles (regolith palette), keep scrubber/charts/zustand
-   as-is. Deploy as static site (Netlify/GH Pages) for the watch party.
+5. **Viewer: mimics the lux-eye-s3 stack** (React 18 + TS + Vite + zustand,
+   Canvas 2D board) as our own implementation — Akaiwa replays are full-state
+   snapshots, so lux-eye's re-simulation layer isn't needed and a purpose-built
+   `src/episode/` model stays small. Deep links: `?replay=<url>&step=<n>`.
+   Auto-deployed to GitHub Pages by `.github/workflows/deploy-viewer.yml`.
 6. **Ranking: TrueSkill** (`openskill`), because it rates N-player FFA natively;
    Elo does not. Tournament CLI scans a folder of submissions (S2 auto-discovery
    pattern) and emits leaderboard JSON the viewer can display.

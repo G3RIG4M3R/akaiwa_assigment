@@ -1,0 +1,71 @@
+import { useEffect } from 'react';
+
+import { useStore } from '../store';
+
+export function Controls() {
+  const replay = useStore(s => s.replay)!;
+  const step = useStore(s => s.step);
+  const playing = useStore(s => s.playing);
+  const speed = useStore(s => s.speed);
+  const seek = useStore(s => s.seek);
+  const setPlaying = useStore(s => s.setPlaying);
+  const setSpeed = useStore(s => s.setSpeed);
+  const last = replay.states.length - 1;
+
+  // playback loop
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0, prev = performance.now(), acc = 0;
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      acc += ((t - prev) / 1000) * useStore.getState().speed;
+      prev = t;
+      const adv = Math.floor(acc);
+      if (adv > 0) {
+        acc -= adv;
+        const s = useStore.getState();
+        const next = Math.min(s.step + adv, last);
+        s.seek(next);
+        if (next >= last) s.setPlaying(false);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, last]);
+
+  // keyboard shortcuts
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if ((ev.target as HTMLElement).tagName === 'INPUT') return;
+      const s = useStore.getState();
+      const jump = ev.shiftKey ? 10 : 1;
+      if (ev.code === 'Space') { ev.preventDefault(); s.setPlaying(!s.playing); }
+      else if (ev.key === 'ArrowLeft') s.seek(s.step - jump);
+      else if (ev.key === 'ArrowRight') s.seek(s.step + jump);
+      else if (ev.key === 'Home') s.seek(0);
+      else if (ev.key === 'End') s.seek(Infinity);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <footer id="controls">
+      <button title="to start (Home)" onClick={() => seek(0)}>⏮</button>
+      <button title="step back (←)" onClick={() => seek(step - 1)}>⇤</button>
+      <button title="play/pause (Space)" onClick={() => setPlaying(!playing)}>
+        {playing ? '⏸' : '▶'}
+      </button>
+      <button title="step forward (→)" onClick={() => seek(step + 1)}>⇥</button>
+      <button title="to end (End)" onClick={() => seek(Infinity)}>⏭</button>
+      <input
+        type="range" id="scrubber" min={0} max={last} step={1} value={step}
+        onChange={ev => seek(+ev.target.value)}
+      />
+      <span id="step-label" className="mono">{step} / {last}</span>
+      <select value={speed} onChange={ev => setSpeed(+ev.target.value)}>
+        {[2, 5, 10, 25, 60].map(v => <option key={v} value={v}>{v}×</option>)}
+      </select>
+    </footer>
+  );
+}
