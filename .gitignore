@@ -1,0 +1,16 @@
+# external reference clones (Lux-Design-S1/S2/S3) — not part of this repo
+reference/
+
+# generated
+replays/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
