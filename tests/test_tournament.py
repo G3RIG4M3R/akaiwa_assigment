@@ -7,7 +7,7 @@ from pathlib import Path
 from akaiwa.params import EnvParams
 from akaiwa.runner.tournament import discover_players, run_bracket
 
-KITS = Path(__file__).parent.parent / "kits" / "python"
+KITS = Path(__file__).parent.parent / "kits"
 
 
 def _make_submissions(tmp_path, names):

@@ -1,13 +1,13 @@
-"""Single-elimination bracket tournament for the watch party.
+"""Single-elimination bracket tournament.
 
 Flow: students upload zipped kits to Canvas; you drop the downloaded zips
 (or unzipped folders) into one directory and run
 
-    akaiwa bracket submissions/ -o party/ --seeds 3 --seed 42
+    akaiwa bracket submissions/ -o tournament/ --seeds 3 --seed 42
 
 Each bracket pairing is a best-of-3 on THREE DIFFERENT map seeds (seats swap
 between games). tournament.json is rewritten after every game, so the viewer
-(`?tournament=...`) live-updates the bracket during the party. All replays
+(`?tournament=...`) live-updates the bracket while games run. All replays
 land next to it.
 """
 

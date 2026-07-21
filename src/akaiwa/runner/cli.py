@@ -1,11 +1,14 @@
 """The `akaiwa` command.
 
 Match mode:
-    akaiwa kits/python/starter/main.py kits/python/rules/main.py \
+    akaiwa kits/starter/main.py kits/rules/main.py \
         --seed 42 --best-of 3 -o replays/game
 
 Bracket tournament mode (Canvas zips or kit folders):
-    akaiwa bracket submissions/ -o party/ --seeds 3 --seed 42
+    akaiwa bracket submissions/ -o tournament/ --seeds 3 --seed 42
+
+Submission check:
+    akaiwa validate teamname.zip
 """
 
 from __future__ import annotations
@@ -21,7 +24,7 @@ def bracket_main(argv):
 
     ap = argparse.ArgumentParser(
         prog="akaiwa bracket",
-        description="Single-elimination watch-party bracket. Each pairing is "
+        description="Single-elimination bracket tournament. Each pairing is "
                     "a best-of-N on N different map seeds, seats swapping.")
     ap.add_argument("submissions", help="dir of kit folders and/or Canvas zips")
     ap.add_argument("-o", "--out", required=True,

@@ -7,19 +7,19 @@
 ## Overview
 
 - **Players:** 2, 3, or 4 teams per game (1v1, 1v1v1, 1v1v1v1). One policy controls all units of a team (cooperation is intra-team).
-- **Map:** 32×32 square grid, procedurally generated, 4-fold rotationally symmetric (four equivalent quadrants, one spawn per quadrant).
+- **Map:** 32×32 square grid on a **torus** (movement, vision, and beams wrap at the edges; buildings cannot straddle the seam), procedurally generated, 4-fold rotationally symmetric (four equivalent quadrants, one spawn per quadrant).
 - **Observability:** POMDP with fog of war (stacking unit vision, see Vision).
 - **Game format:** one *game* = best-of-3 *matches* on the **same map with the same hidden parameters**, rotating spawn positions between matches (this rewards in-game adaptation and fixes 3-player fairness - see Fairness below).
-- **Match length:** 400 steps max.
+- **Match length:** 1024 steps max.
 - **Moves:** simultaneous; fixed resolution order (see Resolution Order).
 
 ## Win conditions
 
-A match ends immediately when either victory triggers; otherwise at step 400.
+A match ends immediately when either victory triggers; otherwise at step 1024.
 
 1. **Colonization victory:** first team to reach Terraforming Stage 3 *and* accumulate the Stage-3 terraform-point threshold (i.e. complete the "Atmosphere Processor" milestone) wins.
 2. **Domination victory:** a team whose last Habitat is destroyed is eliminated; last team standing wins.
-3. **Timeout:** at step 400, ranking by (a) highest terraforming stage, (b) total terraform points, (c) total stored resources, (d) random.
+3. **Timeout:** at step 1024, ranking by (a) highest terraforming stage, (b) total terraform points, (c) total stored resources, (d) random.
 
 Passive play is thus viable but strictly dominated: a passive team can still win on timeout via points, but an active team hits Stage 3 first.
 
@@ -115,7 +115,7 @@ A square grid cannot be exactly 3-fold symmetric. Resolution:
 
 ## Ranking
 
-**TrueSkill** (via `openskill`/`trueskill` pip packages) - unlike Elo it natively rates N-player free-for-all outcomes, so 1v1, 1v1v1, and 1v1v1v1 results all update the same rating. Leaderboard = TrueSkill ordering; the watch party finale can be a bracket seeded by it.
+**TrueSkill** (via `openskill`/`trueskill` pip packages) - unlike Elo it natively rates N-player free-for-all outcomes, so 1v1, 1v1v1, and 1v1v1v1 results all update the same rating. Leaderboard = TrueSkill ordering; the final tournament bracket can be seeded by it.
 
 ## Rules of engagement (course rules, not engine rules)
 

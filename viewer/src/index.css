@@ -196,6 +196,7 @@ details.panel[open] summary { margin-bottom: 8px; }
   font-size: 15px;
   line-height: 1.8;
 }
+#drop-hint h2 { font-size: 22px; margin: 0 0 4px; }
 #drop-hint code {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -203,6 +204,9 @@ details.panel[open] summary { margin-bottom: 8px; }
   padding: 1px 6px;
   font-size: 13px;
 }
+.demo-buttons { display: flex; gap: 10px; margin: 10px 0 4px; }
+.key-hint { font-size: 11px; white-space: nowrap; }
+@media (max-width: 900px) { .key-hint { display: none; } }
 body.dragover #root { outline: 2px dashed var(--accent); outline-offset: -8px; }
 
 /* ---- bracket strip ---- */
@@ -248,8 +252,8 @@ body.dragover #root { outline: 2px dashed var(--accent); outline-offset: -8px; }
   border-color: var(--accent);
 }
 
-/* ---- party (watch-party grid) ---- */
-#party {
+/* ---- tournament grid view ---- */
+#grid-view {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -257,17 +261,17 @@ body.dragover #root { outline: 2px dashed var(--accent); outline-offset: -8px; }
   min-height: 0;
   overflow-y: auto;
 }
-.party-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.party-head h2 { font-size: 15px; margin: 0; }
-.party-head .champion { color: var(--accent); }
-.party-grid {
+.grid-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.grid-head h2 { font-size: 15px; margin: 0; }
+.grid-head .champion { color: var(--accent); }
+.grid-cells {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 12px;
 }
-.party-grid[data-count="1"] { grid-template-columns: minmax(300px, 640px); justify-content: center; }
-.party-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(300px, 560px)); justify-content: center; }
-.party-cell { position: relative; }
+.grid-cells[data-count="1"] { grid-template-columns: minmax(300px, 640px); justify-content: center; }
+.grid-cells[data-count="2"] { grid-template-columns: repeat(2, minmax(300px, 560px)); justify-content: center; }
+.grid-cell { position: relative; }
 .tile-hide {
   position: absolute;
   top: 4px;
@@ -280,7 +284,7 @@ body.dragover #root { outline: 2px dashed var(--accent); outline-offset: -8px; }
   cursor: pointer;
 }
 .tile-hide:hover { color: var(--ink); }
-.party-tile {
+.grid-tile {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;

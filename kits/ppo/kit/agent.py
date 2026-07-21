@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 # policy.py + wrappers.py live next to this file in a packaged submission
-# (the notebook copies them in); fall back to baselines/ppo during development
+# (the notebook copies them in); fall back to kits/ppo during development
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))

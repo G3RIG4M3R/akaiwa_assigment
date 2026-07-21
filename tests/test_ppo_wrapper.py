@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "baselines" / "ppo"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "kits" / "ppo"))
 
 from wrappers import AkaiwaSoloEnv, MAP_PLANES, N_SCALARS, N_SLOT_ACTIONS  # noqa: E402
 
@@ -65,7 +65,7 @@ def test_kit_agent_seat_swap():
     env.reset()
     obs1 = env.obs_raw["player_1"]
 
-    sys.path.insert(0, str(Path(__file__).parent.parent / "baselines" / "ppo" / "kit"))
+    sys.path.insert(0, str(Path(__file__).parent.parent / "kits" / "ppo" / "kit"))
     import agent as kit_agent
 
     class NoLoadAgent(kit_agent.Agent):

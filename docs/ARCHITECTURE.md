@@ -22,13 +22,11 @@ akaiwa/
 │   ├── bot_process.py        # async subprocess, stdio JSON, overage timer
 │   ├── episode.py            # best-of-N with seat rotation
 │   └── tournament.py         # bracket runner (`akaiwa bracket`), Canvas zips
-├── kits/python/starter/      # student starter kit (self-contained)
-│   ├── main.py               # do-not-edit stdio loop
-│   ├── kit.py                # obs JSON -> numpy helpers
-│   └── agent.py              # Agent.act(obs, remaining_overage) - the edit surface
+├── kits/                     # everything students touch
+│   ├── starter/              # submission template (main.py, kit.py, agent.py)
+│   ├── rules/                # scripted opponent as a stdio kit
+│   └── ppo/                  # RL baseline: train/eval, Colab notebook, kit/
 ├── src/akaiwa/bots/          # scripted sparring bots (not submittable)
-├── baselines/
-│   └── ppo/                  # CleanRL-style PPO self-play, Colab notebook
 ├── viewer/                   # React+TS+Vite+zustand replay viewer, GH Pages
 └── tests/                    # rule unit tests + golden replays
 ```
@@ -68,7 +66,7 @@ akaiwa/
 | 3 | Runner + kit: stdio protocol, timeouts, best-of-3 rotation | `akaiwa a/main.py b/main.py -o r.json` works | ✅ |
 | 4 | Replay viewer + GitHub Pages deploy | watchable game in browser | ✅ |
 | 5 | PPO baseline + Colab notebook + student docs | PPO beats rules_bot after ≤2 h Colab training | code ✅, gate run pending |
-| 6 | Tournament CLI + TrueSkill + leaderboard | dry-run ladder with 4 seeded bots | bracket + party view ✅, TrueSkill ladder pending |
+| 6 | Tournament CLI + TrueSkill + leaderboard | dry-run ladder with 4 seeded bots | bracket + grid view ✅, TrueSkill ladder pending |
 | 7 | Balance passes from self-play data; freeze SPEC | version-tagged release for students | |
 
 Phase 5 is the go/no-go gate: **if PPO can't learn on Colab, cut mechanics**
@@ -78,7 +76,8 @@ budget by simplifying everything around it.
 
 ## Balancing levers (expect to tune)
 
-- TP thresholds (200/600) vs 400-step matches - colonization should land ~step
-  300-380 for two competent bots, not before 200.
+- TP thresholds (200/600) vs the 1024-step cap - colonization should land
+  around step 300-400 for two competent bots, not before 200; the long cap
+  exists so stalemates and comebacks can play out, not to pad games.
 - Beam energy cost - domination rush should be viable, not dominant.
 - Starter resources - first rover-build decision should matter by step ~20.

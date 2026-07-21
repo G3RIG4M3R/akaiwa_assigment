@@ -7,6 +7,9 @@ object plugs into MARL tooling when available.
 Per-step resolution order (docs/SPEC.md):
   1. beams  2. movement+collisions  3. mine/transfer/build/spawn
   4. refine/energy/TP/stage  5. storms  6. victory  7. observations
+
+The map is a torus: movement, vision, and beams wrap at the edges.
+Buildings are the exception - they cannot straddle the seam.
 """
 
 from __future__ import annotations
@@ -145,6 +148,7 @@ class AkaiwaEnv(_PZBase):
 
     def _resolve_beams(self, unit_acts: np.ndarray):
         st, p = self.state, self.state.params
+        n = p.map_size
         damage: dict[tuple[int, int], int] = {}  # tile -> summed base damage (x100)
         for u in sorted(st.units.values(), key=lambda u: u.uid):
             atype, dx, dy = self._slot_action(unit_acts, u)
@@ -154,12 +158,10 @@ class AkaiwaEnv(_PZBase):
             if max(abs(dx), abs(dy)) > p.beam_range or team.energy < p.beam_cost:
                 continue
             team.energy -= p.beam_cost
-            tx, ty = u.x + int(dx), u.y + int(dy)
+            tx, ty = (u.x + int(dx)) % n, (u.y + int(dy)) % n
             for ax in (-1, 0, 1):
                 for ay in (-1, 0, 1):
-                    x, y = tx + ax, ty + ay
-                    if not self._in_bounds(x, y):
-                        continue
+                    x, y = (tx + ax) % n, (ty + ay) % n
                     frac = 1.0 if (ax, ay) == (0, 0) else p.beam_dropoff
                     damage[(x, y)] = damage.get((x, y), 0) + int(frac * 100)
         if not damage:
@@ -180,7 +182,8 @@ class AkaiwaEnv(_PZBase):
 
     def _passable(self, x: int, y: int, team: int,
                   btiles: dict[tuple[int, int], Building]) -> bool:
-        if not self._in_bounds(x, y) or self.state.terrain[x, y] == CRATER:
+        """x, y must already be wrapped into bounds by the caller."""
+        if self.state.terrain[x, y] == CRATER:
             return False
         b = btiles.get((x, y))
         return b is None or (b.team == team and b.btype == HABITAT)
@@ -202,7 +205,7 @@ class AkaiwaEnv(_PZBase):
             tgt = None
             if int(atype) in MOVE_DELTAS:
                 dx, dy = MOVE_DELTAS[int(atype)]
-                x, y = u.x + dx, u.y + dy
+                x, y = (u.x + dx) % p.map_size, (u.y + dy) % p.map_size
                 cost = p.move_cost * (2 if st.terrain[u.x, u.y] == DUST else 1)
                 if (self._passable(x, y, u.team, btiles)
                         and st.teams[u.team].energy - reserved[u.team] >= cost):
@@ -258,8 +261,10 @@ class AkaiwaEnv(_PZBase):
                 elif tile == ORE:
                     u.ore += min(p.ore_per_mine, room)
             elif atype == A_TRANSFER:
+                n = p.map_size
                 near_hab = any(
-                    self._is_own_habitat_tile(u.x + ax, u.y + ay, u.team, btiles)
+                    self._is_own_habitat_tile((u.x + ax) % n, (u.y + ay) % n,
+                                              u.team, btiles)
                     for ax in (-1, 0, 1) for ay in (-1, 0, 1))
                 if near_hab:
                     team.raw_ice += u.ice
@@ -303,7 +308,8 @@ class AkaiwaEnv(_PZBase):
         water = getattr(p, water_key) if water_key else 0
         if team.metal < metal or team.water < water:
             return False
-        ax, ay = u.x + dx, u.y + dy
+        ax, ay = (u.x + dx) % p.map_size, (u.y + dy) % p.map_size
+        # buildings cannot straddle the torus seam: span tiles stay unwrapped
         span = [(0, 0), (1, 0), (0, 1), (1, 1)] if btype == HABITAT else [(0, 0)]
         occupied = {(o.x, o.y) for o in st.units.values()}
         for ox, oy in span:
@@ -408,13 +414,13 @@ class AkaiwaEnv(_PZBase):
         for b in st.team_buildings(team):
             sources += b.tiles()
         r = p.sensor_range
+        offsets = np.arange(-r, r + 1)
+        kernel = 1 + r - np.maximum(np.abs(offsets)[:, None],
+                                    np.abs(offsets)[None, :])
         for sx, sy in sources:
-            x0, x1 = max(0, sx - r), min(n, sx + r + 1)
-            y0, y1 = max(0, sy - r), min(n, sy + r + 1)
-            xs = np.arange(x0, x1)[:, None]
-            ys = np.arange(y0, y1)[None, :]
-            cheb = np.maximum(np.abs(xs - sx), np.abs(ys - sy))
-            power[x0:x1, y0:y1] += 1 + r - cheb
+            xs = (offsets + sx) % n   # vision wraps around the torus
+            ys = (offsets + sy) % n
+            power[np.ix_(xs, ys)] += kernel
             power[sx, sy] += 10  # own tile always visible
         power[st.terrain == DUST] -= p.dust_vision_reduction
         if st.storm_active():

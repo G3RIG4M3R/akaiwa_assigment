@@ -1,7 +1,7 @@
 reference/
 viewer/
 replays/
-baselines/
+kits/
 tests/
 .git/
 **/__pycache__/

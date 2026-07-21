@@ -14,9 +14,9 @@ interface ViewerState {
   tournament: Tournament | null;
   tournamentUrl: string | null;
   loadedReplayName: string | null;
-  viewMode: 'single' | 'party';
-  partyRound: number;
-  clockMax: number; // party-mode clock bound (longest replay in the grid)
+  viewMode: 'single' | 'grid';
+  gridStage: number;
+  clockMax: number; // grid-view clock bound (longest replay on screen)
 
   load: (data: unknown, sourceName: string) => void;
   seek: (step: number) => void;
@@ -25,8 +25,8 @@ interface ViewerState {
   setHover: (t: [number, number] | null) => void;
   setShowAnnotations: (on: boolean) => void;
   setTournament: (t: Tournament | null, url: string | null) => void;
-  setViewMode: (m: 'single' | 'party') => void;
-  setPartyRound: (r: number) => void;
+  setViewMode: (m: 'single' | 'grid') => void;
+  setGridStage: (r: number) => void;
   setClockMax: (n: number) => void;
   clockEnd: () => number;
 }
@@ -43,7 +43,7 @@ export const useStore = create<ViewerState>((set, get) => ({
   tournamentUrl: null,
   loadedReplayName: null,
   viewMode: 'single',
-  partyRound: 0,
+  gridStage: 0,
   clockMax: 0,
 
   load: (data, sourceName) => {
@@ -58,7 +58,7 @@ export const useStore = create<ViewerState>((set, get) => ({
 
   clockEnd: () => {
     const { viewMode, clockMax, replay } = get();
-    if (viewMode === 'party') return clockMax;
+    if (viewMode === 'grid') return clockMax;
     return replay ? replay.states.length - 1 : 0;
   },
 
@@ -79,6 +79,6 @@ export const useStore = create<ViewerState>((set, get) => ({
   setShowAnnotations: showAnnotations => set({ showAnnotations }),
   setTournament: (tournament, tournamentUrl) => set({ tournament, tournamentUrl }),
   setViewMode: viewMode => set({ viewMode, playing: false, step: 0 }),
-  setPartyRound: partyRound => set({ partyRound, step: 0 }),
+  setGridStage: gridStage => set({ gridStage, step: 0 }),
   setClockMax: clockMax => set({ clockMax }),
 }));

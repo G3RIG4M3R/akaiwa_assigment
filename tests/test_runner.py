@@ -5,7 +5,7 @@ from pathlib import Path
 from akaiwa.params import EnvParams
 from akaiwa.runner import run_game, run_match
 
-KITS = Path(__file__).parent.parent / "kits" / "python"
+KITS = Path(__file__).parent.parent / "kits"
 STARTER = str(KITS / "starter" / "main.py")
 RULES = str(KITS / "rules" / "main.py")
 

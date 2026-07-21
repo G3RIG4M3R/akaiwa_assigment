@@ -23,7 +23,7 @@
       "seed": 286817,
       "replay": "r0m0_g0.json",
       "winner": "dave",
-      "steps": 400,
+      "steps": 547,
       "frozen": {}
      },
      {
@@ -49,14 +49,14 @@
       "seed": 286817,
       "replay": "r0m1_g0.json",
       "winner": "bob",
-      "steps": 400,
+      "steps": 643,
       "frozen": {}
      },
      {
       "seed": 114359,
       "replay": "r0m1_g1.json",
       "winner": "bob",
-      "steps": 400,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -77,7 +77,7 @@
       "seed": 286817,
       "replay": "r1m0_g0.json",
       "winner": "dave",
-      "steps": 400,
+      "steps": 547,
       "frozen": {}
      },
      {

@@ -28,6 +28,11 @@ TARGET_GREENHOUSES = 3
 TARGET_ROVERS = 6
 
 
+def torus_delta(frm: int, to: int, n: int) -> int:
+    """Shortest signed delta from frm to to on a ring of size n."""
+    return (to - frm + n // 2) % n - n // 2
+
+
 class RulesBot:
     def __init__(self, agent: str, revealed_params: dict,
                  seed: int = 0, aggressive: bool = False):
@@ -80,8 +85,10 @@ class RulesBot:
                     built = True
                     continue
 
-            near_home = any(max(abs(x - hx), abs(y - hy)) <= 1
-                            for hx, hy in hab_tiles)
+            near_home = any(
+                max(abs(torus_delta(x, hx, self.n)),
+                    abs(torus_delta(y, hy, self.n))) <= 1
+                for hx, hy in hab_tiles)
             if cargo >= CARGO_HAUL_THRESHOLD or (cargo > 0 and near_home):
                 if near_home:
                     actions[slot] = (A_TRANSFER, 0, 0)
@@ -135,9 +142,8 @@ class RulesBot:
                     and self.stuck.get(slot, 0) >= 3:
                 x, y = pos
                 options = [d for (sx, sy), d in DIR_ACTIONS.items()
-                           if 0 <= x + sx < self.n and 0 <= y + sy < self.n
-                           and self.memory[x + sx, y + sy] != CRATER
-                           and (x + sx, y + sy) not in own_btiles]
+                           if self.memory[(x + sx) % self.n, (y + sy) % self.n] != CRATER
+                           and ((x + sx) % self.n, (y + sy) % self.n) not in own_btiles]
                 if options:
                     actions[slot] = (self.rng.choice(options), 0, 0)
                     self.stuck[slot] = 0
@@ -190,29 +196,34 @@ class RulesBot:
 
     def _beam_target(self, x, y, enemies):
         near = [(ex, ey) for ex, ey in enemies
-                if max(abs(ex - x), abs(ey - y)) <= SAFE_BEAM_RANGE]
+                if max(abs(torus_delta(x, ex, self.n)),
+                       abs(torus_delta(y, ey, self.n))) <= SAFE_BEAM_RANGE]
         if not near:
             return None
         ex, ey = self._nearest_of(near, x, y)
-        return ex - x, ey - y
+        return torus_delta(x, ex, self.n), torus_delta(y, ey, self.n)
 
     def _build_dir(self, x, y, own_btiles, my_pos):
         for dx, dy in BUILD_DIRS:
-            tx, ty = x + dx, y + dy
-            if (0 <= tx < self.n and 0 <= ty < self.n
-                    and self.memory[tx, ty] == PLAIN
+            tx, ty = (x + dx) % self.n, (y + dy) % self.n
+            if (self.memory[tx, ty] == PLAIN
                     and (tx, ty) not in own_btiles and (tx, ty) not in my_pos):
                 return dx, dy
         return None
 
     def _nearest_of(self, tiles, x, y):
-        return min(tiles, key=lambda t: max(abs(t[0] - x), abs(t[1] - y)))
+        return min(tiles, key=lambda t: max(
+            abs(torus_delta(x, t[0], self.n)),
+            abs(torus_delta(y, t[1], self.n))))
 
     def _nearest_terrain(self, value, x, y):
         cells = np.argwhere(self.memory == value)
         if len(cells) == 0:
             return None
-        d = np.maximum(np.abs(cells[:, 0] - x), np.abs(cells[:, 1] - y))
+        half = self.n // 2
+        dx = (cells[:, 0] - x + half) % self.n - half
+        dy = (cells[:, 1] - y + half) % self.n - half
+        d = np.maximum(np.abs(dx), np.abs(dy))
         cx, cy = cells[int(d.argmin())]
         return int(cx), int(cy)
 
@@ -220,8 +231,8 @@ class RulesBot:
         if tgt is None or (x, y) == tuple(tgt):
             return (A_NOOP, 0, 0)
         tx, ty = tgt
-        dx, dy = tx - x, ty - y
-        prefs = []
+        dx = torus_delta(x, tx, self.n)   # go the short way around the seam
+        dy = torus_delta(y, ty, self.n)
         step_x = (int(np.sign(dx)), 0)
         step_y = (0, int(np.sign(dy)))
         if abs(dx) >= abs(dy):
@@ -230,9 +241,8 @@ class RulesBot:
             prefs = [s for s in (step_y, step_x) if s != (0, 0)]
         prefs += [d for d in DIR_ACTIONS if d not in prefs]
         for sx, sy in prefs:
-            nx, ny = x + sx, y + sy
-            if (0 <= nx < self.n and 0 <= ny < self.n
-                    and self.memory[nx, ny] != CRATER
+            nx, ny = (x + sx) % self.n, (y + sy) % self.n
+            if (self.memory[nx, ny] != CRATER
                     and (nx, ny) not in own_btiles):
                 return (DIR_ACTIONS[(sx, sy)], 0, 0)
         return (A_NOOP, 0, 0)

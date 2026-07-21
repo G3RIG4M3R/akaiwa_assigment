@@ -1,4 +1,4 @@
-// Watch-party mode: every pairing of the current bracket stage plays at once
+// Tournament grid view: every pairing of the current bracket stage plays at once
 // on a shared clock. Click a board to zoom into the full single-game view;
 // hide tiles for absent students; "next stage" advances as the bracket
 // narrows.
@@ -52,7 +52,7 @@ function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
   );
 }
 
-function PartyTile({ match, base }: { match: TournamentMatch; base: string }) {
+function GridTile({ match, base }: { match: TournamentMatch; base: string }) {
   const [game, setGame] = useState(0);
   const [replay, setReplay] = useState<Replay | null>(null);
   const load = useStore(s => s.load);
@@ -66,7 +66,7 @@ function PartyTile({ match, base }: { match: TournamentMatch; base: string }) {
 
   if (!g) return null;
   return (
-    <div className="party-tile">
+    <div className="grid-tile">
       <div className="tile-head">
         <span className="p1">{match.p1}</span>
         <span className="vs">{match.score[0]}-{match.score[1]}</span>
@@ -87,11 +87,11 @@ function PartyTile({ match, base }: { match: TournamentMatch; base: string }) {
   );
 }
 
-export function PartyView() {
+export function GridView() {
   const tournament = useStore(s => s.tournament)!;
   const url = useStore(s => s.tournamentUrl);
-  const round = useStore(s => s.partyRound);
-  const setPartyRound = useStore(s => s.setPartyRound);
+  const round = useStore(s => s.gridStage);
+  const setGridStage = useStore(s => s.setGridStage);
   const setClockMax = useStore(s => s.setClockMax);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
 
@@ -114,8 +114,8 @@ export function PartyView() {
 
   const lastRound = tournament.rounds.length - 1;
   return (
-    <main id="party">
-      <div className="party-head">
+    <main id="grid-view">
+      <div className="grid-head">
         <h2>
           {round === lastRound && matches.length <= 1 ? 'Final' : `Stage ${round + 1}`}
           <span className="muted"> ({shown.length} game{shown.length === 1 ? '' : 's'})</span>
@@ -129,16 +129,16 @@ export function PartyView() {
           </button>
         )}
         <button className="btn" disabled={round <= 0}
-          onClick={() => setPartyRound(round - 1)}>◀ prev stage</button>
+          onClick={() => setGridStage(round - 1)}>◀ prev stage</button>
         <button className="btn" disabled={round >= lastRound}
-          onClick={() => setPartyRound(round + 1)}>next stage ▶</button>
+          onClick={() => setGridStage(round + 1)}>next stage ▶</button>
       </div>
-      <div className="party-grid" data-count={shown.length}>
+      <div className="grid-cells" data-count={shown.length}>
         {matches.map(m => hidden.has(m.id) ? null : (
-          <div key={m.id} className="party-cell">
+          <div key={m.id} className="grid-cell">
             <button className="tile-hide" title="hide (student absent)"
               onClick={() => setHidden(new Set([...hidden, m.id]))}>×</button>
-            <PartyTile match={m} base={base} />
+            <GridTile match={m} base={base} />
           </div>
         ))}
         {shown.length === 0 && (

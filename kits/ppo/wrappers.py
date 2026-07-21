@@ -144,8 +144,8 @@ class AkaiwaSoloEnv:
                     for dy in range(span):
                         btiles.add((bx + dx, by + dy))
         for dx, dy in _BUILD_DIRS:
-            tx, ty = x + dx, y + dy
-            if (0 <= tx < n and 0 <= ty < n and terrain[tx, ty] == PLAIN
+            tx, ty = (x + dx) % n, (y + dy) % n  # torus
+            if (terrain[tx, ty] == PLAIN
                     and (tx, ty) not in btiles and (tx, ty) not in occupied):
                 return dx, dy
         return None

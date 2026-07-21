@@ -21,7 +21,7 @@ pre-release and may change without a bump.
   folders/zips; best-of-3 on three different map seeds per pairing;
   live-updating `tournament.json`.
 - Replay viewer (React/TS/Vite): board, scrubber, TP chart, tile inspector,
-  bracket strip, watch-party grid with shared clock + stage progression.
+  bracket strip, tournament grid view with shared clock + stage progression.
 - Debug annotation channel: agents return `annotations` (line / circle /
   mark / text); sanitized, capped, rendered in team color.
 - Delta-compressed replays (~4-5x smaller); `akaiwa.replay.load_replay`
@@ -31,7 +31,7 @@ pre-release and may change without a bump.
   timing) and an eval Docker image (`Dockerfile`) so students test against
   the exact tournament environment.
 - Sample tournament bundled with the viewer
-  (`?tournament=party-demo/tournament.json`).
+  (`?tournament=demo-tournament/tournament.json`).
 
 ### Balance
 

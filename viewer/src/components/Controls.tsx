@@ -12,7 +12,7 @@ export function Controls() {
   const seek = useStore(s => s.seek);
   const setPlaying = useStore(s => s.setPlaying);
   const setSpeed = useStore(s => s.setSpeed);
-  const last = viewMode === 'party' ? clockMax : replay ? replay.states.length - 1 : 0;
+  const last = viewMode === 'grid' ? clockMax : replay ? replay.states.length - 1 : 0;
 
   // playback loop
   useEffect(() => {
@@ -67,9 +67,11 @@ export function Controls() {
         onChange={ev => seek(+ev.target.value)}
       />
       <span id="step-label" className="mono">{step} / {last}</span>
-      <select value={speed} onChange={ev => setSpeed(+ev.target.value)}>
-        {[2, 5, 10, 25, 60].map(v => <option key={v} value={v}>{v}×</option>)}
+      <select value={speed} onChange={ev => setSpeed(+ev.target.value)}
+        title="playback speed (steps per second)">
+        {[2, 5, 10, 25, 60].map(v => <option key={v} value={v}>{v}/s</option>)}
       </select>
+      <span className="key-hint muted">space play, arrows step</span>
     </footer>
   );
 }

@@ -37,7 +37,7 @@ BUILD_ACTION_TYPE = {
 class EnvParams:
     # --- public (always revealed to agents) ---
     map_size: int = 32
-    max_steps: int = 400
+    max_steps: int = 1024
     num_teams: int = 2
     max_units: int = 16          # per team
     max_buildings: int = 24      # per team, habitats occupy the first slots

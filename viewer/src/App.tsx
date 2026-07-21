@@ -6,7 +6,7 @@ import { Chart } from './components/Chart';
 import { Controls } from './components/Controls';
 import { Inspector } from './components/Inspector';
 import { Legend } from './components/Legend';
-import { PartyView } from './components/PartyView';
+import { GridView } from './components/GridView';
 import { TeamCards } from './components/TeamCards';
 import { useStore } from './store';
 
@@ -32,7 +32,7 @@ export default function App() {
       .catch(e => console.error('failed to fetch replay:', e));
   }, [load]);
 
-  // ?tournament=<url> - bracket + watch-party grid, live-updating
+  // ?tournament=<url> - bracket + tournament grid, live-updating
   useEffect(() => {
     const url = new URLSearchParams(location.search).get('tournament');
     if (!url) return;
@@ -41,13 +41,27 @@ export default function App() {
       .then(t => {
         const s = useStore.getState();
         s.setTournament(t, url);
-        s.setViewMode('party');
+        s.setViewMode('grid');
       })
       .catch(e => console.error('failed to fetch tournament:', e));
   }, []);
 
   const loadFile = (file: File) =>
     file.text().then(t => load(JSON.parse(t), file.name));
+
+  const loadDemoReplay = () =>
+    fetch('demo.json').then(r => r.json()).then(d => load(d, 'demo.json'))
+      .catch(e => console.error(e));
+
+  const loadDemoTournament = () =>
+    fetch('demo-tournament/tournament.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(t => {
+        const s = useStore.getState();
+        s.setTournament(t, 'demo-tournament/tournament.json');
+        s.setViewMode('grid');
+      })
+      .catch(e => console.error(e));
 
   useEffect(() => {
     const over = (ev: DragEvent) => { ev.preventDefault(); document.body.classList.add('dragover'); };
@@ -75,13 +89,17 @@ export default function App() {
       <header>
         <h1>赤岩 <span className="latin">AKAIWA</span></h1>
         <div id="match-info" className="muted">
-          {replay && `${replay.num_teams} teams, ${replay.states.length - 1} steps`}
-          {seed !== undefined && `, seed ${seed}`}
+          {replay && viewMode === 'single' && [
+            useStore.getState().loadedReplayName,
+            `${replay.num_teams} teams`,
+            `${replay.states.length - 1} steps`,
+            seed !== undefined ? `seed ${seed}` : null,
+          ].filter(Boolean).join(', ')}
         </div>
         <div className="spacer" />
         {tournament && viewMode === 'single' && (
-          <button className="btn" onClick={() => setViewMode('party')}>
-            ▦ party view
+          <button className="btn" onClick={() => setViewMode('grid')}>
+            ▦ grid view
           </button>
         )}
         <label className="btn" htmlFor="file-input">Open replay…</label>
@@ -91,8 +109,8 @@ export default function App() {
         />
       </header>
 
-      {tournament && viewMode === 'party' ? (
-        <PartyView />
+      {tournament && viewMode === 'grid' ? (
+        <GridView />
       ) : replay ? (
         <main id="app">
           <Board />
@@ -118,19 +136,23 @@ export default function App() {
         </main>
       ) : (
         <div id="drop-hint">
+          <h2>Akaiwa replay viewer</h2>
           <p>
-            Drop a replay JSON here, use <em>Open replay…</em>,<br />
-            or serve with <code>?replay=path/to/replay.json</code>
-            {' '}/ <code>?tournament=path/to/tournament.json</code>
+            Drop a replay JSON anywhere, use <em>Open replay…</em>, or link with{' '}
+            <code>?replay=&lt;url&gt;</code> / <code>?tournament=&lt;url&gt;</code>
           </p>
+          <div className="demo-buttons">
+            <button className="btn" onClick={loadDemoReplay}>View a demo match</button>
+            <button className="btn" onClick={loadDemoTournament}>View a demo tournament</button>
+          </div>
           <p className="muted">
-            Generate one: <code>akaiwa botA/main.py botB/main.py -o replays/game</code>
+            Generate your own: <code>akaiwa botA/main.py botB/main.py -o replays/game</code>
           </p>
         </div>
       )}
 
       {tournament && <Bracket />}
-      {(replay || (tournament && viewMode === 'party')) && <Controls />}
+      {(replay || (tournament && viewMode === 'grid')) && <Controls />}
     </>
   );
 }

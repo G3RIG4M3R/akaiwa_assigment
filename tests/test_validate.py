@@ -4,7 +4,7 @@ from pathlib import Path
 
 from akaiwa.runner.validate import validate
 
-KITS = Path(__file__).parent.parent / "kits" / "python"
+KITS = Path(__file__).parent.parent / "kits"
 
 
 def test_validate_passes_starter_folder():
