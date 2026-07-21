@@ -24,8 +24,8 @@ akaiwa/
 │   ├── main.py               # do-not-edit stdio loop
 │   ├── agent.py              # Agent.act(step, obs, remaining_overage)
 │   └── lux/ -> ak/           # obs parsing helpers, memory-map scaffold
+├── src/akaiwa/bots/          # scripted sparring bots (not submittable)
 ├── baselines/
-│   ├── rules_bot/            # scripted sparring partner (not submittable)
 │   └── ppo/                  # CleanRL-style PPO self-play, Colab notebook
 ├── viewer/                   # forked lux-eye (S3 version): React+TS+Canvas
 └── tests/                    # rule unit tests + golden replays

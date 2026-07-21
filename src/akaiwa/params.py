@@ -66,8 +66,8 @@ class EnvParams:
     stage3_tp: int = 600
     colonization_tp: int = 1000  # colonization victory: stage 3 + built ATMO + this many TP
     energy_cap: int = 500
-    habitat_energy: int = 2      # RTG: produced day and night, storms included
-    start_energy: int = 100
+    habitat_energy: int = 8      # RTG: produced day and night, storms included
+    start_energy: int = 150
     start_water: int = 10
     start_metal: int = 30
     beam_unit_damage: int = 2
@@ -79,7 +79,7 @@ class EnvParams:
     sensor_range: int = 3           # Chebyshev vision radius of units/buildings
     dust_vision_reduction: int = 2  # vision power subtracted on dust tiles
     storm_period: int = 60          # steps between global dust storms
-    solar_efficiency: int = 3       # energy per solar array per day step
+    solar_efficiency: int = 4       # energy per solar array per day step
     beam_cost: int = 8              # energy per beam shot
     beam_range: int = 4             # Chebyshev range of beam targeting
     beam_dropoff: float = 0.5       # damage multiplier on the 8 adjacent tiles
@@ -99,7 +99,7 @@ HIDDEN_PARAM_RANGES: dict[str, list] = {
     "sensor_range": [2, 3, 4],
     "dust_vision_reduction": [1, 2, 3],
     "storm_period": [40, 50, 60, 70, 80],
-    "solar_efficiency": [2, 3, 4],
+    "solar_efficiency": [3, 4, 5],
     "beam_cost": [6, 8, 10],
     "beam_range": [3, 4, 5],
     "beam_dropoff": [0.25, 0.5, 1.0],

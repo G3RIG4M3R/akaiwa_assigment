@@ -196,6 +196,7 @@ class AkaiwaEnv(_PZBase):
         units = sorted(st.units.values(), key=lambda u: u.uid)
         target: dict[int, tuple[int, int]] = {}
         moving: dict[int, bool] = {}
+        reserved = [0] * self.num_teams  # per-team energy budget, uid priority
         for u in units:
             atype, _, _ = self._slot_action(unit_acts, u)
             tgt = None
@@ -203,8 +204,10 @@ class AkaiwaEnv(_PZBase):
                 dx, dy = MOVE_DELTAS[int(atype)]
                 x, y = u.x + dx, u.y + dy
                 cost = p.move_cost * (2 if st.terrain[u.x, u.y] == DUST else 1)
-                if self._passable(x, y, u.team, btiles) and st.teams[u.team].energy >= cost:
+                if (self._passable(x, y, u.team, btiles)
+                        and st.teams[u.team].energy - reserved[u.team] >= cost):
                     tgt = (x, y)
+                    reserved[u.team] += cost
             target[u.uid] = tgt or (u.x, u.y)
             moving[u.uid] = tgt is not None
 
