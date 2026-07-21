@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 MAX_CONSECUTIVE_ERRORS = 5
+MAX_STDERR_BYTES = 2_000_000  # per-agent log cap; the pipe is drained regardless
 
 
 class BotProcess:
@@ -50,12 +51,24 @@ class BotProcess:
 
     async def _pump_stderr(self):
         f = open(self.log_path, "w") if self.log_path else None
+        written, truncated = 0, False
         try:
             while True:
                 line = await self.proc.stderr.readline()
                 if not line:
                     break
+                if written >= MAX_STDERR_BYTES:
+                    if not truncated:
+                        truncated = True
+                        notice = "[log truncated: output limit reached]\n"
+                        if f:
+                            f.write(notice)
+                            f.flush()
+                        else:
+                            sys.stderr.write(f"[{self.agent}] {notice}")
+                    continue  # keep draining so the child never blocks
                 text = line.decode(errors="replace")
+                written += len(text)
                 if f:
                     f.write(text)
                     f.flush()

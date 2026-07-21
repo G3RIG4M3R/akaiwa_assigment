@@ -497,6 +497,7 @@ footer button {
 }
 footer button:not(:disabled):hover { color: var(--ink); }
 footer button:disabled { opacity: 0.35; cursor: default; }
+footer button.recording { color: var(--accent); border-color: var(--accent); }
 #scrubber { flex: 1; accent-color: var(--accent); }
 footer select {
   background: var(--surface);

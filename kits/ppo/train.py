@@ -26,7 +26,9 @@ def parse_args():
     ap.add_argument("--num-envs", type=int, default=8)
     ap.add_argument("--num-steps", type=int, default=256, help="rollout length")
     ap.add_argument("--lr", type=float, default=2.5e-4)
-    ap.add_argument("--gamma", type=float, default=0.995)
+    # 1024-step episodes: gamma 0.999 keeps the terminal win bonus visible
+    # from the early game (0.995 would discount it to ~1% by step 900)
+    ap.add_argument("--gamma", type=float, default=0.999)
     ap.add_argument("--gae-lambda", type=float, default=0.95)
     ap.add_argument("--clip", type=float, default=0.2)
     ap.add_argument("--epochs", type=int, default=3)

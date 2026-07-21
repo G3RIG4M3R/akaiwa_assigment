@@ -11,6 +11,8 @@ import sys
 from agent import Agent
 from kit import actions_to_json, obs_from_json
 
+EXPECTED_PROTOCOL = 1
+
 
 def main():
     agent = None
@@ -22,6 +24,11 @@ def main():
         if msg.get("done"):
             break
         if agent is None:
+            if msg.get("protocol") != EXPECTED_PROTOCOL:
+                print(f"protocol mismatch: engine speaks {msg.get('protocol')}, "
+                      f"this kit expects {EXPECTED_PROTOCOL}; update your kit "
+                      f"from the current starter", file=sys.stderr)
+                sys.exit(1)
             agent = Agent(msg["agent"], msg["revealed_params"])
         actions = agent.act(obs_from_json(msg["obs"]),
                             msg.get("remainingOverageTime", 0.0))

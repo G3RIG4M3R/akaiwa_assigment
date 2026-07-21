@@ -4,6 +4,7 @@ import {
 import { useEffect } from 'react';
 
 import { useStore } from '../store';
+import { RecordButton } from './RecordButton';
 
 export function Controls() {
   const replay = useStore(s => s.replay);
@@ -82,6 +83,7 @@ export function Controls() {
         title="playback speed (steps per second)">
         {[2, 5, 10, 25, 60].map(v => <option key={v} value={v}>{v}/s</option>)}
       </select>
+      <RecordButton />
       <span className="key-hint muted">space play, arrows step</span>
     </footer>
   );

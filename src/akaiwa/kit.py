@@ -10,6 +10,10 @@ from __future__ import annotations
 
 import numpy as np
 
+# Bumped whenever the wire format changes; kits hard-fail on mismatch so a
+# stale submission is caught at validation instead of playing noops.
+PROTOCOL_VERSION = 1
+
 _ARRAY_DTYPES = {
     "terrain": np.int8,
     "sensor_mask": bool,

@@ -43,7 +43,11 @@ function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
   const snap = replay.states[local];
   const finished = snap.done && local === replay.states.length - 1;
   return (
-    <div className="mini-board" onClick={onZoom} title="click to zoom in">
+    <div className="mini-board" onClick={onZoom} title="click to zoom in"
+      role="button" tabIndex={0}
+      onKeyDown={ev => {
+        if (ev.key === 'Enter') { ev.preventDefault(); onZoom(); }
+      }}>
       <canvas ref={canvasRef} width={BOARD_PX} height={BOARD_PX} />
       {finished && snap.winner !== null && (
         <div className="mini-winner"

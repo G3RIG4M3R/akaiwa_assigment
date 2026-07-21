@@ -149,7 +149,9 @@ class AkaiwaEnv(_PZBase):
     def _resolve_beams(self, unit_acts: np.ndarray):
         st, p = self.state, self.state.params
         n = p.map_size
-        damage: dict[tuple[int, int], int] = {}  # tile -> summed base damage (x100)
+        # tile -> {firing team -> summed base damage (x100)}; a team's own
+        # beams never hurt its own units or buildings (no friendly fire)
+        damage: dict[tuple[int, int], dict[int, int]] = {}
         for u in sorted(st.units.values(), key=lambda u: u.uid):
             atype, dx, dy = self._slot_action(unit_acts, u)
             if atype != A_BEAM:
@@ -163,16 +165,21 @@ class AkaiwaEnv(_PZBase):
                 for ay in (-1, 0, 1):
                     x, y = (tx + ax) % n, (ty + ay) % n
                     frac = 1.0 if (ax, ay) == (0, 0) else p.beam_dropoff
-                    damage[(x, y)] = damage.get((x, y), 0) + int(frac * 100)
+                    bucket = damage.setdefault((x, y), {})
+                    bucket[u.team] = bucket.get(u.team, 0) + int(frac * 100)
         if not damage:
             return
+
+        def foreign(tile: tuple[int, int], team: int) -> int:
+            return sum(v for t, v in damage.get(tile, {}).items() if t != team)
+
         for u in list(st.units.values()):
-            d = damage.get((u.x, u.y), 0)
+            d = foreign((u.x, u.y), u.team)
             u.hp -= (d * p.beam_unit_damage) // 100
             if u.hp <= 0:
                 self._remove_unit(u)
         for b in list(st.buildings.values()):
-            d = max(damage.get(t, 0) for t in b.tiles())
+            d = max(foreign(t, b.team) for t in b.tiles())
             b.hp -= (d * p.beam_building_damage) // 100
             if b.hp <= 0:
                 self._remove_building(b)
@@ -197,10 +204,17 @@ class AkaiwaEnv(_PZBase):
         st, p = self.state, self.state.params
         btiles = st.building_tile_map()
         units = sorted(st.units.values(), key=lambda u: u.uid)
+        # energy priority rotates each step so no rover permanently outranks
+        # its teammates when the pool is short (collision ties stay uid-based)
+        if units:
+            k = st.step % len(units)
+            budget_order = units[k:] + units[:k]
+        else:
+            budget_order = units
         target: dict[int, tuple[int, int]] = {}
         moving: dict[int, bool] = {}
-        reserved = [0] * self.num_teams  # per-team energy budget, uid priority
-        for u in units:
+        reserved = [0] * self.num_teams  # per-team energy budget
+        for u in budget_order:
             atype, _, _ = self._slot_action(unit_acts, u)
             tgt = None
             if int(atype) in MOVE_DELTAS:
@@ -234,7 +248,8 @@ class AkaiwaEnv(_PZBase):
                     changed = True
                 elif len(movers) > 1 and not own_hab_all:
                     teams = {m.team for m in movers}
-                    losers = movers if len(teams) > 1 else movers[1:]
+                    losers = (movers if len(teams) > 1
+                              else sorted(movers, key=lambda m: m.uid)[1:])
                     for m in losers:
                         moving[m.uid], target[m.uid] = False, (m.x, m.y)
                     changed = True

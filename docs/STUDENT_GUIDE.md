@@ -118,6 +118,16 @@ Invalid actions are silently ignored by the engine, so you cannot crash a
 match with a bad action, but you also get no error message: check your
 stderr log and the viewer when something seems to do nothing.
 
+Details that trip people up:
+
+- The map is a torus, but **buildings cannot straddle the seam**: a habitat
+  whose 2x2 block would cross the map edge silently fails to build.
+- **Beams never damage your own team** - blast overlap with your own units
+  and buildings is safe; only rival teams take damage.
+- The first message of a match carries a `protocol` version; the kit's
+  `main.py` exits with an error if it does not match, so an outdated kit
+  fails validation loudly instead of playing noops on tournament day.
+
 Debug annotations (`kit.line`, `kit.circle`, `kit.mark`, `kit.text`) are
 drawn on the replay in your team color. They cost nothing and are the
 fastest way to see what your policy is thinking; use them from day one.
@@ -220,7 +230,7 @@ Docker image (this is what runs on tournament day):
 
 ```bash
 docker build -t akaiwa-eval .        # once, from the repo root
-docker run --rm -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
+docker run --rm --network none -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
     akaiwa-eval validate /sub.zip
 ```
 

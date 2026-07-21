@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from ..env import AkaiwaEnv
-from ..kit import obs_to_json
+from ..kit import PROTOCOL_VERSION, obs_to_json
 from ..params import EnvParams, revealed_dict
 from ..replay import RecordEpisode
 from .bot_process import BotProcess
@@ -54,6 +54,7 @@ async def run_match(bot_paths: list[str], names: list[str], seed: int,
                        "obs": obs_to_json(obs[a]),
                        "remainingOverageTime": round(bots[i].overage_left, 3)}
                 if first:
+                    msg["protocol"] = PROTOCOL_VERSION
                     msg["revealed_params"] = revealed_dict(p)
                 msgs.append(msg)
             first = False

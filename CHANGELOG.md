@@ -8,6 +8,16 @@ pre-release and may change without a bump.
 
 ## [Unreleased]
 
+### Rule changes (affect agents)
+
+- **Beams no longer damage the firing team.** Blast overlap with your own
+  units and buildings is safe; only rival teams take damage.
+- **Movement energy priority rotates** each step when the team energy pool
+  cannot fund every requested move, so no rover permanently outranks its
+  teammates. Same-tile collision ties remain unit-id based.
+- The first protocol message now carries a `protocol` version; current kits
+  hard-fail on mismatch (protocol version 1).
+
 ### Added
 
 - Engine: 32×32 4-fold-symmetric maps, fog of war, day/night + global dust
@@ -28,8 +38,12 @@ pre-release and may change without a bump.
   transparently decompresses.
 - PPO baseline + Colab notebook + submission kit template.
 - `akaiwa validate` submission checker (structure, protocol, both seats,
-  timing) and an eval Docker image (`Dockerfile`) so students test against
-  the exact tournament environment.
+  timing, zip size limit, forbidden-import scan) and an eval Docker image
+  (`Dockerfile`, run with `--network none`) so students test against the
+  exact tournament environment.
+- Golden replay regression test: the engine must reproduce a recorded game
+  bit-for-bit; rule changes now require consciously regenerating it.
+- Viewer: record playback to a video file; per-agent stderr logs capped.
 - Sample tournament bundled with the viewer
   (`?tournament=demo-tournament/tournament.json`).
 

@@ -47,6 +47,13 @@ for line in sys.stdin:
 '''
 
 
+MAX_ZIP_MB = 100
+# best-effort scan for imports a submission must not use (no network access
+# at evaluation); warnings only - the Docker sandbox is the real enforcement
+SUSPICIOUS_IMPORTS = ("requests", "urllib", "socket", "http", "ftplib",
+                      "smtplib", "subprocess")
+
+
 class Report:
     def __init__(self):
         self.failed = False
@@ -75,6 +82,20 @@ def _find_main(root: Path, rep: Report) -> Path | None:
         return None
     rep.fail("no main.py at the top level or one folder deep")
     return None
+
+
+def _scan_imports(kit_root: Path, rep: Report) -> None:
+    import re
+    pattern = re.compile(
+        r"^\s*(?:import|from)\s+(" + "|".join(SUSPICIOUS_IMPORTS) + r")\b",
+        re.MULTILINE)
+    hits = []
+    for py in kit_root.rglob("*.py"):
+        for m in pattern.finditer(py.read_text(errors="replace")):
+            hits.append(f"{py.name}: {m.group(1)}")
+    if hits:
+        rep.warn("imports that will fail at evaluation (no network, "
+                 "no subprocesses): " + ", ".join(sorted(set(hits))))
 
 
 def _agent_acted(replay_path: Path, agent: str) -> bool:
@@ -135,6 +156,10 @@ def validate(submission: str | Path, steps: int = 40,
         if submission.suffix == ".zip":
             if " " in submission.stem:
                 rep.warn("zip name contains spaces; use teamname.zip")
+            size_mb = submission.stat().st_size / 1e6
+            if size_mb > MAX_ZIP_MB:
+                rep.fail(f"zip is {size_mb:.0f} MB; the limit is {MAX_ZIP_MB} MB")
+                return 1
             kit_root = workdir / "kit"
             try:
                 with zipfile.ZipFile(submission) as zf:
@@ -153,6 +178,7 @@ def validate(submission: str | Path, steps: int = 40,
         main_py = _find_main(kit_root, rep)
         if main_py is None:
             return 1
+        _scan_imports(kit_root, rep)
         try:
             asyncio.run(_run_checks(main_py, workdir, rep, steps,
                                     soft_limit, overage))

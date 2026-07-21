@@ -105,7 +105,7 @@ Docker image, which is the exact tournament environment:
 akaiwa validate teamname.zip
 # or, bit-for-bit identical to evaluation day:
 docker build -t akaiwa-eval .
-docker run --rm -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
+docker run --rm --network none -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
     akaiwa-eval validate /sub.zip
 ```
 
