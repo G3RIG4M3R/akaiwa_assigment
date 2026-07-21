@@ -86,7 +86,9 @@ export const useStore = create<ViewerState>((set, get) => ({
     }
     const replay = decompress(data);
     set({ replay, names: teamNames(replay), step: 0, playing: false,
-          hoverTile: null, loadedReplayName: sourceName, viewMode: 'single' });
+          hoverTile: null, loadedReplayName: sourceName, viewMode: 'single',
+          // debugging context: annotations on, unless inside a tournament
+          showAnnotations: get().tournament === null });
   },
 
   clockEnd: () => {
@@ -110,7 +112,10 @@ export const useStore = create<ViewerState>((set, get) => ({
   setSpeed: speed => set({ speed }),
   setHover: hoverTile => set({ hoverTile }),
   setShowAnnotations: showAnnotations => set({ showAnnotations }),
-  setTournament: (tournament, tournamentUrl) => set({ tournament, tournamentUrl }),
+  // watching a tournament is presentation, not debugging: annotations off
+  // unless the viewer turns them on (opening a replay directly re-enables)
+  setTournament: (tournament, tournamentUrl) =>
+    set({ tournament, tournamentUrl, showAnnotations: false }),
   setViewMode: viewMode => set({ viewMode, playing: false, step: 0 }),
   setGridStage: gridStage => set({ gridStage, step: 0 }),
   setClockMax: clockMax => set({ clockMax }),

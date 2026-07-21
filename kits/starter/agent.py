@@ -80,8 +80,11 @@ class Agent:
                     break
 
         annotations = []
-        if hab_tiles:  # example: label home base in the viewer
-            hx, hy = hab_tiles[0]
-            annotations.append(kit.circle(hx + 0.5, hy + 0.5, 2))
-            annotations.append(kit.text(hx + 0.5, hy - 1.2, "home"))
+        # Debug drawings render in the viewer in your team color (toggle in
+        # the legend panel). Uncomment to see the channel work, then draw
+        # what your own policy is thinking:
+        # if hab_tiles:
+        #     hx, hy = hab_tiles[0]
+        #     annotations.append(kit.circle(hx + 0.5, hy + 0.5, 2))
+        #     annotations.append(kit.text(hx + 0.5, hy - 1.2, "home"))
         return {"units": units, "spawn": spawn, "annotations": annotations}
