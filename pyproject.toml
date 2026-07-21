@@ -11,6 +11,9 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = ["numpy>=1.24"]
 
+[project.scripts]
+akaiwa = "akaiwa.runner.cli:main"
+
 [project.optional-dependencies]
 pettingzoo = ["pettingzoo>=1.24"]
 dev = ["pytest>=7"]

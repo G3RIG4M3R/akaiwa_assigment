@@ -16,14 +16,14 @@ akaiwa/
 │   ├── wrappers.py           # gym single-team wrapper, obs/action flattening,
 │   │                         #   param whitelist (S3 wrappers.py:66 pattern)
 │   └── replay.py             # delta-compressed JSON replays (S2 pattern)
-├── src/runner/               # match runner + tournament CLI (`akaiwa` cmd)
-│   ├── process.py            # async subprocess, stdio JSON, overage timer (S3 luxai_runner)
-│   ├── episode.py            # best-of-3 with spawn rotation
+├── src/akaiwa/runner/        # match runner + CLI (`akaiwa` cmd)
+│   ├── bot_process.py        # async subprocess, stdio JSON, overage timer (S3 luxai_runner)
+│   ├── episode.py            # best-of-N with seat rotation
 │   └── tournament/           # matchmaking + TrueSkill (openskill), leaderboard export
-├── kits/python/              # student starter kit
+├── kits/python/starter/      # student starter kit (self-contained)
 │   ├── main.py               # do-not-edit stdio loop
-│   ├── agent.py              # Agent.act(step, obs, remaining_overage)
-│   └── lux/ -> ak/           # obs parsing helpers, memory-map scaffold
+│   ├── kit.py                # obs JSON -> numpy helpers
+│   └── agent.py              # Agent.act(obs, remaining_overage) — the edit surface
 ├── src/akaiwa/bots/          # scripted sparring bots (not submittable)
 ├── baselines/
 │   └── ppo/                  # CleanRL-style PPO self-play, Colab notebook

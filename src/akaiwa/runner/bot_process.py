@@ -1,0 +1,123 @@
+"""One agent subprocess speaking newline-delimited JSON over stdio.
+
+Timing follows the Lux convention: `soft_limit` seconds per step are free;
+anything beyond drains a per-match overage bank. An empty bank, a dead
+process, or repeated garbage output freezes the bot (it plays noops from
+then on) — the match itself always continues.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+import time
+from pathlib import Path
+
+MAX_CONSECUTIVE_ERRORS = 5
+
+
+class BotProcess:
+    def __init__(self, main_py: str | Path, agent: str,
+                 soft_limit: float = 3.0, overage: float = 60.0,
+                 log_dir: str | Path | None = None):
+        self.main_py = Path(main_py).resolve()
+        self.agent = agent
+        self.soft_limit = soft_limit
+        self.overage_left = overage
+        self.frozen = False
+        self.freeze_reason: str | None = None
+        self._errors = 0
+        self.log_path = Path(log_dir) / f"{agent}.log" if log_dir else None
+        if self.log_path:
+            self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self.proc: asyncio.subprocess.Process | None = None
+        self._stderr_task: asyncio.Task | None = None
+
+    async def start(self):
+        if not self.main_py.exists():
+            raise FileNotFoundError(f"bot entrypoint not found: {self.main_py}")
+        self.proc = await asyncio.create_subprocess_exec(
+            sys.executable, "-u", str(self.main_py),
+            cwd=self.main_py.parent,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+        )
+        self._stderr_task = asyncio.create_task(self._pump_stderr())
+
+    async def _pump_stderr(self):
+        f = open(self.log_path, "w") if self.log_path else None
+        try:
+            while True:
+                line = await self.proc.stderr.readline()
+                if not line:
+                    break
+                text = line.decode(errors="replace")
+                if f:
+                    f.write(text)
+                    f.flush()
+                else:
+                    sys.stderr.write(f"[{self.agent}] {text}")
+        finally:
+            if f:
+                f.close()
+
+    def _freeze(self, reason: str):
+        self.frozen = True
+        self.freeze_reason = reason
+
+    async def step(self, msg: dict) -> dict | None:
+        """Send one message, await one action line. None => play noop."""
+        if self.frozen:
+            return None
+        try:
+            self.proc.stdin.write((json.dumps(msg) + "\n").encode())
+            await self.proc.stdin.drain()
+            t0 = time.monotonic()
+            line = await asyncio.wait_for(
+                self.proc.stdout.readline(),
+                timeout=self.soft_limit + self.overage_left)
+            elapsed = time.monotonic() - t0
+            if elapsed > self.soft_limit:
+                self.overage_left -= elapsed - self.soft_limit
+                if self.overage_left <= 0:
+                    self._freeze("overage time exhausted")
+                    return None
+            if not line:
+                self._freeze("process closed stdout")
+                return None
+            data = json.loads(line)
+            self._errors = 0
+            actions = data.get("actions")
+            return actions if isinstance(actions, dict) else None
+        except asyncio.TimeoutError:
+            self._freeze("step timeout")
+            return None
+        except json.JSONDecodeError:
+            self._errors += 1
+            if self._errors >= MAX_CONSECUTIVE_ERRORS:
+                self._freeze(f"{MAX_CONSECUTIVE_ERRORS} consecutive invalid lines")
+            return None
+        except (BrokenPipeError, ConnectionResetError):
+            self._freeze("process died")
+            return None
+
+    async def close(self, final_msg: dict | None = None):
+        if self.proc is None:
+            return
+        try:
+            if final_msg is not None and self.proc.stdin and not self.frozen:
+                self.proc.stdin.write((json.dumps(final_msg) + "\n").encode())
+                await self.proc.stdin.drain()
+            if self.proc.stdin:
+                self.proc.stdin.close()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        try:
+            await asyncio.wait_for(self.proc.wait(), timeout=3.0)
+        except asyncio.TimeoutError:
+            self.proc.kill()
+            await self.proc.wait()
+        if self._stderr_task:
+            await self._stderr_task
