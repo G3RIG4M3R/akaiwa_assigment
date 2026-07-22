@@ -36,18 +36,155 @@ Open the viewer (`cd viewer && npm install && npm run dev`, or the hosted copy) 
 
 ## 2. Game rules
 
-The engine source ([src/akaiwa/env.py](../src/akaiwa/env.py)) is the authoritative ruleset. Summary:
+The engine source ([src/akaiwa/env.py](../src/akaiwa/env.py)) is the authoritative ruleset. All constants below are the current defaults from [src/akaiwa/params.py](../src/akaiwa/params.py).
 
-- 2-4 teams play on a 32x32 grid. The map is a torus: movement, vision, and beam attacks wrap around the edges. Buildings cannot straddle the map edge.
-- Fog of war applies. A team sees only what its rovers and buildings can see.
-- Rovers mine ice and ore and transfer them to a habitat, which refines them into water and metal. Metal builds rovers and buildings.
-- Terraform points accrue from habitats, greenhouses, and atmosphere processors. Point thresholds unlock stages. Stages unlock buildings.
-- Matches run 1024 steps. At the end, teams are ranked by terraforming stage, then terraform points, then stored resources. The top-ranked team wins the colonization victory. Destroying every rival habitat ends the match early with a domination victory.
-- Games are best-of-3 series on the same map with the same hidden parameters. Seats rotate between games.
-- Several physics constants are randomized per game and hidden: move cost, sensor range, storm timing, beam parameters, and mining yields. The values in `revealed_params` are the only ones an agent is told.
-- Beams never damage the firing team.
-- Rovers cannot swap positions with enemy rovers. Both movers bounce. Swaps between rovers of the same team are allowed.
-- Invalid actions are ignored by the engine without an error message.
+### Map
+
+2-4 teams play on a 32x32 grid. The map is a torus: movement, vision, and beam attacks wrap around the edges. Buildings cannot straddle the map edge. Maps are procedurally generated with 4-fold rotational symmetry and each team starts in an equivalent quadrant.
+
+Fixed engine constants:
+
+| constant | value |
+| --- | --- |
+| map size | 32 x 32 |
+| match length | 1024 steps |
+| rovers per team | 16 max |
+| buildings per team | 24 max |
+| day / night | 30 / 20 steps (50-step cycle) |
+| storm duration | 15 steps |
+| energy pool cap | 500 |
+| rover hp | 4 |
+| rover cargo | 50 (ice + ore combined) |
+| step time limit | 3 s soft + 60 s overage bank per match |
+
+Starting position per team:
+
+| asset | amount |
+| --- | --- |
+| habitat | 1 (2x2) |
+| rovers | 2 |
+| energy | 150 |
+| water | 10 |
+| metal | 30 |
+| guaranteed deposits | ice and ore within a few tiles of the habitat |
+
+Tile types:
+
+| tile | effect |
+| --- | --- |
+| plain | passable, buildable |
+| ice deposit | passable, mining yields ice |
+| ore deposit | passable, mining yields ore |
+| crater | impassable |
+| dust field | passable, movement costs double, reduces vision |
+
+Deposits do not deplete.
+
+### Rovers
+
+A rover has 4 hp and a cargo hold for 50 units of ice and ore combined. A team controls at most 16 rovers, addressed by fixed slot indices in the action array. New rovers cost 10 metal, are spawned by setting the habitat's flag in the `spawn` array, and appear on a free tile of that habitat.
+
+Rover actions, one per rover per step:
+
+| action | effect |
+| --- | --- |
+| move (N/E/S/W) | costs `move_cost` energy from the team pool, doubled when standing on dust; blocked by craters and buildings, except own habitat tiles, where own rovers may stack |
+| mine | on a deposit tile, adds `ice_per_mine` or `ore_per_mine` to cargo, up to the cargo limit |
+| transfer | within distance 1 of an own habitat tile, moves all cargo into the team's raw stockpile |
+| beam (dx, dy) | attack, see Combat |
+| build (dx, dy) | constructs a building on an adjacent tile, see Buildings |
+
+Two rovers moving onto the same tile bounce (same-team ties resolve by unit id). Rovers cannot swap positions with enemy rovers. Same-team swaps are allowed. If the team energy pool cannot fund every requested move, priority rotates between rovers each step.
+
+### Resources
+
+Mined **ice** and **ore** ride in rover cargo until transferred to a habitat, where they enter the team's raw stockpile and are refined each step:
+
+| input | output | rate |
+| --- | --- | --- |
+| 4 ice | 1 water | all available raw ice converts every step, remainder carries |
+| 5 ore | 1 metal | all available raw ore converts every step, remainder carries |
+
+Water and metal pay for buildings and rovers. Neither is consumed by anything else.
+
+**Energy** is a single team-wide pool, capped at 500:
+
+| source / sink | amount | condition |
+| --- | --- | --- |
+| habitat | +8 per step | always, including night and storms |
+| solar array | +`solar_efficiency` per step | daylight only, zero during storms |
+| rover move | -`move_cost` | doubled when standing on dust |
+| beam | -`beam_cost` | per shot |
+
+The day/night cycle is 50 steps: 30 day, 20 night.
+
+### Buildings
+
+Rovers build with a build action aimed at one of the 8 adjacent tiles. The target must be a visible plain tile with no unit and no building. Extra habitats occupy a 2x2 block anchored at the target tile, and the whole block must satisfy the same conditions. A team owns at most 24 buildings.
+
+| building | size | cost | hp | requires | effect |
+| --- | --- | --- | --- | --- | --- |
+| habitat (start) | 2x2 | - | 100 | - | spawns rovers, refines, +1 TP/step, +8 energy/step |
+| solar array | 1x1 | 15 metal | 20 | stage 1 | +`solar_efficiency` energy/step in daylight |
+| greenhouse | 1x1 | 20 metal + 10 water | 30 | stage 2 | +2 TP/step |
+| habitat (extra) | 2x2 | 50 metal + 20 water | 100 | stage 2 | same as starting habitat |
+| atmosphere processor | 1x1 | 80 metal + 40 water | 50 | stage 3 | +8 TP/step |
+
+### Terraforming stages
+
+Terraform points (TP) accumulate from buildings as listed above. Stages unlock at TP thresholds and never regress:
+
+| stage | unlocks at | grants |
+| --- | --- | --- |
+| 1 | start | rovers, solar arrays, mining, refining |
+| 2 | 200 TP | greenhouses, extra habitats |
+| 3 | 600 TP | atmosphere processors |
+
+### Combat
+
+A beam targets a tile within Chebyshev distance `beam_range` of the rover and costs `beam_cost` energy from the team pool. Damage:
+
+| location | vs rovers | vs buildings |
+| --- | --- | --- |
+| target tile | 2 hp | 20 hp |
+| 8 surrounding tiles | 2 x `beam_dropoff` hp | 20 x `beam_dropoff` hp |
+
+Reference: an undamaged rover (4 hp) dies to 2 direct hits, a solar array (20 hp) to 1, a habitat (100 hp) to 5. Multiple beams landing on the same tile in one step stack. Beams never damage the firing team. A team whose last habitat is destroyed is eliminated and its units and buildings are removed.
+
+### Vision
+
+Each rover and building tile projects vision power `1 + sensor_range - distance` (Chebyshev) onto tiles within `sensor_range`. Contributions stack. Dust tiles subtract `dust_vision_reduction`, and an active storm subtracts it everywhere. A tile is visible when its total power is positive. Own units and buildings are always visible. There is no engine-side memory: what leaves vision disappears from the observation.
+
+### Storms
+
+A global dust storm starts every `storm_period` steps and lasts `storm_duration` steps (revealed, 15). During a storm solar arrays produce nothing and vision is reduced globally.
+
+### Victory
+
+Matches run 1024 steps. At the end, teams are ranked by terraforming stage, then terraform points, then stored resources. The top-ranked team wins the colonization victory. Destroying every rival habitat ends the match early with a domination victory. Games are best-of-3 series on the same map with the same hidden parameters, seats rotating.
+
+### Resolution order
+
+Within one step: beams, then movement, then mine/transfer/build/spawn, then refining and energy and TP, then storm updates, then victory checks. Invalid actions are ignored by the engine without an error message.
+
+### Hidden parameters
+
+These are sampled once per game, held constant across the best-of-3 series, and never revealed at runtime. The sampling ranges are public (defined in [src/akaiwa/params.py](../src/akaiwa/params.py)):
+
+| parameter | sampled from | governs |
+| --- | --- | --- |
+| `move_cost` | 1, 2, 3 | energy per rover move |
+| `sensor_range` | 2, 3, 4 | vision radius of rovers and buildings |
+| `dust_vision_reduction` | 1, 2, 3 | vision power lost on dust and in storms |
+| `storm_period` | 40, 50, 60, 70, 80 | steps between storm onsets |
+| `solar_efficiency` | 3, 4, 5 | energy per solar array per daylight step |
+| `beam_cost` | 6, 8, 10 | energy per beam shot |
+| `beam_range` | 3, 4, 5 | beam targeting distance |
+| `beam_dropoff` | 0.25, 0.5, 1.0 | damage multiplier on surrounding tiles |
+| `ice_per_mine` | 2, 3, 4 | ice per mine action |
+| `ore_per_mine` | 1, 2, 3 | ore per mine action |
+
+Everything an agent is told at runtime arrives in `revealed_params`: the fixed constants, the costs, the refining rates, the TP rates and thresholds, and the storm duration. The ten parameters above are absent from it and can only be estimated from observation.
 
 ## 3. The agent interface
 
