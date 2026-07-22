@@ -1,6 +1,6 @@
 """Submission validator: `akaiwa validate my_submission.zip`.
 
-Students run this before uploading to Canvas (ideally inside the eval Docker
+Participants run this before submitting (ideally inside the eval Docker
 image, so "works on my machine" means "works on tournament day"). Checks:
 
 1. structure: exactly one kit with main.py at the top level or one deep
@@ -182,7 +182,7 @@ def validate(submission: str | Path, steps: int = 40,
         try:
             asyncio.run(_run_checks(main_py, workdir, rep, steps,
                                     soft_limit, overage))
-        except Exception as e:  # noqa: BLE001 - report anything to the student
+        except Exception as e:  # noqa: BLE001 - report anything to the participant
             rep.fail(f"validator crashed while running the bot: {e!r}")
 
     print("result: FAIL, fix the [FAIL] lines above" if rep.failed

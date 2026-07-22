@@ -1,7 +1,7 @@
 """Single-elimination bracket tournament.
 
-Flow: students upload zipped kits to Canvas; you drop the downloaded zips
-(or unzipped folders) into one directory and run
+Flow: collect submitted kits (zip archives or folders) into one directory
+and run
 
     akaiwa bracket submissions/ -o tournament/ --seeds 3 --seed 42
 
@@ -33,7 +33,7 @@ def _extract_zips(subs_dir: Path):
 
 
 def discover_players(subs_dir: str | Path) -> dict[str, Path]:
-    """name -> main.py path. Accepts folders and Canvas zip downloads; a
+    """name -> main.py path. Accepts folders and zip archives; a
     kit's main.py may sit at the folder root or one level deeper (zips often
     wrap an inner folder)."""
     subs_dir = Path(subs_dir)

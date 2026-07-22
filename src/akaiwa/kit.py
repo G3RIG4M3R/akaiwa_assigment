@@ -2,7 +2,7 @@
 
 The engine's observations are numpy arrays; over the stdio protocol they
 travel as JSON lists. `obs_to_json`/`obs_from_json` convert between the two.
-The Python starter kit ships its own copy of `obs_from_json` so student
+The Python starter kit ships its own copy of `obs_from_json` so participant
 submissions stay self-contained.
 """
 

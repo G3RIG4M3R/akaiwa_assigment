@@ -45,7 +45,7 @@ pre-release and may change without a bump.
 - PPO baseline + Colab notebook + submission kit template.
 - `akaiwa validate` submission checker (structure, protocol, both seats,
   timing, zip size limit, forbidden-import scan) and an eval Docker image
-  (`Dockerfile`, run with `--network none`) so students test against the
+  (`Dockerfile`, run with `--network none`) so participants test against the
   exact tournament environment.
 - Golden replay regression test: the engine must reproduce a recorded game
   bit-for-bit; rule changes now require consciously regenerating it.

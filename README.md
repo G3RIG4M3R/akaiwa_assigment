@@ -2,54 +2,67 @@
 
 [![CI](https://github.com/tamastheactual/akaiwa/actions/workflows/ci.yml/badge.svg)](https://github.com/tamastheactual/akaiwa/actions/workflows/ci.yml)
 
-A multi-agent reinforcement learning competition environment: 2-4 teams of
-rovers race to terraform Mars on a partially observable, procedurally
-generated grid. Built for the Collective Intelligence course; teams submit
-trained Python agents that face each other in a bracket tournament at the
-end of the semester.
+A multi-agent reinforcement learning competition environment. Two to four
+teams of rovers compete to terraform Mars on a partially observable,
+procedurally generated grid; agents are submitted as self-contained Python
+kits and face each other in bracket tournaments.
 
-**Participating in the course? Start with the
-[student guide](docs/STUDENT_GUIDE.md)** - it covers everything from setup
-to a validated submission.
+**Live viewer:** [tamastheactual.github.io/akaiwa](https://tamastheactual.github.io/akaiwa/) -
+load the bundled demo match or the 16-player demo tournament from the
+landing page.
 
-**Play in the browser:** [replay viewer](https://tamastheactual.github.io/akaiwa/)
-(load the built-in demo match or demo tournament from the landing page).
+**Building an agent?** Start with the
+[participant guide](docs/STUDENT_GUIDE.md): setup, interface reference,
+solution paths, packaging, and validation.
 
-## The game in one paragraph
+## The game
 
 Rovers mine ice and ore and haul them to habitats, which refine them into
 water and metal. Metal builds rovers, solar arrays, and, as a team advances
 through three terraforming stages, greenhouses and atmosphere processors,
 which generate the terraform points that unlock the next stage. The 32x32
-map is a torus with fog of war, day/night cycles, and periodic dust storms.
-Several physics parameters are randomized per game and hidden, so strong
-agents estimate them in play. Matches run 1024 steps: the better colony at
-the end (stage, then terraform points, then resources) takes the
-colonization victory, and destroying all rival habitats ends it early by
-domination. The rules summary and full interface reference live in the
-[student guide](docs/STUDENT_GUIDE.md); the engine source
-([src/akaiwa/env.py](src/akaiwa/env.py)) is the ground truth.
+map is a torus with fog of war, day/night cycles, and periodic dust storms;
+several physics parameters are randomized per game and hidden, so strong
+agents estimate them in play.
 
-## Why it is interesting to play (and to teach)
+Matches run 1024 steps. The better colony at the end - highest terraforming
+stage, then terraform points, then stored resources - takes the
+**colonization victory**; destroying every rival habitat ends the match
+early by **domination**. Games are played as best-of-3 series on the same
+map and hidden parameters with seats rotating, so knowledge carried between
+games pays off.
 
-- **Partial observability**: agents must build and maintain their own map.
-- **Hidden dynamics**: per-game randomized parameters reward online
-  system identification, and best-of-3 series on the same parameters reward
-  carrying knowledge between matches.
-- **Real multi-agent trade-offs**: economy vs. aggression, 2-4 team games,
-  intra-team coordination of up to 16 units under one policy.
-- **Trainable on free compute**: the engine is pure numpy at ~6,000
-  steps/s; the included PPO baseline trains on a Colab T4 or a laptop CPU.
+The engine source ([src/akaiwa/env.py](src/akaiwa/env.py)) is the
+authoritative ruleset; agent-facing changes are tracked in
+[CHANGELOG.md](CHANGELOG.md).
+
+## Components
+
+- **Engine**: pure numpy, ~6,000 steps/s single core, PettingZoo-style API,
+  usable in-process for training without any serialization.
+- **Match runner**: language-agnostic newline-JSON stdio protocol,
+  per-step time limits with an overage bank, per-agent logs, versioned
+  protocol handshake.
+- **Tournament runner**: single-elimination brackets over a directory of
+  kit folders or zips; best-of-N per pairing on distinct map seeds with
+  seat swapping; live-updating `tournament.json`.
+- **Submission validator**: structure, protocol, both seats, timing,
+  size and import checks; ships with a Docker evaluation image.
+- **Replay viewer**: browser-based playback, tournament grid with a shared
+  clock, spoiler-guarded bracket with progressive reveal, terraform-point
+  chart, debug-annotation rendering, video export, light and dark themes.
+- **RL baseline**: self-contained PPO (torch + numpy) with a Colab
+  notebook, plus a scripted opponent for sparring.
 
 ## Repository map
 
 | path | contents |
 | --- | --- |
-| [docs/STUDENT_GUIDE.md](docs/STUDENT_GUIDE.md) | participant walkthrough: setup to submission |
+| [docs/STUDENT_GUIDE.md](docs/STUDENT_GUIDE.md) | participant guide: setup to validated submission |
 | [src/akaiwa/](src/akaiwa/) | engine, match runner, tournament runner, CLI |
-| [kits/](kits/) | starter template, RL baseline, scripted opponent |
+| [kits/](kits/) | submission template, RL baseline, scripted opponent |
 | [viewer/](viewer/) | browser replay viewer (React + TypeScript) |
-| [tests/](tests/) | engine and tooling test suite |
+| [tests/](tests/) | engine and tooling test suite, golden replay regression |
 | [CHANGELOG.md](CHANGELOG.md) | rule changes that affect agents |
 
 ## Installation
@@ -65,7 +78,7 @@ pytest -q
 
 ## Quick start
 
-Run a best-of-3 series between the starter template and the scripted
+Run a best-of-3 series between the submission template and the scripted
 opponent, then watch it:
 
 ```bash
@@ -91,20 +104,18 @@ from akaiwa import AkaiwaEnv
 
 env = AkaiwaEnv(num_teams=2)
 obs, infos = env.reset(seed=42)
-# obs["player_0"]: dict of numpy arrays; see docs/STUDENT_GUIDE.md
+# obs["player_0"]: dict of numpy arrays; see the participant guide
 ```
 
-## Submissions
+## Submission validation
 
-Participants submit a zipped kit folder; the format, constraints, and
-checklist are in the
-[student guide](docs/STUDENT_GUIDE.md#5-what-a-submission-bundle-is).
-Every submission should be validated first, ideally inside the evaluation
-Docker image, which is the exact tournament environment:
+Submissions are zipped kit folders; format and constraints are specified in
+the [participant guide](docs/STUDENT_GUIDE.md#5-what-a-submission-bundle-is).
+The validator runs the exact evaluation environment:
 
 ```bash
 akaiwa validate teamname.zip
-# or, bit-for-bit identical to evaluation day:
+# or, identical to evaluation day:
 docker build -t akaiwa-eval .
 docker run --rm --network none -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
     akaiwa-eval validate /sub.zip
@@ -112,9 +123,9 @@ docker run --rm --network none -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro"
 
 ## Tournaments
 
-Drop the collected submissions (folders or zips) into one directory and run
-a single-elimination bracket. Every pairing is a best-of-3 on three
-different map seeds with seats swapping:
+Drop collected submissions (folders or zips) into one directory and run a
+bracket. Every pairing is a best-of-3 on three different map seeds with
+seats swapping:
 
 ```bash
 akaiwa bracket submissions/ -o viewer/dist/tournament --seed 42
@@ -124,20 +135,27 @@ cd viewer && npm run preview
 
 `tournament.json` is rewritten after every game, so the viewer follows a
 running bracket live: the grid view plays every game of the current stage
-simultaneously on a shared clock, boards zoom on click, and the bracket
-strip tracks results. A bundled sample is available at
+simultaneously on a shared clock, and boards zoom on click. Results are
+spoiler-guarded - scores, winners, and the names feeding later rounds stay
+hidden until each match card is clicked revealed, so a finished bracket can
+be unveiled match by match. A bundled 16-player sample ships at
 `?tournament=demo-tournament/tournament.json`.
+
+Matches run their full 1024 steps unless a team is eliminated; budget
+tournament runtime accordingly (the 16-player demo takes roughly twenty
+minutes of compute with scripted bots).
 
 ## Development
 
 ```bash
-pytest -q                 # engine + tooling tests
+pytest -q                    # engine + tooling tests, golden replay check
 cd viewer && npm run build   # strict TypeScript + production bundle
 ```
 
 CI runs both on every push. Rule changes that affect agents are recorded in
-[CHANGELOG.md](CHANGELOG.md); the ruleset is versioned and will be frozen
-and tagged before the competition opens.
+[CHANGELOG.md](CHANGELOG.md) and must reproduce the golden replay or
+regenerate it; the ruleset is versioned and will be frozen and tagged
+before a competition opens.
 
 ## License
 

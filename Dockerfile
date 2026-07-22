@@ -1,5 +1,5 @@
 # Evaluation image: exactly what runs on tournament day.
-# Students validate against this so "works locally" means "works on tournament day".
+# Participants validate against this so "works locally" means "works on tournament day".
 #
 #   docker build -t akaiwa-eval .
 #   docker run --rm --network none -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \

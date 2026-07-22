@@ -4,7 +4,7 @@ Match mode:
     akaiwa kits/starter/main.py kits/rules/main.py \
         --seed 42 --best-of 3 -o replays/game
 
-Bracket tournament mode (Canvas zips or kit folders):
+Bracket tournament mode (zip archives or kit folders):
     akaiwa bracket submissions/ -o tournament/ --seeds 3 --seed 42
 
 Submission check:
@@ -26,7 +26,7 @@ def bracket_main(argv):
         prog="akaiwa bracket",
         description="Single-elimination bracket tournament. Each pairing is "
                     "a best-of-N on N different map seeds, seats swapping.")
-    ap.add_argument("submissions", help="dir of kit folders and/or Canvas zips")
+    ap.add_argument("submissions", help="dir of kit folders and/or zip archives")
     ap.add_argument("-o", "--out", required=True,
                     help="output dir (tournament.json + replays)")
     ap.add_argument("--seeds", type=int, default=3,

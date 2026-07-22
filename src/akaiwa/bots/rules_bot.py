@@ -1,6 +1,6 @@
 """Scripted sparring bot. NOT submittable in the competition - it exists to
-validate game balance, give students an opponent, and gate the RL baseline
-(ARCHITECTURE.md phase 5: PPO must beat this).
+validate game balance, provide a sparring opponent, and serve as the bar
+the RL baseline is expected to clear.
 
 Plays only from its own (fog-of-war) observations plus the revealed params:
 builds a terrain memory, mines ice/ore with role-split rovers, hauls to the
