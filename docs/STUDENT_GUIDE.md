@@ -57,9 +57,11 @@ it is a few hundred lines of readable numpy):
   into water and metal. Metal builds rovers and buildings.
 - Terraform points (TP) accrue from habitats (slowly), greenhouses, and
   atmosphere processors. TP thresholds unlock stages; stages unlock
-  buildings. First team to complete stage 3 terraforming wins by
-  colonization. Destroying every rival habitat wins by domination. At step
-  1024 the leader on (stage, TP, resources) wins on timeout.
+  buildings.
+- Matches run the full 1024 steps. At the end, the team with the better
+  colony wins the **colonization victory**: highest terraforming stage,
+  then most TP, then most stored resources. The only early ending is
+  **domination**: destroying every rival habitat.
 - Matches come in best-of-3 series on the same map with the same hidden
   parameters, seats rotating.
 - Several physics constants (move cost, sensor range, storm timing, beam

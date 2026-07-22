@@ -10,6 +10,12 @@ pre-release and may change without a bump.
 
 ### Rule changes (affect agents)
 
+- **Colonization victory is now judged at step 1024**, not raced to: the
+  early-end TP threshold (`colonization_tp`) is removed and matches always
+  run the full length unless a team is wiped out (domination). At the limit
+  the better colony wins: highest stage, then terraform points, then stored
+  resources. Terraforming stages and their unlock thresholds are unchanged.
+
 - **Beams no longer damage the firing team.** Blast overlap with your own
   units and buildings is safe; only rival teams take damage.
 - **Movement energy priority rotates** each step when the team energy pool

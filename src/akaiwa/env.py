@@ -387,15 +387,12 @@ class AkaiwaEnv(_PZBase):
                         self._remove_building(b)
 
     def _check_victory(self) -> list[int]:
+        """Matches run the full max_steps unless a team is wiped out
+        (domination). At the step limit the better colony wins - stage, then
+        terraform points, then stored resources: colonization victory."""
         st, p = self.state, self.state.params
-        colonizers = [t for t in st.teams
-                      if t.alive and t.stage == 3 and t.tp >= p.colonization_tp
-                      and st.team_buildings(t.team, ATMO)]
         alive = [t for t in st.teams if t.alive]
-        if colonizers:
-            st.winner = max(colonizers, key=lambda t: (t.tp, -t.team)).team
-            st.done = True
-        elif len(alive) <= 1:
+        if len(alive) <= 1:
             st.winner = alive[0].team if alive else None
             st.done = True
         elif st.step >= p.max_steps:

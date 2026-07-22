@@ -23,9 +23,10 @@ through three terraforming stages, greenhouses and atmosphere processors,
 which generate the terraform points that unlock the next stage. The 32x32
 map is a torus with fog of war, day/night cycles, and periodic dust storms.
 Several physics parameters are randomized per game and hidden, so strong
-agents estimate them in play. Win by completing terraforming (colonization),
-destroying all rival habitats (domination), or leading on terraform points
-at step 1024. The rules summary and full interface reference live in the
+agents estimate them in play. Matches run 1024 steps: the better colony at
+the end (stage, then terraform points, then resources) takes the
+colonization victory, and destroying all rival habitats ends it early by
+domination. The rules summary and full interface reference live in the
 [student guide](docs/STUDENT_GUIDE.md); the engine source
 ([src/akaiwa/env.py](src/akaiwa/env.py)) is the ground truth.
 

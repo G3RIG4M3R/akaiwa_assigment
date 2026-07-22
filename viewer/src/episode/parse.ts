@@ -89,12 +89,11 @@ export function participantVisible(
   return revealed.has(feeder.id);
 }
 
-export function victoryType(snap: Snapshot, params: Record<string, number>): string {
+export function victoryType(snap: Snapshot, _params: Record<string, number>): string {
   if (snap.winner === null) return 'draw';
-  const w = snap.teams[snap.winner];
   const alive = snap.teams.filter(t => t.alive).length;
-  const hasAtmo = snap.buildings.some(b => b.team === snap.winner && b.btype === 3);
-  if (w.stage === 3 && w.tp >= params.colonization_tp && hasAtmo) return 'colonization victory';
+  // matches run the full step limit unless a team is wiped out; at the limit
+  // the better colony (stage, TP, resources) takes the colonization victory
   if (alive <= 1) return 'domination victory';
-  return 'wins on timeout';
+  return 'colonization victory';
 }

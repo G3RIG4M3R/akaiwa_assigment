@@ -64,7 +64,6 @@ class EnvParams:
     tp_per_atmo: int = 8
     stage2_tp: int = 200
     stage3_tp: int = 600
-    colonization_tp: int = 1000  # colonization victory: stage 3 + built ATMO + this many TP
     energy_cap: int = 500
     habitat_energy: int = 8      # RTG: produced day and night, storms included
     start_energy: int = 150
@@ -117,7 +116,7 @@ REVEALED_PARAMS: tuple[str, ...] = (
     "cost_atmo_metal", "cost_atmo_water",
     "refine_ice_per_water", "refine_ore_per_metal",
     "tp_per_habitat", "tp_per_greenhouse", "tp_per_atmo",
-    "stage2_tp", "stage3_tp", "colonization_tp",
+    "stage2_tp", "stage3_tp",
     "energy_cap", "storm_duration",
 )
 
