@@ -1,4 +1,4 @@
-import type { Replay, Snapshot, StateDelta } from './model';
+import type { Replay, Snapshot, StateDelta, Tournament } from './model';
 
 export const PLAIN = 0, ICE = 1, ORE = 2, CRATER = 3, DUST = 4;
 
@@ -74,6 +74,19 @@ export function teamNames(replay: Replay): string[] {
 
 export function isDay(step: number, params: Record<string, number>): boolean {
   return step % (params.day_length + params.night_length) < params.day_length;
+}
+
+/** A participant name in round r is itself a spoiler: it announces who won
+ *  the feeder match in round r-1. Visible only when that feeder is revealed
+ *  (byes have nothing to spoil). */
+export function participantVisible(
+  t: Tournament, r: number, matchIdx: number, side: 0 | 1,
+  revealed: ReadonlySet<string>,
+): boolean {
+  if (r === 0) return true;
+  const feeder = t.rounds[r - 1]?.[2 * matchIdx + side];
+  if (!feeder || feeder.p2 === null) return true;
+  return revealed.has(feeder.id);
 }
 
 export function victoryType(snap: Snapshot, params: Record<string, number>): string {

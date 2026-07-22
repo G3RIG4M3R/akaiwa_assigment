@@ -6,8 +6,10 @@
 import { ChevronLeft, ChevronRight, Eye, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import type { Replay, TournamentMatch } from '../episode/model';
-import { TEAM_PALETTES, decompress, isAkaiwaReplay } from '../episode/parse';
+import type { Replay, Tournament, TournamentMatch } from '../episode/model';
+import {
+  TEAM_PALETTES, decompress, isAkaiwaReplay, participantVisible,
+} from '../episode/parse';
 import { BOARD_PX, buildTerrainLayer, drawBoard } from '../render/board';
 import { useStore } from '../store';
 
@@ -59,11 +61,17 @@ function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
   );
 }
 
-function GridTile({ match, base }: { match: TournamentMatch; base: string }) {
+function GridTile({ t, r, idx, match, base }: {
+  t: Tournament; r: number; idx: number;
+  match: TournamentMatch; base: string;
+}) {
   const [game, setGame] = useState(0);
   const [replay, setReplay] = useState<Replay | null>(null);
   const load = useStore(s => s.load);
-  const reveal = useStore(s => s.revealResults);
+  const revealed = useStore(s => s.revealedMatches);
+  const reveal = revealed.has(match.id);
+  const p1Visible = participantVisible(t, r, idx, 0, revealed);
+  const p2Visible = participantVisible(t, r, idx, 1, revealed);
   const g = match.games[Math.min(game, match.games.length - 1)];
 
   useEffect(() => {
@@ -76,11 +84,11 @@ function GridTile({ match, base }: { match: TournamentMatch; base: string }) {
   return (
     <div className="grid-tile">
       <div className="tile-head">
-        <span className="p1">{match.p1}</span>
+        <span className="p1">{p1Visible ? match.p1 : '?'}</span>
         <span className="vs">
           {reveal ? `${match.score[0]}-${match.score[1]}` : 'vs'}
         </span>
-        <span className="p2">{match.p2}</span>
+        <span className="p2">{p2Visible ? match.p2 : '?'}</span>
         <span className="tile-games">
           {match.games.map((_, i) => (
             <button key={i} className={i === game ? 'active' : ''}
@@ -107,20 +115,22 @@ export function GridView() {
 
   const base = url ? url.slice(0, url.lastIndexOf('/') + 1) : '';
   const matches = (tournament.rounds[round] ?? [])
-    .filter(m => m.p2 !== null && m.games.length > 0);
-  const shown = matches.filter(m => !hidden.has(m.id));
+    .map((m, idx) => ({ m, idx }))
+    .filter(({ m }) => m.p2 !== null && m.games.length > 0);
+  const shown = matches.filter(({ m }) => !hidden.has(m.id));
 
   // shared clock bound = longest game currently on screen
   useEffect(() => {
     let live = true;
-    Promise.all(shown.flatMap(m => m.games.map(g => fetchReplay(base + g.replay))))
+    Promise.all(shown.flatMap(({ m }) =>
+      m.games.map(g => fetchReplay(base + g.replay))))
       .then(rs => {
         if (!live) return;
         const max = Math.max(0, ...rs.filter(Boolean).map(r => r!.states.length - 1));
         setClockMax(max);
       });
     return () => { live = false; };
-  }, [base, shown.map(m => m.id + m.games.length).join(','), setClockMax]);
+  }, [base, shown.map(({ m }) => m.id + m.games.length).join(','), setClockMax]);
 
   const lastRound = tournament.rounds.length - 1;
   return (
@@ -129,8 +139,9 @@ export function GridView() {
         <h2>
           {round === lastRound && matches.length <= 1 ? 'Final' : `Stage ${round + 1}`}
           <span className="muted"> ({shown.length} game{shown.length === 1 ? '' : 's'})</span>
-          {useStore(s => s.revealResults) && tournament.champion
-            && round === lastRound
+          {useStore(s => s.revealedMatches).has(
+            tournament.rounds[lastRound]?.[0]?.id ?? '')
+            && tournament.champion && round === lastRound
             && <span className="champion">, {tournament.champion} takes the red rock</span>}
         </h2>
         <span className="muted stage-indicator">
@@ -154,13 +165,13 @@ export function GridView() {
         )}
       </div>
       <div className="grid-cells" data-count={shown.length}>
-        {matches.map(m => hidden.has(m.id) ? null : (
+        {matches.map(({ m, idx }) => hidden.has(m.id) ? null : (
           <div key={m.id} className="grid-cell">
             <button className="tile-hide" title="hide (student absent)"
               onClick={() => setHidden(new Set([...hidden, m.id]))}>
               <X size={14} />
             </button>
-            <GridTile match={m} base={base} />
+            <GridTile t={tournament} r={round} idx={idx} match={m} base={base} />
           </div>
         ))}
         {shown.length === 0 && (

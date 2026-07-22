@@ -1,11 +1,13 @@
-// Tournament bracket strip. The stage currently shown in the grid view is
-// highlighted; round headers jump the grid view to that stage. Polls
-// tournament.json while the bracket is undecided.
+// Tournament bracket strip with progressive reveal: click a match card to
+// reveal its score and winner. Participant names in later rounds stay hidden
+// until their feeder match is revealed, so nothing spoils ahead of watching.
+// Round headers jump the grid view to that stage; game buttons load replays.
 
-import { Eye, EyeOff, GitBranch } from 'lucide-react';
+import { GitBranch } from 'lucide-react';
 import { useEffect } from 'react';
 
-import type { TournamentMatch } from '../episode/model';
+import type { Tournament, TournamentMatch } from '../episode/model';
+import { participantVisible } from '../episode/parse';
 import { useStore } from '../store';
 
 function roundName(matches: number, isLast: boolean, index: number): string {
@@ -15,22 +17,40 @@ function roundName(matches: number, isLast: boolean, index: number): string {
   return `Round ${index + 1}`;
 }
 
-function MatchCard({ m, onOpenGame, activeReplay, reveal }: {
+function MatchCard({ t, r, idx, m, onOpenGame, activeReplay }: {
+  t: Tournament;
+  r: number;
+  idx: number;
   m: TournamentMatch;
   onOpenGame: (replay: string) => void;
   activeReplay: string | null;
-  reveal: boolean;
 }) {
-  const row = (p: string, score: number | string, won: boolean) => (
-    <div className={`p ${reveal && won ? 'won' : ''}`}>
-      <span className="pname">{p}</span>
-      <span className="score">{reveal ? score : ''}</span>
-    </div>
-  );
+  const revealed = useStore(s => s.revealedMatches);
+  const toggle = useStore(s => s.toggleMatchReveal);
+  const isBye = m.p2 === null;
+  const shown = isBye || revealed.has(m.id);
+
+  const row = (p: string, side: 0 | 1, score: number | string, won: boolean) => {
+    const nameVisible = participantVisible(t, r, idx, side, revealed);
+    return (
+      <div className={`p ${shown && won ? 'won' : ''}`}>
+        <span className={`pname ${nameVisible ? '' : 'hidden-name'}`}>
+          {nameVisible ? p : '?'}
+        </span>
+        <span className="score">{shown ? score : ''}</span>
+      </div>
+    );
+  };
+
   return (
-    <div className={`match ${reveal && m.winner ? 'decided' : 'running'}`}>
-      {row(m.p1, m.p2 ? m.score[0] : 'bye', m.winner === m.p1)}
-      {m.p2 && row(m.p2, m.score[1], m.winner === m.p2)}
+    <div
+      className={`match ${shown && m.winner ? 'decided' : 'running'}`}
+      title={isBye ? undefined
+        : shown ? 'click to hide this result' : 'click to reveal this result'}
+      onClick={() => !isBye && toggle(m.id)}
+    >
+      {row(m.p1, 0, isBye ? 'bye' : m.score[0], m.winner === m.p1)}
+      {m.p2 && row(m.p2, 1, m.score[1], m.winner === m.p2)}
       {m.games.length > 0 && (
         <div className="games">
           {m.games.map((g, i) => (
@@ -38,8 +58,8 @@ function MatchCard({ m, onOpenGame, activeReplay, reveal }: {
               key={i}
               className={activeReplay === g.replay ? 'active' : ''}
               title={`game ${i + 1}, seed ${g.seed}`
-                + (reveal ? `, winner: ${g.winner ?? 'draw'}` : '')}
-              onClick={() => onOpenGame(g.replay)}
+                + (shown ? `, winner: ${g.winner ?? 'draw'}` : '')}
+              onClick={ev => { ev.stopPropagation(); onOpenGame(g.replay); }}
             >
               g{i + 1}
             </button>
@@ -60,8 +80,7 @@ export function Bracket() {
   const viewMode = useStore(s => s.viewMode);
   const setGridStage = useStore(s => s.setGridStage);
   const setViewMode = useStore(s => s.setViewMode);
-  const reveal = useStore(s => s.revealResults);
-  const setReveal = useStore(s => s.setRevealResults);
+  const revealed = useStore(s => s.revealedMatches);
 
   // poll while the tournament is still running
   useEffect(() => {
@@ -77,6 +96,8 @@ export function Bracket() {
 
   if (!tournament) return null;
   const base = url ? url.slice(0, url.lastIndexOf('/') + 1) : '';
+  const finalMatch = tournament.rounds[tournament.rounds.length - 1]?.[0];
+  const championShown = finalMatch !== undefined && revealed.has(finalMatch.id);
 
   const openGame = async (replay: string) => {
     try {
@@ -96,14 +117,10 @@ export function Bracket() {
     <section id="bracket">
       <h2>
         <GitBranch size={12} /> {tournament.name} bracket
-        {reveal && tournament.champion && (
+        {championShown && tournament.champion && (
           <span className="champion"> champion: {tournament.champion}</span>
         )}
-        <button className="reveal-toggle" onClick={() => setReveal(!reveal)}
-          title={reveal ? 'hide results (no spoilers)' : 'reveal scores and winners'}>
-          {reveal ? <EyeOff size={12} /> : <Eye size={12} />}
-          {reveal ? ' hide results' : ' show results'}
-        </button>
+        <span className="muted reveal-hint">click a match to reveal its result</span>
       </h2>
       <div className="rounds">
         {tournament.rounds.map((matches, r) => {
@@ -116,9 +133,9 @@ export function Bracket() {
                 {current && <span className="viewing"> viewing</span>}
               </button>
               <div className="round-matches">
-                {matches.map(m => (
-                  <MatchCard key={m.id} m={m} onOpenGame={openGame}
-                    activeReplay={loadedReplayName} reveal={reveal} />
+                {matches.map((m, idx) => (
+                  <MatchCard key={m.id} t={tournament} r={r} idx={idx} m={m}
+                    onOpenGame={openGame} activeReplay={loadedReplayName} />
                 ))}
               </div>
             </div>

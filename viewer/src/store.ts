@@ -28,11 +28,13 @@ interface ViewerState {
   gridStage: number;
   clockMax: number; // grid-view clock bound (longest replay on screen)
   theme: Theme;
-  revealResults: boolean; // bracket scores/winners are spoilers until toggled
+  // per-match spoiler control: a match's score/winner (and its winner's name
+  // in the next round) show only after that match is clicked revealed
+  revealedMatches: ReadonlySet<string>;
 
   load: (data: unknown, sourceName: string) => void;
   setTheme: (t: Theme) => void;
-  setRevealResults: (on: boolean) => void;
+  toggleMatchReveal: (id: string) => void;
   goHome: () => void;
   seek: (step: number) => void;
   setPlaying: (on: boolean) => void;
@@ -61,9 +63,14 @@ export const useStore = create<ViewerState>((set, get) => ({
   gridStage: 0,
   clockMax: 0,
   theme: initialTheme(),
-  revealResults: false,
+  revealedMatches: new Set<string>(),
 
-  setRevealResults: revealResults => set({ revealResults }),
+  toggleMatchReveal: id => set(s => {
+    const next = new Set(s.revealedMatches);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    return { revealedMatches: next };
+  }),
 
   setTheme: theme => {
     localStorage.setItem('akaiwa-theme', theme);

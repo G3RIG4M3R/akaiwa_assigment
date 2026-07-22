@@ -509,3 +509,12 @@ footer select {
 #step-label { color: var(--ink-2); min-width: 74px; text-align: center; }
 
 .stage-indicator { font-size: 12px; }
+
+#bracket .match { cursor: pointer; }
+#bracket .pname.hidden-name { color: var(--muted); }
+#bracket .reveal-hint {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+}
