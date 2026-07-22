@@ -1,7 +1,7 @@
 """Golden replay regression: the engine must reproduce a recorded game
 exactly. Catches accidental rule drift - any change to game logic that
-alters outcomes fails here and forces a conscious decision (regenerate the
-golden + CHANGELOG entry, or fix the regression)."""
+alters outcomes fails here and forces a conscious decision (regenerate
+the golden replay deliberately, or fix the regression)."""
 
 import json
 from pathlib import Path

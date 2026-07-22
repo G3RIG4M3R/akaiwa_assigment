@@ -1,9 +1,6 @@
 # PPO baseline
 
-Self-contained PPO (torch + numpy, no RL framework) that learns Akaiwa
-against the scripted `RulesBot`. It doubles as the project's trainability
-benchmark: the game is kept simple enough that this baseline can learn on
-Colab-class compute.
+Self-contained PPO (torch + numpy, no RL framework) that learns Akaiwa against the scripted `RulesBot`. It doubles as the project's trainability benchmark: the game is kept simple enough that this baseline can learn on Colab-class compute.
 
 | file | role |
 | --- | --- |
@@ -23,5 +20,4 @@ python train.py --total-steps 300000 --num-envs 8    # sanity run
 python evaluate.py --episodes 20
 ```
 
-macOS + conda note: if torch aborts with a libomp error, prefix commands
-with `KMP_DUPLICATE_LIB_OK=TRUE`.
+macOS + conda note: if torch aborts with a libomp error, prefix commands with `KMP_DUPLICATE_LIB_OK=TRUE`.

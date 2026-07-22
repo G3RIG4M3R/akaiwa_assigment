@@ -1,7 +1,6 @@
 # Kits
 
-Everything a participant touches lives here. The complete walkthrough, from
-setup to submission, is [docs/STUDENT_GUIDE.md](../docs/STUDENT_GUIDE.md).
+Everything a participant touches lives here. The complete walkthrough, from setup to submission, is [docs/STUDENT_GUIDE.md](../docs/STUDENT_GUIDE.md).
 
 | kit | what it is |
 | --- | --- |
