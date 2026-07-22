@@ -88,7 +88,7 @@ Rover actions, one per rover per step:
 
 | action | effect |
 | --- | --- |
-| move (N/E/S/W) | costs `move_cost` energy from the team pool, doubled when standing on dust; blocked by craters and buildings, except own habitat tiles, where own rovers may stack |
+| move (N/E/S/W) | costs `move_cost` energy from the team pool, doubled when standing on dust. Blocked by craters and buildings, except own habitat tiles, where own rovers may stack |
 | mine | on a deposit tile, adds `ice_per_mine` or `ore_per_mine` to cargo, up to the cargo limit |
 | transfer | within distance 1 of an own habitat tile, moves all cargo into the team's raw stockpile |
 | beam (dx, dy) | attack, see Combat |
