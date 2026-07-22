@@ -2,7 +2,7 @@ import {
   Film, FolderOpen, LayoutGrid, Map, Moon, Search, Settings2, Sun, Swords,
   TrendingUp,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Board } from './components/Board';
 import { Bracket } from './components/Bracket';
@@ -14,12 +14,42 @@ import { GridView } from './components/GridView';
 import { TeamCards } from './components/TeamCards';
 import { useStore } from './store';
 
+const BRACKET_MIN = 90;
+
+function initialBracketHeight(): number {
+  const saved = Number(localStorage.getItem('akaiwa-bracket-h'));
+  if (saved >= BRACKET_MIN) return saved;
+  // default: split the content area (between header and playback bar) 50/50
+  return Math.max(BRACKET_MIN, Math.round((window.innerHeight - 110) / 2));
+}
+
 export default function App() {
   const replay = useStore(s => s.replay);
   const tournament = useStore(s => s.tournament);
   const viewMode = useStore(s => s.viewMode);
   const load = useStore(s => s.load);
   const setViewMode = useStore(s => s.setViewMode);
+  const [bracketH, setBracketH] = useState(initialBracketHeight);
+  const drag = useRef<{ startY: number; startH: number } | null>(null);
+
+  const startBracketDrag = (ev: React.PointerEvent) => {
+    ev.preventDefault();
+    (ev.target as HTMLElement).setPointerCapture(ev.pointerId);
+    drag.current = { startY: ev.clientY, startH: bracketH };
+    document.body.classList.add('resizing');
+  };
+  const moveBracketDrag = (ev: React.PointerEvent) => {
+    if (!drag.current) return;
+    const h = drag.current.startH + (drag.current.startY - ev.clientY);
+    const max = Math.round(window.innerHeight * 0.8);
+    setBracketH(Math.min(max, Math.max(BRACKET_MIN, h)));
+  };
+  const endBracketDrag = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    document.body.classList.remove('resizing');
+    localStorage.setItem('akaiwa-bracket-h', String(bracketH));
+  };
 
   // ?replay=<url>[&step=<n>] auto-load (e.g. ?replay=demo.json when deployed)
   useEffect(() => {
@@ -180,7 +210,21 @@ export default function App() {
         </div>
       )}
 
-      {tournament && <Bracket />}
+      {tournament && (
+        <>
+          <div
+            id="bracket-resizer"
+            title="drag to resize the bracket"
+            onPointerDown={startBracketDrag}
+            onPointerMove={moveBracketDrag}
+            onPointerUp={endBracketDrag}
+            onPointerCancel={endBracketDrag}
+          />
+          <div id="bracket-pane" style={{ height: bracketH }}>
+            <Bracket />
+          </div>
+        </>
+      )}
       {(replay || (tournament && viewMode === 'grid')) && <Controls />}
     </>
   );

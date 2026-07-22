@@ -306,12 +306,45 @@ details.panel[open] summary { margin-bottom: 8px; }
 @media (max-width: 900px) { .key-hint { display: none; } }
 body.dragover #root { outline: 2px dashed var(--accent); outline-offset: -8px; }
 
-/* ---- bracket strip ---- */
-#bracket {
+/* ---- bracket strip (inside a user-resizable pane) ---- */
+#bracket-resizer {
+  flex: 0 0 7px;
+  cursor: row-resize;
   border-top: 1px solid var(--border);
-  padding: 8px 16px;
-  overflow-x: auto;
+  position: relative;
+  touch-action: none;
 }
+#bracket-resizer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--baseline);
+}
+#bracket-resizer:hover::after, body.resizing #bracket-resizer::after {
+  background: var(--accent);
+}
+body.resizing { user-select: none; cursor: row-resize; }
+#bracket-pane {
+  flex: 0 0 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#bracket {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  overflow: auto;
+}
+#bracket .rounds { flex: 1; min-height: 0; }
 #bracket h2 {
   display: flex;
   align-items: center;
