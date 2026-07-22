@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { Replay, Tournament, TournamentMatch } from '../episode/model';
 import {
-  TEAM_PALETTES, decompress, isAkaiwaReplay, participantVisible,
+  TEAM_PALETTES, decompress, isAkaiwaReplay, participantVisible, roundName,
 } from '../episode/parse';
 import { BOARD_PX, buildTerrainLayer, drawBoard } from '../render/board';
 import { useStore } from '../store';
@@ -137,15 +137,16 @@ export function GridView() {
     <main id="grid-view">
       <div className="grid-head">
         <h2>
-          {round === lastRound && matches.length <= 1 ? 'Final' : `Stage ${round + 1}`}
+          {roundName((tournament.rounds[round] ?? []).length,
+            round === lastRound, round)}
           <span className="muted"> ({shown.length} game{shown.length === 1 ? '' : 's'})</span>
           {useStore(s => s.revealedMatches).has(
             tournament.rounds[lastRound]?.[0]?.id ?? '')
             && tournament.champion && round === lastRound
-            && <span className="champion">, {tournament.champion} takes the red rock</span>}
+            && <span className="champion">, champion: {tournament.champion}</span>}
         </h2>
         <span className="muted stage-indicator">
-          stage {round + 1} of {tournament.rounds.length}
+          round {round + 1} of {tournament.rounds.length}
         </span>
         <div className="spacer" />
         {hidden.size > 0 && (
@@ -155,19 +156,19 @@ export function GridView() {
         )}
         {round > 0 && (
           <button className="btn" onClick={() => setGridStage(round - 1)}>
-            <ChevronLeft size={14} /> prev stage
+            <ChevronLeft size={14} /> previous round
           </button>
         )}
         {round < lastRound && (
           <button className="btn" onClick={() => setGridStage(round + 1)}>
-            next stage <ChevronRight size={14} />
+            next round <ChevronRight size={14} />
           </button>
         )}
       </div>
       <div className="grid-cells" data-count={shown.length}>
         {matches.map(({ m, idx }) => hidden.has(m.id) ? null : (
           <div key={m.id} className="grid-cell">
-            <button className="tile-hide" title="hide (student absent)"
+            <button className="tile-hide" title="hide this game"
               onClick={() => setHidden(new Set([...hidden, m.id]))}>
               <X size={14} />
             </button>
@@ -175,7 +176,7 @@ export function GridView() {
           </div>
         ))}
         {shown.length === 0 && (
-          <p className="muted">No games in this stage yet - the runner updates
+          <p className="muted">No games in this round yet - the runner updates
             the bracket as it plays.</p>
         )}
       </div>

@@ -84,7 +84,7 @@ export function Controls() {
         {[2, 5, 10, 25, 60].map(v => <option key={v} value={v}>{v}/s</option>)}
       </select>
       <RecordButton />
-      <span className="key-hint muted">space play, arrows step</span>
+      <span className="key-hint muted">space play, arrows step when paused</span>
     </footer>
   );
 }

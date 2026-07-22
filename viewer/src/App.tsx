@@ -162,7 +162,7 @@ export default function App() {
           <div className="mars-logo" aria-hidden="true" />
           <h2>Akaiwa replay viewer</h2>
           <p>
-            Drop a replay JSON anywhere, use <em>Open replay…</em>, or link with{' '}
+            Drop a replay JSON anywhere, use <em>Open replay</em>, or link with{' '}
             <code>?replay=&lt;url&gt;</code> / <code>?tournament=&lt;url&gt;</code>
           </p>
           <div className="demo-buttons">

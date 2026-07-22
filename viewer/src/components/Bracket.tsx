@@ -7,15 +7,8 @@ import { GitBranch } from 'lucide-react';
 import { useEffect } from 'react';
 
 import type { Tournament, TournamentMatch } from '../episode/model';
-import { participantVisible } from '../episode/parse';
+import { participantVisible, roundName } from '../episode/parse';
 import { useStore } from '../store';
-
-function roundName(matches: number, isLast: boolean, index: number): string {
-  if (isLast && matches === 1) return 'Final';
-  if (matches === 2) return 'Semifinals';
-  if (matches === 4) return 'Quarterfinals';
-  return `Round ${index + 1}`;
-}
 
 function MatchCard({ t, r, idx, m, onOpenGame, activeReplay }: {
   t: Tournament;
@@ -128,7 +121,7 @@ export function Bracket() {
           return (
             <div className={`round ${current ? 'current' : ''}`} key={r}>
               <button className="round-title" onClick={() => jumpTo(r)}
-                title="show this stage in the grid view">
+                title="show this round in the grid view">
                 {roundName(matches.length, r === tournament.rounds.length - 1, r)}
                 {current && <span className="viewing"> viewing</span>}
               </button>

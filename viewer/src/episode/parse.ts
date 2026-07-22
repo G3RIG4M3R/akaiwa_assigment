@@ -76,6 +76,15 @@ export function isDay(step: number, params: Record<string, number>): boolean {
   return step % (params.day_length + params.night_length) < params.day_length;
 }
 
+/** Human name for a bracket round; shared by the bracket strip and the grid
+ *  view so the two never disagree ("Quarterfinals" vs "Stage 2"). */
+export function roundName(matchCount: number, isLast: boolean, index: number): string {
+  if (isLast && matchCount === 1) return 'Final';
+  if (matchCount === 2) return 'Semifinals';
+  if (matchCount === 4) return 'Quarterfinals';
+  return `Round ${index + 1}`;
+}
+
 /** A participant name in round r is itself a spoiler: it announces who won
  *  the feeder match in round r-1. Visible only when that feeder is revealed
  *  (byes have nothing to spoil). */
