@@ -1,34 +1,20 @@
-// Tournament grid view: every pairing of the current bracket stage plays at once
-// on a shared clock. Click a board to zoom into the full single-game view;
-// hide tiles for absent students; "next stage" advances as the bracket
-// narrows.
+// Tournament grid view: every game of the current bracket round plays at
+// once on a shared clock. Click a board to zoom into the full single-game
+// view; hide tiles for absent participants; step through rounds. All
+// outcome displays respect the per-match reveal system.
 
 import { ChevronLeft, ChevronRight, Eye, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { Replay, Tournament, TournamentMatch } from '../episode/model';
-import {
-  TEAM_PALETTES, decompress, isAkaiwaReplay, participantVisible, roundName,
-} from '../episode/parse';
+import { TEAM_PALETTES, participantVisible, roundName } from '../episode/parse';
+import { fetchReplay } from '../episode/replayCache';
 import { BOARD_PX, buildTerrainLayer, drawBoard } from '../render/board';
 import { useStore } from '../store';
 
-const replayCache = new Map<string, Replay>();
-
-async function fetchReplay(url: string): Promise<Replay | null> {
-  if (replayCache.has(url)) return replayCache.get(url)!;
-  try {
-    const data = await (await fetch(url, { cache: 'no-store' })).json();
-    if (!isAkaiwaReplay(data)) return null;
-    const replay = decompress(data);
-    replayCache.set(url, replay);
-    return replay;
-  } catch {
-    return null;
-  }
-}
-
-function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
+function MiniBoard({ replay, reveal, onZoom }: {
+  replay: Replay; reveal: boolean; onZoom: () => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const step = useStore(s => s.step);
   const showAnnotations = useStore(s => s.showAnnotations);
@@ -48,10 +34,13 @@ function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
     <div className="mini-board" onClick={onZoom} title="click to zoom in"
       role="button" tabIndex={0}
       onKeyDown={ev => {
-        if (ev.key === 'Enter') { ev.preventDefault(); onZoom(); }
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          onZoom();
+        }
       }}>
       <canvas ref={canvasRef} width={BOARD_PX} height={BOARD_PX} />
-      {finished && snap.winner !== null && (
+      {finished && reveal && snap.winner !== null && (
         <div className="mini-winner"
           style={{ borderColor: TEAM_COLORS[snap.winner] }}>
           winner: {replay.teams_meta?.[snap.winner]?.name ?? `team ${snap.winner}`}
@@ -61,11 +50,11 @@ function MiniBoard({ replay, onZoom }: { replay: Replay; onZoom: () => void }) {
   );
 }
 
-function GridTile({ t, r, idx, match, base }: {
+function GridTile({ t, r, idx, match, base, game, setGame }: {
   t: Tournament; r: number; idx: number;
   match: TournamentMatch; base: string;
+  game: number; setGame: (g: number) => void;
 }) {
-  const [game, setGame] = useState(0);
   const [replay, setReplay] = useState<Replay | null>(null);
   const load = useStore(s => s.load);
   const revealed = useStore(s => s.revealedMatches);
@@ -76,11 +65,15 @@ function GridTile({ t, r, idx, match, base }: {
 
   useEffect(() => {
     let live = true;
-    if (g) fetchReplay(base + g.replay).then(r => { if (live) setReplay(r); });
+    if (g?.replay) fetchReplay(base + g.replay).then(rep => { if (live) setReplay(rep); });
     return () => { live = false; };
   }, [base, g]);
 
-  if (!g) return null;
+  if (!g?.replay) return null;
+  const hideNames = [
+    ...(p1Visible ? [] : [match.p1]),
+    ...(!match.p2 || p2Visible ? [] : [match.p2]),
+  ];
   return (
     <div className="grid-tile">
       <div className="tile-head">
@@ -99,7 +92,8 @@ function GridTile({ t, r, idx, match, base }: {
         </span>
       </div>
       {replay
-        ? <MiniBoard replay={replay} onZoom={() => load(replay, g.replay)} />
+        ? <MiniBoard replay={replay} reveal={reveal}
+            onZoom={() => load(replay, g.replay!, hideNames)} />
         : <div className="mini-loading">loading…</div>}
     </div>
   );
@@ -112,6 +106,7 @@ export function GridView() {
   const setGridStage = useStore(s => s.setGridStage);
   const setClockMax = useStore(s => s.setClockMax);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const [selectedGame, setSelectedGame] = useState<Record<string, number>>({});
 
   const base = url ? url.slice(0, url.lastIndexOf('/') + 1) : '';
   const matches = (tournament.rounds[round] ?? [])
@@ -119,18 +114,23 @@ export function GridView() {
     .filter(({ m }) => m.p2 !== null && m.games.length > 0);
   const shown = matches.filter(({ m }) => !hidden.has(m.id));
 
-  // shared clock bound = longest game currently on screen
+  // shared clock bound = longest game actually on screen (selected games of
+  // visible tiles), not every game of the round
+  const selectionKey = shown
+    .map(({ m }) => `${m.id}:${selectedGame[m.id] ?? 0}:${m.games.length}`)
+    .join(',');
   useEffect(() => {
     let live = true;
-    Promise.all(shown.flatMap(({ m }) =>
-      m.games.map(g => fetchReplay(base + g.replay))))
-      .then(rs => {
-        if (!live) return;
-        const max = Math.max(0, ...rs.filter(Boolean).map(r => r!.states.length - 1));
-        setClockMax(max);
-      });
+    Promise.all(shown.map(({ m }) => {
+      const g = m.games[Math.min(selectedGame[m.id] ?? 0, m.games.length - 1)];
+      return g?.replay ? fetchReplay(base + g.replay) : Promise.resolve(null);
+    })).then(rs => {
+      if (!live) return;
+      const max = Math.max(0, ...rs.filter(Boolean).map(r => r!.states.length - 1));
+      setClockMax(max);
+    });
     return () => { live = false; };
-  }, [base, shown.map(({ m }) => m.id + m.games.length).join(','), setClockMax]);
+  }, [base, selectionKey, setClockMax]);
 
   const lastRound = tournament.rounds.length - 1;
   return (
@@ -172,7 +172,9 @@ export function GridView() {
               onClick={() => setHidden(new Set([...hidden, m.id]))}>
               <X size={14} />
             </button>
-            <GridTile t={tournament} r={round} idx={idx} match={m} base={base} />
+            <GridTile t={tournament} r={round} idx={idx} match={m} base={base}
+              game={selectedGame[m.id] ?? 0}
+              setGame={g => setSelectedGame({ ...selectedGame, [m.id]: g })} />
           </div>
         ))}
         {shown.length === 0 && (

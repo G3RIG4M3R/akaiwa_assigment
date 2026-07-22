@@ -62,6 +62,9 @@ class RulesBot:
         enemies = self._visible_enemies(obs)
         my_pos = {tuple(obs["units_pos"][me][s])
                   for s in range(p["max_units"]) if obs["units_mask"][me][s]}
+        # all tiles known to hold a building (any team): terrain memory shows
+        # PLAIN underneath them, so exclude explicitly or builds bounce
+        blocked = set(hab_tiles) | own_btiles | self._visible_building_tiles(obs)
 
         build_action = self._pick_build(obs, counts)
         built = False
@@ -79,7 +82,7 @@ class RulesBot:
                     continue
 
             if build_action is not None and not built:
-                d = self._build_dir(x, y, own_btiles, my_pos)
+                d = self._build_dir(x, y, blocked, my_pos)
                 if d is not None:
                     actions[slot] = (build_action, *d)
                     built = True
@@ -183,6 +186,19 @@ class RulesBot:
                 and metal >= p["cost_solar_metal"] + p["cost_rover_metal"]):
             return A_BUILD_SOLAR
         return None
+
+    def _visible_building_tiles(self, obs):
+        tiles: set[tuple[int, int]] = set()
+        for t in range(self.p["num_teams"]):
+            for i in range(self.p["max_buildings"]):
+                if not obs["buildings_mask"][t][i]:
+                    continue
+                x, y = (int(v) for v in obs["buildings_pos"][t][i])
+                span = 2 if int(obs["buildings_stat"][t][i][0]) == HABITAT else 1
+                for dx in range(span):
+                    for dy in range(span):
+                        tiles.add(((x + dx) % self.n, (y + dy) % self.n))
+        return tiles
 
     def _visible_enemies(self, obs):
         out = []

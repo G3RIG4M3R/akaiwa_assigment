@@ -60,23 +60,23 @@
      {
       "seed": 966962,
       "replay": "r0m1_g0.json",
-      "winner": "crimson-tide",
+      "winner": "olympus-corp",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m1_g1.json",
-      "winner": "crimson-tide",
+      "winner": "olympus-corp",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "crimson-tide"
+    "winner": "olympus-corp"
    },
    {
     "id": "r0m2",
@@ -86,23 +86,23 @@
      {
       "seed": 966962,
       "replay": "r0m2_g0.json",
-      "winner": "ares-eleven",
+      "winner": "deimos-crew",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m2_g1.json",
-      "winner": "ares-eleven",
+      "winner": "deimos-crew",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "ares-eleven"
+    "winner": "deimos-crew"
    },
    {
     "id": "r0m3",
@@ -112,23 +112,23 @@
      {
       "seed": 966962,
       "replay": "r0m3_g0.json",
-      "winner": "terra-nova",
+      "winner": "red-pioneers",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m3_g1.json",
-      "winner": "terra-nova",
+      "winner": "red-pioneers",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "terra-nova"
+    "winner": "red-pioneers"
    },
    {
     "id": "r0m4",
@@ -164,23 +164,23 @@
      {
       "seed": 966962,
       "replay": "r0m5_g0.json",
-      "winner": "iron-oxide",
+      "winner": "dune-raiders",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m5_g1.json",
-      "winner": "iron-oxide",
+      "winner": "dune-raiders",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "iron-oxide"
+    "winner": "dune-raiders"
    },
    {
     "id": "r0m6",
@@ -190,23 +190,23 @@
      {
       "seed": 966962,
       "replay": "r0m6_g0.json",
-      "winner": "phobos-five",
+      "winner": "valles-crew",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m6_g1.json",
-      "winner": "phobos-five",
+      "winner": "valles-crew",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "phobos-five"
+    "winner": "valles-crew"
    },
    {
     "id": "r0m7",
@@ -216,68 +216,68 @@
      {
       "seed": 966962,
       "replay": "r0m7_g0.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m7_g1.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "regolith-club"
+    "winner": "gale-crater"
    }
   ],
   [
    {
     "id": "r1m0",
     "p1": "sandstorm",
-    "p2": "crimson-tide",
+    "p2": "olympus-corp",
     "games": [
      {
       "seed": 966962,
       "replay": "r1m0_g0.json",
-      "winner": "crimson-tide",
+      "winner": "sandstorm",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m0_g1.json",
-      "winner": "crimson-tide",
+      "winner": "sandstorm",
       "steps": 1024,
       "frozen": {}
      }
     ],
     "score": [
-     0,
-     2
+     2,
+     0
     ],
-    "winner": "crimson-tide"
+    "winner": "sandstorm"
    },
    {
     "id": "r1m1",
-    "p1": "ares-eleven",
-    "p2": "terra-nova",
+    "p1": "deimos-crew",
+    "p2": "red-pioneers",
     "games": [
      {
       "seed": 966962,
       "replay": "r1m1_g0.json",
-      "winner": "terra-nova",
+      "winner": "red-pioneers",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m1_g1.json",
-      "winner": "terra-nova",
+      "winner": "red-pioneers",
       "steps": 1024,
       "frozen": {}
      }
@@ -286,24 +286,24 @@
      0,
      2
     ],
-    "winner": "terra-nova"
+    "winner": "red-pioneers"
    },
    {
     "id": "r1m2",
     "p1": "sol-invicta",
-    "p2": "iron-oxide",
+    "p2": "dune-raiders",
     "games": [
      {
       "seed": 966962,
       "replay": "r1m2_g0.json",
-      "winner": "iron-oxide",
+      "winner": "dune-raiders",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m2_g1.json",
-      "winner": "iron-oxide",
+      "winner": "dune-raiders",
       "steps": 1024,
       "frozen": {}
      }
@@ -312,24 +312,24 @@
      0,
      2
     ],
-    "winner": "iron-oxide"
+    "winner": "dune-raiders"
    },
    {
     "id": "r1m3",
-    "p1": "phobos-five",
-    "p2": "regolith-club",
+    "p1": "valles-crew",
+    "p2": "gale-crater",
     "games": [
      {
       "seed": 966962,
       "replay": "r1m3_g0.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m3_g1.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      }
@@ -338,26 +338,26 @@
      0,
      2
     ],
-    "winner": "regolith-club"
+    "winner": "gale-crater"
    }
   ],
   [
    {
     "id": "r2m0",
-    "p1": "crimson-tide",
-    "p2": "terra-nova",
+    "p1": "sandstorm",
+    "p2": "red-pioneers",
     "games": [
      {
       "seed": 966962,
       "replay": "r2m0_g0.json",
-      "winner": "terra-nova",
+      "winner": "red-pioneers",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r2m0_g1.json",
-      "winner": "terra-nova",
+      "winner": "red-pioneers",
       "steps": 1024,
       "frozen": {}
      }
@@ -366,24 +366,24 @@
      0,
      2
     ],
-    "winner": "terra-nova"
+    "winner": "red-pioneers"
    },
    {
     "id": "r2m1",
-    "p1": "iron-oxide",
-    "p2": "regolith-club",
+    "p1": "dune-raiders",
+    "p2": "gale-crater",
     "games": [
      {
       "seed": 966962,
       "replay": "r2m1_g0.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r2m1_g1.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      }
@@ -392,26 +392,26 @@
      0,
      2
     ],
-    "winner": "regolith-club"
+    "winner": "gale-crater"
    }
   ],
   [
    {
     "id": "r3m0",
-    "p1": "terra-nova",
-    "p2": "regolith-club",
+    "p1": "red-pioneers",
+    "p2": "gale-crater",
     "games": [
      {
       "seed": 966962,
       "replay": "r3m0_g0.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r3m0_g1.json",
-      "winner": "regolith-club",
+      "winner": "gale-crater",
       "steps": 1024,
       "frozen": {}
      }
@@ -420,9 +420,9 @@
      0,
      2
     ],
-    "winner": "regolith-club"
+    "winner": "gale-crater"
    }
   ]
  ],
- "champion": "regolith-club"
+ "champion": "gale-crater"
 }

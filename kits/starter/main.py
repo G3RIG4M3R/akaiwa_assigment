@@ -11,7 +11,7 @@ import sys
 from agent import Agent
 from kit import actions_to_json, obs_from_json
 
-EXPECTED_PROTOCOL = 1
+EXPECTED_PROTOCOL = 2
 
 
 def main():
@@ -32,7 +32,9 @@ def main():
             agent = Agent(msg["agent"], msg["revealed_params"])
         actions = agent.act(obs_from_json(msg["obs"]),
                             msg.get("remainingOverageTime", 0.0))
-        print(json.dumps({"actions": actions_to_json(actions)}), flush=True)
+        # the step echo lets the runner detect desync; do not remove it
+        print(json.dumps({"actions": actions_to_json(actions),
+                          "step": msg["step"]}), flush=True)
 
 
 if __name__ == "__main__":

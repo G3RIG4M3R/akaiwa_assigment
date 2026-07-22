@@ -84,6 +84,7 @@ class GameState:
     next_storm: int = 0
     winner: int | None = None
     done: bool = False
+    end_reason: str | None = None  # "domination" | "timeout"; not serialized
 
     # fixed-slot indices, shape (num_teams, max_units) / (num_teams, max_buildings),
     # holding uid/bid or -1 - this is what keeps agent action indexing stable

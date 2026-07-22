@@ -82,9 +82,10 @@ export interface Replay {
 
 export interface TournamentGame {
   seed: number;
-  replay: string;
+  replay: string | null; // null when the game errored and was scored a draw
   winner: string | null;
   steps: number;
+  error?: string;
 }
 
 export interface TournamentMatch {

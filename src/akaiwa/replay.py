@@ -14,6 +14,7 @@ by the viewer in the submitting team's color.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -62,7 +63,10 @@ def sanitize_annotations(raw) -> list:
         try:
             clean = {"t": t}
             for f in fields:
-                clean[f] = float(cmd[f])
+                v = float(cmd[f])
+                if not math.isfinite(v):  # NaN/inf would corrupt replay JSON
+                    raise ValueError(f)
+                clean[f] = v
             if t == "text":
                 clean["s"] = str(cmd.get("s", ""))[:MAX_ANNOTATION_TEXT]
             out.append(clean)
@@ -191,12 +195,21 @@ class RecordEpisode:
             if not isinstance(act, dict):
                 continue
             entry: dict = {}
-            units = np.asarray(act.get("units", ())).reshape(-1, 3)
+            p = self.env.state.params
+            try:
+                units = np.asarray(act.get("units", ()),
+                                   dtype=np.int64).reshape(-1, 3)[: p.max_units]
+            except (ValueError, TypeError, OverflowError):
+                units = np.zeros((0, 3), dtype=np.int64)
             sparse = {int(i): [int(v) for v in row]
                       for i, row in enumerate(units) if any(row)}
             if sparse:
                 entry["units"] = sparse  # slot -> [type, dx, dy], noops omitted
-            spawn = np.asarray(act.get("spawn", ())).reshape(-1)
+            try:
+                spawn = np.asarray(act.get("spawn", ()),
+                                   dtype=np.int64).reshape(-1)[: p.max_buildings]
+            except (ValueError, TypeError, OverflowError):
+                spawn = np.zeros(0, dtype=np.int64)
             idx = [int(i) for i in np.flatnonzero(spawn)]
             if idx:
                 entry["spawn"] = idx     # building slots that spawned

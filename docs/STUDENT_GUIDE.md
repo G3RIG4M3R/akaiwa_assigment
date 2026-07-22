@@ -129,6 +129,13 @@ Details that trip people up:
 - The first message of a match carries a `protocol` version; the kit's
   `main.py` exits with an error if it does not match, so an outdated kit
   fails validation loudly instead of playing noops on tournament day.
+  Responses must echo the step number (`main.py` does this; do not remove
+  it) - a bot whose output drifts out of sync is frozen, not misplayed.
+- Rovers cannot swap positions with enemy rovers (both bounce); swaps
+  between your own rovers are allowed.
+- Print exactly one line per step on stdout. Extra lines, giant lines, or
+  early output desynchronize or freeze your bot; all debugging belongs on
+  stderr.
 
 Debug annotations (`kit.line`, `kit.circle`, `kit.mark`, `kit.text`) are
 drawn on the replay in your team color. They cost nothing and are the

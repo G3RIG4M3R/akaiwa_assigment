@@ -94,7 +94,12 @@ export function participantVisible(
 ): boolean {
   if (r === 0) return true;
   const feeder = t.rounds[r - 1]?.[2 * matchIdx + side];
-  if (!feeder || feeder.p2 === null) return true;
+  if (!feeder) return true;
+  if (feeder.p2 === null) {
+    // a bye passes its participant through unchanged: whether that name is
+    // a spoiler depends on the round before the bye, so recurse
+    return participantVisible(t, r - 1, 2 * matchIdx + side, 0, revealed);
+  }
   return revealed.has(feeder.id);
 }
 

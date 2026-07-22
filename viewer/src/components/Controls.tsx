@@ -42,7 +42,11 @@ export function Controls() {
   // keyboard shortcuts
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
-      if ((ev.target as HTMLElement).tagName === 'INPUT') return;
+      const el = ev.target as HTMLElement;
+      // let focused controls keep their native key behavior (Space on a
+      // button must activate the button, not toggle playback)
+      if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(el.tagName)
+          || el.getAttribute('role') === 'button') return;
       const s = useStore.getState();
       const jump = ev.shiftKey ? 10 : 1;
       if (ev.code === 'Space') { ev.preventDefault(); s.setPlaying(!s.playing); }

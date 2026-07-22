@@ -14,6 +14,8 @@ Buildings are the exception - they cannot straddle the seam.
 
 from __future__ import annotations
 
+import dataclasses
+
 import numpy as np
 
 from . import params as P
@@ -63,8 +65,12 @@ class AkaiwaEnv(_PZBase):
     def reset(self, seed: int | None = None, options: dict | None = None):
         if seed is not None:
             self.rng = np.random.default_rng(seed)
-        params = self._fixed_params or sample_params(self.rng, self.num_teams)
-        params.num_teams = self.num_teams
+        if self._fixed_params is not None:
+            # copy: never mutate the caller's params object
+            params = dataclasses.replace(self._fixed_params,
+                                         num_teams=self.num_teams)
+        else:
+            params = sample_params(self.rng, self.num_teams)
         n = params.map_size
         terrain, anchors = generate_map(self.rng, n, self.num_teams)
 
@@ -96,9 +102,12 @@ class AkaiwaEnv(_PZBase):
         p = st.params
         unit_acts, spawn_acts = self._coerce_actions(actions)
 
+        # spawn commands are only honored for buildings that existed when the
+        # agent issued them, not for same-step slot reuse by a new building
+        bid_snapshot = st.next_bid
         self._resolve_beams(unit_acts)
         self._resolve_movement(unit_acts)
-        self._resolve_work(unit_acts, spawn_acts)
+        self._resolve_work(unit_acts, spawn_acts, bid_snapshot)
         self._resolve_economy()
         self._update_storm()
         st.step += 1
@@ -114,7 +123,9 @@ class AkaiwaEnv(_PZBase):
                 rewards[a] = 1.0 - rank / (self.num_teams - 1)
                 infos[a]["ranks"] = ranks
                 infos[a]["winner"] = st.winner
-        terminated = st.done and st.step < p.max_steps
+        # gym semantics: domination is a true terminal state; hitting the
+        # step limit is truncation (even if both happen on the same step)
+        terminated = st.done and st.end_reason == "domination"
         truncated = st.done and not terminated
         terminations = {a: terminated for a in self.agents}
         truncations = {a: truncated for a in self.agents}
@@ -128,6 +139,8 @@ class AkaiwaEnv(_PZBase):
         return int(agent.split("_")[1])
 
     def _coerce_actions(self, actions: dict) -> tuple[np.ndarray, np.ndarray]:
+        """Malformed input is an agent's problem, never the match's: anything
+        that does not coerce cleanly is treated as noop for that agent."""
         p = self.state.params
         unit_acts = np.zeros((self.num_teams, p.max_units, 3), dtype=np.int64)
         spawn_acts = np.zeros((self.num_teams, p.max_buildings), dtype=np.int64)
@@ -135,10 +148,18 @@ class AkaiwaEnv(_PZBase):
             if agent not in self.possible_agents or not isinstance(act, dict):
                 continue
             t = self._team_of(agent)
-            ua = np.asarray(act.get("units", 0)).reshape(-1, 3)[: p.max_units]
-            unit_acts[t, : len(ua)] = ua
-            sa = np.asarray(act.get("spawn", 0)).reshape(-1)[: p.max_buildings]
-            spawn_acts[t, : len(sa)] = sa
+            try:
+                ua = np.asarray(act.get("units", ()),
+                                dtype=np.int64).reshape(-1, 3)[: p.max_units]
+                unit_acts[t, : len(ua)] = ua
+            except (ValueError, TypeError, OverflowError):
+                pass
+            try:
+                sa = np.asarray(act.get("spawn", ()),
+                                dtype=np.int64).reshape(-1)[: p.max_buildings]
+                spawn_acts[t, : len(sa)] = sa
+            except (ValueError, TypeError, OverflowError):
+                pass
         return unit_acts, spawn_acts
 
     def _slot_action(self, unit_acts: np.ndarray, u: Unit) -> np.ndarray:
@@ -228,10 +249,24 @@ class AkaiwaEnv(_PZBase):
             target[u.uid] = tgt or (u.x, u.y)
             moving[u.uid] = tgt is not None
 
-        # Fixpoint cancellation: same-target conflicts and blocked-by-stationary.
+        # Fixpoint cancellation: same-target conflicts, blocked-by-stationary,
+        # and cross-team swaps (enemies cannot phase through each other; own
+        # units may still swap, matching simultaneous-move semantics).
         changed = True
         while changed:
             changed = False
+            pos_of = {u.uid: (u.x, u.y) for u in units}
+            movers_by_target = {target[u.uid]: u for u in units if moving[u.uid]}
+            for u in units:
+                if not moving[u.uid]:
+                    continue
+                other = movers_by_target.get(pos_of[u.uid])
+                if (other is not None and other.uid != u.uid
+                        and other.team != u.team
+                        and target[u.uid] == pos_of[other.uid]):
+                    for m in (u, other):
+                        moving[m.uid], target[m.uid] = False, (m.x, m.y)
+                    changed = True
             by_tile: dict[tuple[int, int], list[Unit]] = {}
             for u in units:
                 if moving[u.uid]:
@@ -262,7 +297,8 @@ class AkaiwaEnv(_PZBase):
 
     # ----------------------------------------------- 3 mine / transfer / build
 
-    def _resolve_work(self, unit_acts: np.ndarray, spawn_acts: np.ndarray):
+    def _resolve_work(self, unit_acts: np.ndarray, spawn_acts: np.ndarray,
+                      bid_snapshot: int | None = None):
         st, p = self.state, self.state.params
         btiles = st.building_tile_map()
         for u in sorted(st.units.values(), key=lambda u: u.uid):
@@ -298,6 +334,9 @@ class AkaiwaEnv(_PZBase):
                 bid = int(st.building_slots[t, slot])
                 b = st.buildings.get(bid)
                 team = st.teams[t]
+                if b is not None and bid_snapshot is not None \
+                        and b.bid >= bid_snapshot:
+                    continue  # slot reused by a building created this step
                 if (b is None or b.btype != HABITAT or not team.alive
                         or team.metal < p.cost_rover_metal
                         or len(st.team_units(t)) >= p.max_units):
@@ -369,7 +408,10 @@ class AkaiwaEnv(_PZBase):
     def _update_storm(self):
         st, p = self.state, self.state.params
         if st.step >= st.next_storm:
-            st.storm_until = st.step + p.storm_duration
+            # +1 because st.step increments right after this phase: agents
+            # must observe exactly storm_duration storm-active steps (the
+            # parameter is revealed, so the world has to match it)
+            st.storm_until = st.step + p.storm_duration + 1
             st.next_storm += p.storm_period
 
     # -------------------------------------------------------------- 6 victory
@@ -395,8 +437,10 @@ class AkaiwaEnv(_PZBase):
         if len(alive) <= 1:
             st.winner = alive[0].team if alive else None
             st.done = True
+            st.end_reason = "domination"
         elif st.step >= p.max_steps:
             st.done = True
+            st.end_reason = "timeout"
         if not st.done:
             return []
         ranks = self._rank_teams()

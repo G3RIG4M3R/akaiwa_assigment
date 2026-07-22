@@ -42,14 +42,15 @@ for line in sys.stdin:
         break
     if bot is None:
         bot = RulesBot(msg["agent"], msg["revealed_params"], seed=0)
-    print(json.dumps({"actions": actions_to_json(bot.act(obs_from_json(msg["obs"])))}),
-          flush=True)
+    print(json.dumps({"actions": actions_to_json(bot.act(obs_from_json(msg["obs"]))),
+           "step": msg["step"]}), flush=True)
 '''
 
 
 MAX_ZIP_MB = 100
-# best-effort scan for imports a submission must not use (no network access
-# at evaluation); warnings only - the Docker sandbox is the real enforcement
+# best-effort scan for imports that rely on things evaluation does not
+# provide (network is disabled; extra processes are unsupported); warnings
+# only - the Docker sandbox is the real enforcement
 SUSPICIOUS_IMPORTS = ("requests", "urllib", "socket", "http", "ftplib",
                       "smtplib", "subprocess")
 
@@ -94,13 +95,15 @@ def _scan_imports(kit_root: Path, rep: Report) -> None:
         for m in pattern.finditer(py.read_text(errors="replace")):
             hits.append(f"{py.name}: {m.group(1)}")
     if hits:
-        rep.warn("imports that will fail at evaluation (no network, "
-                 "no subprocesses): " + ", ".join(sorted(set(hits))))
+        rep.warn("imports that depend on facilities evaluation does not "
+                 "provide (network is disabled): "
+                 + ", ".join(sorted(set(hits))))
 
 
 def _agent_acted(replay_path: Path, agent: str) -> bool:
     replay = load_replay(replay_path)
-    return any(step.get(agent, {}).get("units") for step in replay["actions"])
+    return any(step.get(agent, {}).get("units") or step.get(agent, {}).get("spawn")
+               for step in replay["actions"])
 
 
 async def _run_checks(main_py: Path, workdir: Path, rep: Report,
@@ -162,9 +165,12 @@ def validate(submission: str | Path, steps: int = 40,
                 return 1
             kit_root = workdir / "kit"
             try:
-                with zipfile.ZipFile(submission) as zf:
-                    zf.extractall(kit_root)
-                rep.ok("zip extracts cleanly")
+                from .tournament import _safe_extract
+                _safe_extract(submission, kit_root)
+                rep.ok("zip extracts cleanly (decompressed size within budget)")
+            except SystemExit as e:
+                rep.fail(str(e))
+                return 1
             except (zipfile.BadZipFile, OSError) as e:
                 rep.fail(f"cannot extract zip: {e}")
                 return 1

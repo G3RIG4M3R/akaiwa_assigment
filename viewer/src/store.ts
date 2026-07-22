@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import type { Replay, Tournament } from './episode/model';
 import { decompress, isAkaiwaReplay, teamNames } from './episode/parse';
 import type { Theme } from './episode/parse';
+import { clearReplayCache } from './episode/replayCache';
 
 function initialTheme(): Theme {
   const fromUrl = new URLSearchParams(location.search).get('theme');
@@ -32,7 +33,7 @@ interface ViewerState {
   // in the next round) show only after that match is clicked revealed
   revealedMatches: ReadonlySet<string>;
 
-  load: (data: unknown, sourceName: string) => void;
+  load: (data: unknown, sourceName: string, hideNames?: string[]) => void;
   setTheme: (t: Theme) => void;
   toggleMatchReveal: (id: string) => void;
   goHome: () => void;
@@ -84,15 +85,18 @@ export const useStore = create<ViewerState>((set, get) => ({
   goHome: () => set({
     replay: null, tournament: null, tournamentUrl: null,
     loadedReplayName: null, playing: false, step: 0, viewMode: 'single',
+    revealedMatches: new Set<string>(), gridStage: 0, clockMax: 0,
   }),
 
-  load: (data, sourceName) => {
+  load: (data, sourceName, hideNames) => {
     if (!isAkaiwaReplay(data)) {
       alert(`${sourceName}: not an akaiwa replay`);
       return;
     }
     const replay = decompress(data);
-    set({ replay, names: teamNames(replay), step: 0, playing: false,
+    const names = teamNames(replay).map(
+      n => hideNames?.includes(n) ? '?' : n);
+    set({ replay, names, step: 0, playing: false,
           hoverTile: null, loadedReplayName: sourceName, viewMode: 'single',
           // debugging context: annotations on, unless inside a tournament
           showAnnotations: get().tournament === null });
@@ -119,11 +123,20 @@ export const useStore = create<ViewerState>((set, get) => ({
   setSpeed: speed => set({ speed }),
   setHover: hoverTile => set({ hoverTile }),
   setShowAnnotations: showAnnotations => set({ showAnnotations }),
-  // watching a tournament is presentation, not debugging: annotations off
-  // unless the viewer turns them on (opening a replay directly re-enables)
-  setTournament: (tournament, tournamentUrl) =>
-    set({ tournament, tournamentUrl, showAnnotations: false }),
+  // A *different* tournament resets spoiler state, stage, clock, the replay
+  // cache, and (presentation context) annotations. The same-url case is the
+  // live poll refresh: update the data, touch nothing the user controls.
+  setTournament: (tournament, tournamentUrl) => {
+    if (tournamentUrl !== get().tournamentUrl) {
+      clearReplayCache();
+      set({ tournament, tournamentUrl, showAnnotations: false,
+            revealedMatches: new Set<string>(), gridStage: 0, clockMax: 0 });
+    } else {
+      set({ tournament, tournamentUrl });
+    }
+  },
   setViewMode: viewMode => set({ viewMode, playing: false, step: 0 }),
   setGridStage: gridStage => set({ gridStage, step: 0 }),
-  setClockMax: clockMax => set({ clockMax }),
+  setClockMax: clockMax =>
+    set(s => ({ clockMax, step: Math.min(s.step, clockMax) })),
 }));

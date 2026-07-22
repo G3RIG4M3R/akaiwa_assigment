@@ -26,9 +26,22 @@ def _make_submissions(tmp_path, names):
 
 def test_discover_handles_zips_and_folders(tmp_path):
     subs = _make_submissions(tmp_path, ["alice", "bob", "carol"])
-    players = discover_players(subs)
+    players = discover_players(subs, tmp_path / "work")
     assert set(players) == {"alice", "bob", "carol"}
     assert all(p.name == "main.py" for p in players.values())
+    # zips are extracted into the work dir, never into the submissions dir
+    assert not (subs / "alice" / "main.py").exists()
+    assert (tmp_path / "work" / "alice").exists()
+
+
+def test_discover_reextracts_stale_kits(tmp_path):
+    subs = _make_submissions(tmp_path, ["alice", "bob"])
+    work = tmp_path / "work"
+    discover_players(subs, work)
+    marker = work / "alice" / "alice-kit" / "STALE"
+    marker.write_text("old")
+    discover_players(subs, work)  # re-extraction wipes previous contents
+    assert not marker.exists()
 
 
 def test_bracket_three_players_with_bye(tmp_path):

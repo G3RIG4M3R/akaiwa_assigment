@@ -12,7 +12,9 @@ import numpy as np
 
 # Bumped whenever the wire format changes; kits hard-fail on mismatch so a
 # stale submission is caught at validation instead of playing noops.
-PROTOCOL_VERSION = 1
+# v2: responses must echo the step number ({"actions": ..., "step": n}) so
+# the runner can detect a desynchronized bot (e.g. one printing extra lines).
+PROTOCOL_VERSION = 2
 
 _ARRAY_DTYPES = {
     "terrain": np.int8,

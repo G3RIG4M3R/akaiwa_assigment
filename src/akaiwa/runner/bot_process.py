@@ -10,12 +10,15 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import signal
 import sys
 import time
 from pathlib import Path
 
 MAX_CONSECUTIVE_ERRORS = 5
 MAX_STDERR_BYTES = 2_000_000  # per-agent log cap; the pipe is drained regardless
+STREAM_LIMIT = 4 * 1024 * 1024  # max bytes per stdout line before freezing
 
 
 class BotProcess:
@@ -46,16 +49,20 @@ class BotProcess:
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
+            limit=STREAM_LIMIT,
+            start_new_session=True,  # so freeze/close can kill grandchildren
         )
         self._stderr_task = asyncio.create_task(self._pump_stderr())
 
     async def _pump_stderr(self):
+        # chunked read: immune to arbitrarily long lines (readline would
+        # raise on lines over the stream limit and kill the pump)
         f = open(self.log_path, "w") if self.log_path else None
         written, truncated = 0, False
         try:
             while True:
-                line = await self.proc.stderr.readline()
-                if not line:
+                chunk = await self.proc.stderr.read(65536)
+                if not chunk:
                     break
                 if written >= MAX_STDERR_BYTES:
                     if not truncated:
@@ -67,13 +74,15 @@ class BotProcess:
                         else:
                             sys.stderr.write(f"[{self.agent}] {notice}")
                     continue  # keep draining so the child never blocks
-                text = line.decode(errors="replace")
+                text = chunk.decode(errors="replace")
                 written += len(text)
                 if f:
                     f.write(text)
                     f.flush()
                 else:
                     sys.stderr.write(f"[{self.agent}] {text}")
+        except Exception:  # noqa: BLE001 - the pump must never poison close()
+            pass
         finally:
             if f:
                 f.close()
@@ -81,6 +90,20 @@ class BotProcess:
     def _freeze(self, reason: str):
         self.frozen = True
         self.freeze_reason = reason
+        # a frozen bot plays noops; leaving its process running would let it
+        # keep burning CPU against the live opponent's wall clock
+        self._kill_tree()
+
+    def _kill_tree(self):
+        if self.proc is None or self.proc.returncode is not None:
+            return
+        try:
+            os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError, OSError):
+            try:
+                self.proc.kill()
+            except ProcessLookupError:
+                pass
 
     async def step(self, msg: dict) -> dict | None:
         """Send one message, await one action line. None => play noop."""
@@ -106,15 +129,26 @@ class BotProcess:
                 return None
             data = json.loads(line)
             self._errors = 0
+            if data.get("step") != msg.get("step"):
+                # extra/early lines shift every later response: freeze rather
+                # than silently play one step behind
+                self._freeze(f"desynchronized (echoed step "
+                             f"{data.get('step')!r}, expected {msg.get('step')})")
+                return None
             actions = data.get("actions")
             return actions if isinstance(actions, dict) else None
         except asyncio.TimeoutError:
             self._freeze("step timeout")
             return None
         except json.JSONDecodeError:
+            # NOTE: must precede ValueError (JSONDecodeError subclasses it)
             self._errors += 1
             if self._errors >= MAX_CONSECUTIVE_ERRORS:
                 self._freeze(f"{MAX_CONSECUTIVE_ERRORS} consecutive invalid lines")
+            return None
+        except ValueError:
+            # oversized stdout line blew the stream limit
+            self._freeze("oversized output line")
             return None
         except (BrokenPipeError, ConnectionResetError):
             self._freeze("process died")
@@ -134,7 +168,10 @@ class BotProcess:
         try:
             await asyncio.wait_for(self.proc.wait(), timeout=3.0)
         except asyncio.TimeoutError:
-            self.proc.kill()
+            self._kill_tree()
             await self.proc.wait()
         if self._stderr_task:
-            await self._stderr_task
+            try:
+                await self._stderr_task
+            except Exception:  # noqa: BLE001 - never poison match teardown
+                pass

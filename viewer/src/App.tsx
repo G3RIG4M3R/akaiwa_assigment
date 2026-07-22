@@ -84,7 +84,8 @@ export default function App() {
       document.body.removeEventListener('dragleave', leave);
       document.body.removeEventListener('drop', drop);
     };
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const seed = replay?.result?.seed;
 

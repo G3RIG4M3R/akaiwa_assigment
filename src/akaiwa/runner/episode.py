@@ -43,10 +43,16 @@ async def run_match(bot_paths: list[str], names: list[str], seed: int,
     bots = [BotProcess(path, agent=f"player_{i}", soft_limit=soft_limit,
                        overage=overage, log_dir=log_dir)
             for i, path in enumerate(bot_paths)]
-    await asyncio.gather(*(b.start() for b in bots))
 
     rewards, first = {}, True
     try:
+        # inside try: a failed start must still close the bots that did spawn
+        started = await asyncio.gather(*(b.start() for b in bots),
+                                       return_exceptions=True)
+        for b, res in zip(bots, started):
+            if isinstance(res, BaseException):
+                b.frozen = True
+                b.freeze_reason = f"failed to start: {res}"
         while env.env.agents:
             msgs = []
             for i, a in enumerate(env.env.possible_agents):
@@ -67,7 +73,8 @@ async def run_match(bot_paths: list[str], names: list[str], seed: int,
                 print(f"  step {st.step}: "
                       + " ".join(f"T{t.team}(s{t.stage},{t.tp}tp)" for t in st.teams))
     finally:
-        await asyncio.gather(*(b.close({"done": True}) for b in bots))
+        await asyncio.gather(*(b.close({"done": True}) for b in bots),
+                             return_exceptions=True)
 
     result = {
         "seed": seed, "steps": st.step, "winner": st.winner,
@@ -92,6 +99,11 @@ async def run_game(bot_paths: list[str], seed: int, best_of: int = 3,
     bot (i + m) % n. Same seed => same map and hidden params every match."""
     n = len(bot_paths)
     names = [Path(pth).resolve().parent.name for pth in bot_paths]
+    counts: dict[str, int] = {}
+    for i, name in enumerate(names):  # two kits/main.py -> kit, kit-2
+        counts[name] = counts.get(name, 0) + 1
+        if counts[name] > 1:
+            names[i] = f"{name}-{counts[name]}"
     wins = [0] * n
     total_reward = [0.0] * n
     matches = []

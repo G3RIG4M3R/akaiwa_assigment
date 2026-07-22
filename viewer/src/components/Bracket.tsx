@@ -15,16 +15,22 @@ function MatchCard({ t, r, idx, m, onOpenGame, activeReplay }: {
   r: number;
   idx: number;
   m: TournamentMatch;
-  onOpenGame: (replay: string) => void;
+  onOpenGame: (replay: string, hideNames: string[]) => void;
   activeReplay: string | null;
 }) {
   const revealed = useStore(s => s.revealedMatches);
   const toggle = useStore(s => s.toggleMatchReveal);
   const isBye = m.p2 === null;
   const shown = isBye || revealed.has(m.id);
+  const p1Visible = participantVisible(t, r, idx, 0, revealed);
+  const p2Visible = participantVisible(t, r, idx, 1, revealed);
+  const hideNames = [
+    ...(p1Visible ? [] : [m.p1]),
+    ...(!m.p2 || p2Visible ? [] : [m.p2]),
+  ];
 
   const row = (p: string, side: 0 | 1, score: number | string, won: boolean) => {
-    const nameVisible = participantVisible(t, r, idx, side, revealed);
+    const nameVisible = side === 0 ? p1Visible : p2Visible;
     return (
       <div className={`p ${shown && won ? 'won' : ''}`}>
         <span className={`pname ${nameVisible ? '' : 'hidden-name'}`}>
@@ -52,7 +58,11 @@ function MatchCard({ t, r, idx, m, onOpenGame, activeReplay }: {
               className={activeReplay === g.replay ? 'active' : ''}
               title={`game ${i + 1}, seed ${g.seed}`
                 + (shown ? `, winner: ${g.winner ?? 'draw'}` : '')}
-              onClick={ev => { ev.stopPropagation(); onOpenGame(g.replay); }}
+              disabled={!g.replay}
+              onClick={ev => {
+                ev.stopPropagation();
+                if (g.replay) onOpenGame(g.replay, hideNames);
+              }}
             >
               g{i + 1}
             </button>
@@ -75,13 +85,17 @@ export function Bracket() {
   const setViewMode = useStore(s => s.setViewMode);
   const revealed = useStore(s => s.revealedMatches);
 
-  // poll while the tournament is still running
+  // poll while the tournament is still running; a response that lands after
+  // the user navigated away (or to a different tournament) is dropped
   useEffect(() => {
     if (!url || tournament?.champion) return;
     const id = setInterval(async () => {
       try {
         const resp = await fetch(url, { cache: 'no-store' });
-        setTournament(await resp.json(), url);
+        const data = await resp.json();
+        if (useStore.getState().tournamentUrl === url) {
+          setTournament(data, url);
+        }
       } catch { /* keep last good bracket */ }
     }, 5000);
     return () => clearInterval(id);
@@ -92,10 +106,10 @@ export function Bracket() {
   const finalMatch = tournament.rounds[tournament.rounds.length - 1]?.[0];
   const championShown = finalMatch !== undefined && revealed.has(finalMatch.id);
 
-  const openGame = async (replay: string) => {
+  const openGame = async (replay: string, hideNames: string[]) => {
     try {
       const resp = await fetch(base + replay, { cache: 'no-store' });
-      load(await resp.json(), replay);
+      load(await resp.json(), replay, hideNames);
     } catch (e) {
       console.error('failed to load game replay:', e);
     }

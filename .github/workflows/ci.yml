@@ -20,6 +20,30 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q   # torch-dependent tests skip themselves when torch is absent
 
+  engine-torch:
+    # the RL baseline and its submission kit need torch; keep them covered
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pytest -q tests/test_ppo_wrapper.py
+
+  eval-image:
+    # the Docker evaluation image must build and validate the starter kit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t akaiwa-eval .
+      - run: |
+          cd kits/starter && zip -r /tmp/starter.zip . && cd -
+          docker run --rm --network none -v /tmp/starter.zip:/sub.zip:ro \
+            akaiwa-eval validate /sub.zip
+
   viewer:
     runs-on: ubuntu-latest
     steps:

@@ -5,9 +5,12 @@
 #   docker run --rm --network none -m 2g --cpus 2 -v "$PWD/teamname.zip:/sub.zip:ro" \
 #       akaiwa-eval validate /sub.zip
 #
-# Tournament day (same limits per bot process via the container):
-#   docker run --rm -m 4g --cpus 4 -v "$PWD/submissions:/subs:ro" \
+# Tournament day (note: the memory/CPU caps bound the whole container -
+# runner plus both bots - not each bot individually):
+#   docker run --rm --network none -m 4g --cpus 4 \
+#       -v "$PWD/submissions:/subs:ro" \
 #       -v "$PWD/tournament:/out" akaiwa-eval bracket /subs -o /out
+# Submissions can be mounted read-only: zips are extracted into /out/kits.
 
 FROM python:3.12-slim
 

@@ -10,6 +10,18 @@ pre-release and may change without a bump.
 
 ### Rule changes (affect agents)
 
+- **Enemy units can no longer swap through each other**: a cross-team
+  position swap bounces both movers, so a rover can body-block an
+  attacker. Same-team swaps remain legal.
+- **Storms now last exactly `storm_duration` observed steps** (was one
+  step short - misleading, since the parameter is revealed).
+- **Protocol version 2**: responses must echo the step number
+  ({"actions": ..., "step": n}); the runner freezes desynchronized bots
+  instead of letting them play one step behind. Kits from before this
+  change fail the handshake and must be updated from the current starter.
+- Malformed action payloads (wrong shapes, strings, overflow) are treated
+  as noops for that agent; they previously crashed the match.
+
 - **Colonization victory is now judged at step 1024**, not raced to: the
   early-end TP threshold (`colonization_tp`) is removed and matches always
   run the full length unless a team is wiped out (domination). At the limit
