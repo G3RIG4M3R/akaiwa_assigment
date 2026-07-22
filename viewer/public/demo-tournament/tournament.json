@@ -35,14 +35,14 @@
       "seed": 966962,
       "replay": "r0m0_g0.json",
       "winner": "sandstorm",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m0_g1.json",
       "winner": "sandstorm",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -61,14 +61,14 @@
       "seed": 966962,
       "replay": "r0m1_g0.json",
       "winner": "crimson-tide",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m1_g1.json",
       "winner": "crimson-tide",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -87,14 +87,14 @@
       "seed": 966962,
       "replay": "r0m2_g0.json",
       "winner": "ares-eleven",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m2_g1.json",
       "winner": "ares-eleven",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -113,14 +113,14 @@
       "seed": 966962,
       "replay": "r0m3_g0.json",
       "winner": "terra-nova",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m3_g1.json",
       "winner": "terra-nova",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -139,14 +139,14 @@
       "seed": 966962,
       "replay": "r0m4_g0.json",
       "winner": "sol-invicta",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m4_g1.json",
       "winner": "sol-invicta",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -165,14 +165,14 @@
       "seed": 966962,
       "replay": "r0m5_g0.json",
       "winner": "iron-oxide",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m5_g1.json",
       "winner": "iron-oxide",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -191,14 +191,14 @@
       "seed": 966962,
       "replay": "r0m6_g0.json",
       "winner": "phobos-five",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m6_g1.json",
       "winner": "phobos-five",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -217,14 +217,14 @@
       "seed": 966962,
       "replay": "r0m7_g0.json",
       "winner": "regolith-club",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r0m7_g1.json",
       "winner": "regolith-club",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -245,14 +245,14 @@
       "seed": 966962,
       "replay": "r1m0_g0.json",
       "winner": "crimson-tide",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m0_g1.json",
       "winner": "crimson-tide",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -271,14 +271,14 @@
       "seed": 966962,
       "replay": "r1m1_g0.json",
       "winner": "terra-nova",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m1_g1.json",
       "winner": "terra-nova",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -297,14 +297,14 @@
       "seed": 966962,
       "replay": "r1m2_g0.json",
       "winner": "iron-oxide",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m2_g1.json",
       "winner": "iron-oxide",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -323,14 +323,14 @@
       "seed": 966962,
       "replay": "r1m3_g0.json",
       "winner": "regolith-club",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r1m3_g1.json",
       "winner": "regolith-club",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -351,14 +351,14 @@
       "seed": 966962,
       "replay": "r2m0_g0.json",
       "winner": "terra-nova",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r2m0_g1.json",
       "winner": "terra-nova",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -377,14 +377,14 @@
       "seed": 966962,
       "replay": "r2m1_g0.json",
       "winner": "regolith-club",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r2m1_g1.json",
       "winner": "regolith-club",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
@@ -405,14 +405,14 @@
       "seed": 966962,
       "replay": "r3m0_g0.json",
       "winner": "regolith-club",
-      "steps": 285,
+      "steps": 1024,
       "frozen": {}
      },
      {
       "seed": 727960,
       "replay": "r3m0_g1.json",
       "winner": "regolith-club",
-      "steps": 895,
+      "steps": 1024,
       "frozen": {}
      }
     ],
