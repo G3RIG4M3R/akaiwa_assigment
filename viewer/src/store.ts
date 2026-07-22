@@ -36,6 +36,7 @@ interface ViewerState {
   load: (data: unknown, sourceName: string, hideNames?: string[]) => void;
   setTheme: (t: Theme) => void;
   toggleMatchReveal: (id: string) => void;
+  setMatchesRevealed: (ids: string[], on: boolean) => void;
   goHome: () => void;
   seek: (step: number) => void;
   setPlaying: (on: boolean) => void;
@@ -70,6 +71,15 @@ export const useStore = create<ViewerState>((set, get) => ({
     const next = new Set(s.revealedMatches);
     if (next.has(id)) next.delete(id);
     else next.add(id);
+    return { revealedMatches: next };
+  }),
+
+  setMatchesRevealed: (ids, on) => set(s => {
+    const next = new Set(s.revealedMatches);
+    for (const id of ids) {
+      if (on) next.add(id);
+      else next.delete(id);
+    }
     return { revealedMatches: next };
   }),
 

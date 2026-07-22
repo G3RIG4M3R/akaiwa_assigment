@@ -3,12 +3,14 @@
 // until their feeder match is revealed, so nothing spoils ahead of watching.
 // Round headers jump the grid view to that stage; game buttons load replays.
 
-import { GitBranch } from 'lucide-react';
+import { Eye, EyeOff, GitBranch } from 'lucide-react';
 import { useEffect } from 'react';
 
 import type { Tournament, TournamentMatch } from '../episode/model';
 import { participantVisible, roundName } from '../episode/parse';
 import { useStore } from '../store';
+
+const CARD_ROW_PX = 86; // natural height of one match card plus gap
 
 function MatchCard({ t, r, idx, m, onOpenGame, activeReplay }: {
   t: Tournament;
@@ -84,6 +86,7 @@ export function Bracket() {
   const setGridStage = useStore(s => s.setGridStage);
   const setViewMode = useStore(s => s.setViewMode);
   const revealed = useStore(s => s.revealedMatches);
+  const setMatchesRevealed = useStore(s => s.setMatchesRevealed);
 
   // poll while the tournament is still running; a response that lands after
   // the user navigated away (or to a different tournament) is dropped
@@ -120,6 +123,16 @@ export function Bracket() {
     setViewMode('grid');
   };
 
+  const playableIds = (matches: TournamentMatch[]) =>
+    matches.filter(m => m.p2 !== null).map(m => m.id);
+  const allIds = tournament.rounds.flatMap(playableIds);
+  const everythingRevealed =
+    allIds.length > 0 && allIds.every(id => revealed.has(id));
+  // keep the tree shape when the pane shrinks: reserve the tallest column's
+  // natural height and let the pane scroll instead of squishing the cards
+  const roundsMinHeight =
+    Math.max(...tournament.rounds.map(r => r.length)) * CARD_ROW_PX;
+
   return (
     <section id="bracket">
       <h2>
@@ -127,18 +140,38 @@ export function Bracket() {
         {championShown && tournament.champion && (
           <span className="champion"> champion: {tournament.champion}</span>
         )}
+        <button className="reveal-toggle"
+          title={everythingRevealed
+            ? 'hide every result' : 'reveal every result in the bracket'}
+          onClick={() => setMatchesRevealed(allIds, !everythingRevealed)}>
+          {everythingRevealed ? <EyeOff size={12} /> : <Eye size={12} />}
+          {everythingRevealed ? ' hide everything' : ' reveal everything'}
+        </button>
         <span className="muted reveal-hint">click a match to reveal its result</span>
       </h2>
-      <div className="rounds">
+      <div className="rounds" style={{ minHeight: roundsMinHeight }}>
         {tournament.rounds.map((matches, r) => {
           const current = viewMode === 'grid' && r === gridStage;
+          const ids = playableIds(matches);
+          const roundRevealed = ids.length > 0 && ids.every(id => revealed.has(id));
           return (
             <div className={`round ${current ? 'current' : ''}`} key={r}>
-              <button className="round-title" onClick={() => jumpTo(r)}
-                title="show this round in the grid view">
-                {roundName(matches.length, r === tournament.rounds.length - 1, r)}
-                {current && <span className="viewing"> viewing</span>}
-              </button>
+              <div className="round-head">
+                <button className="round-title" onClick={() => jumpTo(r)}
+                  title="show this round in the grid view">
+                  {roundName(matches.length, r === tournament.rounds.length - 1, r)}
+                  {current && <span className="viewing"> viewing</span>}
+                </button>
+                {ids.length > 0 && (
+                  <button className="round-reveal"
+                    title={roundRevealed
+                      ? 'hide this round’s results'
+                      : 'reveal this round’s results'}
+                    onClick={() => setMatchesRevealed(ids, !roundRevealed)}>
+                    {roundRevealed ? <EyeOff size={12} /> : <Eye size={12} />}
+                  </button>
+                )}
+              </div>
               <div className="round-matches">
                 {matches.map((m, idx) => (
                   <MatchCard key={m.id} t={tournament} r={r} idx={idx} m={m}

@@ -344,7 +344,18 @@ body.resizing { user-select: none; cursor: row-resize; }
   padding: 8px 16px;
   overflow: auto;
 }
-#bracket .rounds { flex: 1; min-height: 0; }
+#bracket .rounds { flex: 1; }
+#bracket .round-head { display: flex; align-items: center; gap: 2px; }
+#bracket .round-reveal {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 0;
+}
+#bracket .round-reveal:hover { color: var(--accent); }
 #bracket h2 {
   display: flex;
   align-items: center;
