@@ -20,6 +20,3 @@ dist/
 # instructor-only design docs (kept local, not published)
 docs/SPEC.md
 docs/ARCHITECTURE.md
-
-# local-only large demo (regenerate: akaiwa bracket /tmp/subs16 -o viewer/public/demo-tournament16)
-viewer/public/demo-tournament16/

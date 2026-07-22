@@ -1,62 +1,48 @@
 {
- "name": "subs",
- "seed": 9,
+ "name": "demo",
+ "seed": 2026,
  "map_seeds": [
-  286817,
-  114359,
-  603148
+  966962,
+  727960,
+  919850
  ],
  "players": [
-  "dave",
-  "alice",
-  "carol",
-  "bob"
+  "rover-rangers",
+  "sandstorm",
+  "olympus-corp",
+  "crimson-tide",
+  "deimos-crew",
+  "ares-eleven",
+  "red-pioneers",
+  "terra-nova",
+  "polar-caps",
+  "sol-invicta",
+  "dune-raiders",
+  "iron-oxide",
+  "valles-crew",
+  "phobos-five",
+  "gale-crater",
+  "regolith-club"
  ],
  "rounds": [
   [
    {
     "id": "r0m0",
-    "p1": "dave",
-    "p2": "alice",
+    "p1": "rover-rangers",
+    "p2": "sandstorm",
     "games": [
      {
-      "seed": 286817,
+      "seed": 966962,
       "replay": "r0m0_g0.json",
-      "winner": "dave",
-      "steps": 547,
+      "winner": "sandstorm",
+      "steps": 285,
       "frozen": {}
      },
      {
-      "seed": 114359,
+      "seed": 727960,
       "replay": "r0m0_g1.json",
-      "winner": "dave",
-      "steps": 368,
-      "frozen": {}
-     }
-    ],
-    "score": [
-     2,
-     0
-    ],
-    "winner": "dave"
-   },
-   {
-    "id": "r0m1",
-    "p1": "carol",
-    "p2": "bob",
-    "games": [
-     {
-      "seed": 286817,
-      "replay": "r0m1_g0.json",
-      "winner": "bob",
-      "steps": 643,
-      "frozen": {}
-     },
-     {
-      "seed": 114359,
-      "replay": "r0m1_g1.json",
-      "winner": "bob",
-      "steps": 1024,
+      "winner": "sandstorm",
+      "steps": 895,
       "frozen": {}
      }
     ],
@@ -64,37 +50,379 @@
      0,
      2
     ],
-    "winner": "bob"
+    "winner": "sandstorm"
+   },
+   {
+    "id": "r0m1",
+    "p1": "olympus-corp",
+    "p2": "crimson-tide",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m1_g0.json",
+      "winner": "crimson-tide",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m1_g1.json",
+      "winner": "crimson-tide",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "crimson-tide"
+   },
+   {
+    "id": "r0m2",
+    "p1": "deimos-crew",
+    "p2": "ares-eleven",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m2_g0.json",
+      "winner": "ares-eleven",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m2_g1.json",
+      "winner": "ares-eleven",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "ares-eleven"
+   },
+   {
+    "id": "r0m3",
+    "p1": "red-pioneers",
+    "p2": "terra-nova",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m3_g0.json",
+      "winner": "terra-nova",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m3_g1.json",
+      "winner": "terra-nova",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "terra-nova"
+   },
+   {
+    "id": "r0m4",
+    "p1": "polar-caps",
+    "p2": "sol-invicta",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m4_g0.json",
+      "winner": "sol-invicta",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m4_g1.json",
+      "winner": "sol-invicta",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "sol-invicta"
+   },
+   {
+    "id": "r0m5",
+    "p1": "dune-raiders",
+    "p2": "iron-oxide",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m5_g0.json",
+      "winner": "iron-oxide",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m5_g1.json",
+      "winner": "iron-oxide",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "iron-oxide"
+   },
+   {
+    "id": "r0m6",
+    "p1": "valles-crew",
+    "p2": "phobos-five",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m6_g0.json",
+      "winner": "phobos-five",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m6_g1.json",
+      "winner": "phobos-five",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "phobos-five"
+   },
+   {
+    "id": "r0m7",
+    "p1": "gale-crater",
+    "p2": "regolith-club",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r0m7_g0.json",
+      "winner": "regolith-club",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r0m7_g1.json",
+      "winner": "regolith-club",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "regolith-club"
    }
   ],
   [
    {
     "id": "r1m0",
-    "p1": "dave",
-    "p2": "bob",
+    "p1": "sandstorm",
+    "p2": "crimson-tide",
     "games": [
      {
-      "seed": 286817,
+      "seed": 966962,
       "replay": "r1m0_g0.json",
-      "winner": "dave",
-      "steps": 547,
+      "winner": "crimson-tide",
+      "steps": 285,
       "frozen": {}
      },
      {
-      "seed": 114359,
+      "seed": 727960,
       "replay": "r1m0_g1.json",
-      "winner": "dave",
-      "steps": 361,
+      "winner": "crimson-tide",
+      "steps": 895,
       "frozen": {}
      }
     ],
     "score": [
-     2,
-     0
+     0,
+     2
     ],
-    "winner": "dave"
+    "winner": "crimson-tide"
+   },
+   {
+    "id": "r1m1",
+    "p1": "ares-eleven",
+    "p2": "terra-nova",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r1m1_g0.json",
+      "winner": "terra-nova",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r1m1_g1.json",
+      "winner": "terra-nova",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "terra-nova"
+   },
+   {
+    "id": "r1m2",
+    "p1": "sol-invicta",
+    "p2": "iron-oxide",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r1m2_g0.json",
+      "winner": "iron-oxide",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r1m2_g1.json",
+      "winner": "iron-oxide",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "iron-oxide"
+   },
+   {
+    "id": "r1m3",
+    "p1": "phobos-five",
+    "p2": "regolith-club",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r1m3_g0.json",
+      "winner": "regolith-club",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r1m3_g1.json",
+      "winner": "regolith-club",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "regolith-club"
+   }
+  ],
+  [
+   {
+    "id": "r2m0",
+    "p1": "crimson-tide",
+    "p2": "terra-nova",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r2m0_g0.json",
+      "winner": "terra-nova",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r2m0_g1.json",
+      "winner": "terra-nova",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "terra-nova"
+   },
+   {
+    "id": "r2m1",
+    "p1": "iron-oxide",
+    "p2": "regolith-club",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r2m1_g0.json",
+      "winner": "regolith-club",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r2m1_g1.json",
+      "winner": "regolith-club",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "regolith-club"
+   }
+  ],
+  [
+   {
+    "id": "r3m0",
+    "p1": "terra-nova",
+    "p2": "regolith-club",
+    "games": [
+     {
+      "seed": 966962,
+      "replay": "r3m0_g0.json",
+      "winner": "regolith-club",
+      "steps": 285,
+      "frozen": {}
+     },
+     {
+      "seed": 727960,
+      "replay": "r3m0_g1.json",
+      "winner": "regolith-club",
+      "steps": 895,
+      "frozen": {}
+     }
+    ],
+    "score": [
+     0,
+     2
+    ],
+    "winner": "regolith-club"
    }
   ]
  ],
- "champion": "dave"
+ "champion": "regolith-club"
 }
