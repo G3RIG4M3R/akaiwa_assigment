@@ -26,7 +26,9 @@ export function RecordButton() {
       || typeof MediaRecorder === 'undefined') return null;
 
   const start = () => {
-    const canvas = document.getElementById('board') as HTMLCanvasElement | null;
+    // whichever renderer is on screen
+    const canvas = (document.getElementById('board')
+      ?? document.getElementById('board-3d')) as HTMLCanvasElement | null;
     if (!canvas) return;
     const stream = canvas.captureStream(30);
     let rec: MediaRecorder;

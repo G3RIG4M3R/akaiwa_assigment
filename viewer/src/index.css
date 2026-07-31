@@ -120,6 +120,61 @@ main {
   margin: auto;
   cursor: crosshair;
 }
+/* 3D board: the canvas fills the pane instead of being a square bitmap */
+#board-wrap.is-3d { border-radius: 8px; overflow: hidden; }
+#board-3d {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: none;
+}
+#board-3d:active { cursor: grabbing; }
+#board-loading {
+  position: absolute;
+  inset: 0;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+#board-3d-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--overlay);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 6px 6px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+#board-3d-hint ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  align-items: center;
+  gap: 3px 6px;
+}
+#board-3d-hint li { display: contents; }
+#board-3d-hint .mouse-glyph { color: var(--ink-2); }
+#board-3d-hint .verb { color: var(--ink-2); }
+#board-3d-hint li > svg:not(.mouse-glyph) { color: var(--muted); justify-self: end; }
+#board-3d-hint .what { color: var(--muted); }
+#board-3d-hint .btn { padding: 4px 6px; }
+
 #board-badges { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; }
 .badge {
   background: var(--overlay);
@@ -130,6 +185,17 @@ main {
   color: var(--ink-2);
 }
 .badge.storm { color: #c98500; border-color: #c98500; }
+.badge.selected { display: inline-flex; align-items: center; gap: 5px; }
+.badge-x {
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 0 0 0 2px;
+  margin-left: 2px;
+  cursor: pointer;
+  line-height: 0;
+}
+.badge-x:hover { color: var(--ink); }
 #winner-banner {
   position: absolute;
   left: 50%;
@@ -238,6 +304,25 @@ details.panel[open] summary { margin-bottom: 8px; }
   vertical-align: -1px;
   border: 1px solid var(--border);
 }
+#legend .span2 { grid-column: 1 / -1; }
+#legend .toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+#legend .toggle input { margin: 0; cursor: pointer; }
+#legend .toggle .dot { margin: 0; }
+.legend-vision {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 8px;
+  display: grid;
+  gap: 5px;
+}
+.legend-vision .sub {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.legend-vision .mode-row { display: flex; gap: 14px; margin-top: 2px; }
+.legend-vision .hint { margin: 2px 0 0; font-size: 11px; line-height: 1.45; }
 
 #drop-hint {
   flex: 1;

@@ -4,6 +4,15 @@ import type { Replay, Tournament } from './episode/model';
 import { decompress, isAkaiwaReplay, teamNames } from './episode/parse';
 import type { Theme } from './episode/parse';
 import { clearReplayCache } from './episode/replayCache';
+import type { Selection } from './render/vision';
+
+export type VisionMode = 'outline' | 'fog';
+
+function initialRender3d(): boolean {
+  const qs = new URLSearchParams(location.search).get('view3d');
+  if (qs !== null) return qs !== '0' && qs !== 'false';
+  return localStorage.getItem('akaiwa-view3d') === '1';
+}
 
 function initialTheme(): Theme {
   const fromUrl = new URLSearchParams(location.search).get('theme');
@@ -22,6 +31,12 @@ interface ViewerState {
   speed: number; // steps per second
   hoverTile: [number, number] | null;
   showAnnotations: boolean;
+  // fog-of-war overlay: which teams' vision to draw, and how
+  visionTeams: readonly number[];
+  visionMode: VisionMode;
+  // clicked rover/building, kept across steps so you can follow one scout
+  selected: Selection | null;
+  render3d: boolean;
   tournament: Tournament | null;
   tournamentUrl: string | null;
   loadedReplayName: string | null;
@@ -43,6 +58,10 @@ interface ViewerState {
   setSpeed: (s: number) => void;
   setHover: (t: [number, number] | null) => void;
   setShowAnnotations: (on: boolean) => void;
+  toggleVisionTeam: (team: number) => void;
+  setVisionMode: (m: VisionMode) => void;
+  setSelected: (sel: Selection | null) => void;
+  setRender3d: (on: boolean) => void;
   setTournament: (t: Tournament | null, url: string | null) => void;
   setViewMode: (m: 'single' | 'grid') => void;
   setGridStage: (r: number) => void;
@@ -58,6 +77,10 @@ export const useStore = create<ViewerState>((set, get) => ({
   speed: 10,
   hoverTile: null,
   showAnnotations: true,
+  visionTeams: [],
+  visionMode: 'outline',
+  selected: null,
+  render3d: initialRender3d(),
   tournament: null,
   tournamentUrl: null,
   loadedReplayName: null,
@@ -96,6 +119,7 @@ export const useStore = create<ViewerState>((set, get) => ({
     replay: null, tournament: null, tournamentUrl: null,
     loadedReplayName: null, playing: false, step: 0, viewMode: 'single',
     revealedMatches: new Set<string>(), gridStage: 0, clockMax: 0,
+    selected: null, visionTeams: [],
   }),
 
   load: (data, sourceName, hideNames) => {
@@ -108,6 +132,9 @@ export const useStore = create<ViewerState>((set, get) => ({
       n => hideNames?.includes(n) ? '?' : n);
     set({ replay, names, step: 0, playing: false,
           hoverTile: null, loadedReplayName: sourceName, viewMode: 'single',
+          // entity ids and team count are replay-scoped; the mode is a
+          // preference and survives
+          selected: null, visionTeams: [],
           // debugging context: annotations on, unless inside a tournament
           showAnnotations: get().tournament === null });
   },
@@ -133,6 +160,19 @@ export const useStore = create<ViewerState>((set, get) => ({
   setSpeed: speed => set({ speed }),
   setHover: hoverTile => set({ hoverTile }),
   setShowAnnotations: showAnnotations => set({ showAnnotations }),
+
+  toggleVisionTeam: team => set(s => ({
+    visionTeams: s.visionTeams.includes(team)
+      ? s.visionTeams.filter(t => t !== team)
+      : [...s.visionTeams, team].sort((a, b) => a - b),
+  })),
+  setVisionMode: visionMode => set({ visionMode }),
+  setSelected: selected => set({ selected }),
+  setRender3d: render3d => {
+    localStorage.setItem('akaiwa-view3d', render3d ? '1' : '0');
+    set({ render3d });
+  },
+
   // A *different* tournament resets spoiler state, stage, clock, the replay
   // cache, and (presentation context) annotations. The same-url case is the
   // live poll refresh: update the data, touch nothing the user controls.

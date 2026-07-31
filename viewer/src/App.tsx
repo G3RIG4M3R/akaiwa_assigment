@@ -1,6 +1,6 @@
 import {
-  Film, FolderOpen, LayoutGrid, Map, Moon, Search, Settings2, Sun, Swords,
-  TrendingUp,
+  Box, Film, FolderOpen, LayoutGrid, Map, Moon, Search, Settings2, Square, Sun,
+  Swords, TrendingUp,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -29,6 +29,8 @@ export default function App() {
   const viewMode = useStore(s => s.viewMode);
   const load = useStore(s => s.load);
   const setViewMode = useStore(s => s.setViewMode);
+  const render3d = useStore(s => s.render3d);
+  const setRender3d = useStore(s => s.setRender3d);
   const [bracketH, setBracketH] = useState(initialBracketHeight);
   const drag = useRef<{ startY: number; startH: number } | null>(null);
 
@@ -60,8 +62,15 @@ export default function App() {
       .then(r => r.json())
       .then(data => {
         load(data, url);
+        const s = useStore.getState();
         const step = qs.get('step');
-        if (step !== null) useStore.getState().seek(+step);
+        if (step !== null) s.seek(+step);
+        // ?vision=0,1&visionmode=fog - share "here is what team 0 could see"
+        for (const t of qs.get('vision')?.split(',').filter(Boolean) ?? []) {
+          s.toggleVisionTeam(+t);
+        }
+        const mode = qs.get('visionmode');
+        if (mode === 'fog' || mode === 'outline') s.setVisionMode(mode);
       })
       .catch(e => console.error('failed to fetch replay:', e));
   }, [load]);
@@ -135,6 +144,18 @@ export default function App() {
           ].filter(Boolean).join(', ')}
         </div>
         <div className="spacer" />
+        {replay && viewMode === 'single' && (
+          <button
+            className="btn"
+            title={render3d
+              ? 'back to the flat board'
+              : 'render the map as a 3D rock (orbit, pan, zoom)'}
+            onClick={() => setRender3d(!render3d)}
+          >
+            {render3d ? <Square size={14} /> : <Box size={14} />}
+            {render3d ? '2D board' : '3D board'}
+          </button>
+        )}
         {tournament && viewMode === 'single' && (
           <button className="btn" onClick={() => setViewMode('grid')}>
             <LayoutGrid size={14} /> grid view

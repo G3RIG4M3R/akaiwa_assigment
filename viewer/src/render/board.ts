@@ -1,14 +1,33 @@
 // Pure canvas rendering, kept free of React so it stays testable and fast.
 
-import type { Annotation, Replay } from '../episode/model';
+import type { Annotation, Replay, ReplayBuilding, ReplayUnit } from '../episode/model';
 import { CRATER, ICE, ORE, TEAM_PALETTES, TERRAIN_FILL, isDay } from '../episode/parse';
+import {
+  buildingTiles, entitySources, maskOutline, teamSources, unionMasks, visionMask,
+} from './vision';
 
 export const BOARD_PX = 1024;
 
-function hash2(x: number, y: number): number {
+/** Overlay inputs; all optional so the grid view can keep calling drawBoard
+ *  with nothing but a replay and a step. */
+export interface BoardOverlays {
+  visionTeams?: readonly number[];
+  visionMode?: 'outline' | 'fog';
+  selected?: ReplayUnit | ReplayBuilding | null;
+}
+
+/** Deterministic per-tile noise in [0, 1). Shared with the 3D scene so a
+ *  map's speckle, rocks and crystals land in the same places in both
+ *  renderers.
+ *
+ *  The shifts must be unsigned: with an arithmetic `>>`, sign extension makes
+ *  bit 31 of `h ^ (h >> 16)` always zero, so the result never exceeds 0.5 -
+ *  which quietly turned the terrain speckle into a darken-only effect and
+ *  pinned every hashed placement to one corner of its range. */
+export function hash2(x: number, y: number): number {
   let h = (x * 374761393 + y * 668265263) | 0;
-  h = ((h ^ (h >> 13)) * 1274126177) | 0;
-  return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+  h = ((h ^ (h >>> 13)) * 1274126177) | 0;
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
 export function buildTerrainLayer(replay: Replay): HTMLCanvasElement {
@@ -102,6 +121,41 @@ function drawAnnotations(
   }
 }
 
+function strokeOutline(
+  ctx: CanvasRenderingContext2D, mask: Uint8Array, n: number, ts: number,
+): void {
+  ctx.beginPath();
+  for (const e of maskOutline(mask, n)) {
+    ctx.moveTo(e.x1 * ts, e.y1 * ts);
+    ctx.lineTo(e.x2 * ts, e.y2 * ts);
+  }
+  ctx.stroke();
+}
+
+function fillMask(
+  ctx: CanvasRenderingContext2D, mask: Uint8Array, n: number, ts: number,
+  wanted: 0 | 1,
+): void {
+  for (let x = 0; x < n; x++)
+    for (let y = 0; y < n; y++)
+      if (mask[x * n + y] === wanted) ctx.fillRect(x * ts, y * ts, ts, ts);
+}
+
+/** The ring drawn around whatever the user clicked. */
+function strokeSelectionRing(
+  ctx: CanvasRenderingContext2D, entity: ReplayUnit | ReplayBuilding,
+  ts: number, color: string,
+): void {
+  const span = 'uid' in entity ? 1 : entity.btype === 0 ? 2 : 1;
+  const x = entity.x * ts - 2, y = entity.y * ts - 2, w = span * ts + 4;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(x, y, w, w);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x, y, w, w);
+}
+
 export function drawBoard(
   ctx: CanvasRenderingContext2D,
   terrainLayer: HTMLCanvasElement,
@@ -110,13 +164,41 @@ export function drawBoard(
   hoverTile: [number, number] | null,
   showAnnotations = true,
   colors: string[] = TEAM_PALETTES.dark,
+  overlays: BoardOverlays = {},
 ): void {
   const snap = replay.states[step];
   const n = replay.params.map_size;
   const ts = BOARD_PX / n;
   ctx.drawImage(terrainLayer, 0, 0);
 
+  const { visionTeams = [], visionMode = 'outline', selected = null } = overlays;
+  const masks = visionTeams.map(
+    t => visionMask(replay, snap, teamSources(snap, t)));
+  // in fog mode the shown teams' union is the *only* thing on screen: tiles
+  // outside it go dark and the pieces standing on them are not drawn at all,
+  // which is precisely the observation the engine handed those agents
+  const fog = visionMode === 'fog' && masks.length
+    ? unionMasks(masks, n) : null;
+  const selMask = selected
+    ? visionMask(replay, snap, entitySources(selected)) : null;
+
+  // region tints sit under the pieces so pieces stay legible
+  if (!fog) {
+    masks.forEach((mask, i) => {
+      ctx.fillStyle = colors[visionTeams[i]] + '20';
+      fillMask(ctx, mask, n, ts, 1);
+    });
+  } else {
+    ctx.fillStyle = 'rgba(6, 4, 3, 0.86)';
+    fillMask(ctx, fog, n, ts, 0);
+  }
+  if (selMask && selected) {
+    ctx.fillStyle = colors[selected.team] + '2e';
+    fillMask(ctx, selMask, n, ts, 1);
+  }
+
   for (const b of snap.buildings) {
+    if (fog && !buildingTiles(b).some(t => fog[t.x * n + t.y])) continue;
     const c = colors[b.team];
     const span = b.btype === 0 ? 2 : 1;
     const px = b.x * ts, py = b.y * ts, w = span * ts;
@@ -133,6 +215,7 @@ export function drawBoard(
   }
 
   for (const u of snap.units) {
+    if (fog && !fog[u.x * n + u.y]) continue;
     const cx = (u.x + 0.5) * ts, cy = (u.y + 0.5) * ts;
     ctx.beginPath();
     ctx.arc(cx, cy, ts * 0.31, 0, 7);
@@ -151,6 +234,23 @@ export function drawBoard(
     }
   }
 
+  // boundaries go last so nothing paints over them
+  ctx.lineJoin = 'round';
+  masks.forEach((mask, i) => {
+    ctx.strokeStyle = colors[visionTeams[i]];
+    ctx.lineWidth = 2.5;
+    strokeOutline(ctx, mask, n, ts);
+  });
+  if (selMask && selected) {
+    ctx.save();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    strokeOutline(ctx, selMask, n, ts);
+    ctx.restore();
+    strokeSelectionRing(ctx, selected, ts, colors[selected.team]);
+  }
+
   if (showAnnotations) drawAnnotations(ctx, replay, step, ts, colors);
 
   if (!isDay(snap.step, replay.params)) {
@@ -158,7 +258,15 @@ export function drawBoard(
     ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
   }
   if (snap.storm_active) {
-    ctx.fillStyle = 'rgba(201, 133, 0, 0.16)';
+    ctx.fillStyle = 'rgba(201, 133, 0, 0.26)';
+    ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
+    // ochre haze pooling toward the edges, so a storm is obvious at a glance
+    const haze = ctx.createRadialGradient(
+      BOARD_PX / 2, BOARD_PX / 2, BOARD_PX * 0.28,
+      BOARD_PX / 2, BOARD_PX / 2, BOARD_PX * 0.72);
+    haze.addColorStop(0, 'rgba(168, 106, 28, 0)');
+    haze.addColorStop(1, 'rgba(168, 106, 28, 0.42)');
+    ctx.fillStyle = haze;
     ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
   }
   if (hoverTile) {

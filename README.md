@@ -22,7 +22,7 @@ The engine source ([src/akaiwa/env.py](src/akaiwa/env.py)) is the authoritative 
 - **Match runner**: language-agnostic newline-JSON stdio protocol, per-step time limits with an overage bank, per-agent logs, versioned protocol handshake.
 - **Tournament runner**: single-elimination brackets over a directory of kit folders or zips, best-of-N per pairing on distinct map seeds with seat swapping, and a live-updating `tournament.json`.
 - **Submission validator**: structure, protocol, both seats, timing, size and import checks. Ships with a Docker evaluation image.
-- **Replay viewer**: browser-based playback, tournament grid with a shared clock, spoiler-guarded bracket with progressive reveal, terraform-point chart, debug-annotation rendering, video export, light and dark themes.
+- **Replay viewer**: browser-based playback, fog-of-war overlays that redraw exactly what each agent could see, an optional 3D board you can orbit, tournament grid with a shared clock, spoiler-guarded bracket with progressive reveal, terraform-point chart, debug-annotation rendering, video export, light and dark themes.
 - **RL baseline**: self-contained PPO (torch + numpy) with a Colab notebook, plus a scripted opponent for sparring.
 
 ## Repository map
