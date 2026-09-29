@@ -46,6 +46,8 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
+On Windows, if `akaiwa` is not found after installing, run it as `python -m akaiwa`. The [participant guide](docs/STUDENT_GUIDE.md#1-setup) lists the other PowerShell differences.
+
 ## Quick start
 
 Run a best-of-3 series between the submission template and the scripted opponent, then watch it:

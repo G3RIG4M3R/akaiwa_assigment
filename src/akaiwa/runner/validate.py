@@ -139,7 +139,8 @@ async def _run_checks(main_py: Path, workdir: Path, rep: Report,
         acted = acted or _agent_acted(out, agent)
         log = workdir / "logs" / f"{agent}.log"
         if log.exists() and log.stat().st_size > 0:
-            tail = log.read_text().strip().splitlines()[-5:]
+            text = log.read_text(encoding="utf-8", errors="replace")
+            tail = text.strip().splitlines()[-5:]
             rep.warn("stderr output (last lines): " + " | ".join(tail))
 
     if acted:
@@ -154,7 +155,9 @@ def validate(submission: str | Path, steps: int = 40,
     submission = Path(submission)
     rep = Report()
     print(f"validating {submission}")
-    with tempfile.TemporaryDirectory() as td:
+    # Windows can refuse to delete files a just-killed bot still holds;
+    # a leftover temp dir must not turn a finished check into a crash
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         workdir = Path(td)
         if submission.suffix == ".zip":
             if " " in submission.stem:

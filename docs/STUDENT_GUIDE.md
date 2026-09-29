@@ -34,6 +34,12 @@ akaiwa kits/starter/main.py kits/rules/main.py --seed 42 -o replays/first
 
 Open the viewer (`cd viewer && npm install && npm run dev`, or the hosted copy) and drop `replays/first_m0.json` on it.
 
+**Windows.** Native PowerShell and WSL both work. In PowerShell, three things differ from the commands in this guide:
+
+- If `akaiwa` is not recognized after installation, pip's Scripts folder is not on your PATH. Run `python -m akaiwa` with the same arguments instead, for example `python -m akaiwa validate ABC123.zip`.
+- Windows PowerShell 5.1 does not accept `&&`. Run chained commands one at a time: `cd viewer`, then `npm install`, then `npm run dev`.
+- Commands split across lines with a trailing `\` must be written on a single line.
+
 ## 2. Game rules
 
 The engine source ([src/akaiwa/env.py](../src/akaiwa/env.py)) is the authoritative ruleset. All constants below are the current defaults from [src/akaiwa/params.py](../src/akaiwa/params.py).

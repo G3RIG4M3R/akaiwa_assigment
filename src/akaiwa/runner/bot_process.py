@@ -12,10 +12,12 @@ import asyncio
 import json
 import os
 import signal
+import subprocess
 import sys
 import time
 from pathlib import Path
 
+WINDOWS = sys.platform == "win32"
 MAX_CONSECUTIVE_ERRORS = 5
 MAX_STDERR_BYTES = 2_000_000  # per-agent log cap; the pipe is drained regardless
 STREAM_LIMIT = 4 * 1024 * 1024  # max bytes per stdout line before freezing
@@ -50,14 +52,19 @@ class BotProcess:
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
             limit=STREAM_LIMIT,
-            start_new_session=True,  # so freeze/close can kill grandchildren
+            # POSIX: own process group, so freeze/close can kill grandchildren
+            # (Windows has no process groups; _kill_tree uses taskkill /T)
+            start_new_session=not WINDOWS,
         )
         self._stderr_task = asyncio.create_task(self._pump_stderr())
 
     async def _pump_stderr(self):
         # chunked read: immune to arbitrarily long lines (readline would
         # raise on lines over the stream limit and kill the pump)
-        f = open(self.log_path, "w") if self.log_path else None
+        # explicit utf-8: the Windows default codepage cannot encode every
+        # character, and an encode error here would stop the drain
+        f = (open(self.log_path, "w", encoding="utf-8", errors="replace")
+             if self.log_path else None)
         written, truncated = 0, False
         try:
             while True:
@@ -98,8 +105,15 @@ class BotProcess:
         if self.proc is None or self.proc.returncode is not None:
             return
         try:
-            os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
-        except (ProcessLookupError, PermissionError, OSError):
+            if WINDOWS:
+                subprocess.run(
+                    ["taskkill", "/F", "/T", "/PID", str(self.proc.pid)],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    timeout=10, check=True)
+            else:
+                os.killpg(os.getpgid(self.proc.pid), signal.SIGKILL)
+        except (ProcessLookupError, PermissionError, OSError,
+                subprocess.SubprocessError):
             try:
                 self.proc.kill()
             except ProcessLookupError:
