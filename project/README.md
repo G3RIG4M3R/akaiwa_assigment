@@ -1,0 +1,17 @@
+# Akaiwa learned agent project
+
+Project source is isolated from the official engine, starter kit, PPO baseline and rules opponent. See the [pinned interface](docs/interface.md), [baseline comparison](docs/baseline.md) and [stage evidence](artifacts/stages/00.md).
+
+Run from the repository root with Python 3.12 for the recorded Linux CPU environment.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -c project/requirements-dev.lock -e '.[dev]'
+.venv/bin/python -m pip install -r project/requirements-cpu.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q project/tests
+```
+
+`project/kit/main.py` and `project/kit/kit.py` are immutable copies of the upstream protocol. Runtime modules are placed under `project/kit/core/`. Training, packaging and final validation are later stages. Keep hardware-specific PyTorch installs in separate virtual environments.
+
+The held-out [case manifest](configs/held_out.json) reserves 24 unique seeds and balances seats. Map seed ranges are debug 0–99,999, training 100,000–199,999,999, development 200,000,000–299,999,999, and held-out 300,000,000–399,999,999, all inclusive. Draw duplicates are skipped. To regenerate the manifest, run `.venv/bin/python -m project.scripts.seeds` from the repository root. Keep the held-out cases unused until evaluation is frozen. Stage summaries and raw logs live under `project/artifacts/stages/`. Large debug replays live locally under the ignored `replays/` directory.

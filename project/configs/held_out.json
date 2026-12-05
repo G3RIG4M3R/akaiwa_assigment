@@ -1,0 +1,102 @@
+{
+  "algorithm": "akaiwa-held-out-v1",
+  "manifest_seed": 20261130,
+  "cases": [
+    {
+      "map_seed": 377174215,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 382215103,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 385817314,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 370287760,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 388291314,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 340429452,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 341937163,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 343731577,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 328875011,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 384365881,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 322918571,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 354624925,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 394521377,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 330419940,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 378085134,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 336156375,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 330330259,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 372417287,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 304003121,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 305072667,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 330030846,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 381561171,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 364472903,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 375145186,
+      "learner_seat": 1
+    }
+  ]
+}

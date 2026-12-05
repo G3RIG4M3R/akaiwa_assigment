@@ -1,0 +1,83 @@
+{
+  "sha256": "dbe5a932ec2f8c37dc0c1f31389e0ff41e12dee54efc4eeb91abf6972eca30ec",
+  "format": "delta",
+  "version": "0.2.0",
+  "snapshots": 1025,
+  "actions": 1024,
+  "end_by": "step limit",
+  "teams_meta": [
+    {
+      "agent": "player_0",
+      "name": "starter",
+      "path": "kits/starter/main.py"
+    },
+    {
+      "agent": "player_1",
+      "name": "rules",
+      "path": "kits/rules/main.py"
+    }
+  ],
+  "result": {
+    "seed": 42,
+    "steps": 1024,
+    "winner": 1,
+    "ranks": [
+      1,
+      0
+    ],
+    "rewards": [
+      0.0,
+      1.0
+    ],
+    "teams": [
+      {
+        "stage": 3,
+        "tp": 1024,
+        "alive": true
+      },
+      {
+        "stage": 3,
+        "tp": 4520,
+        "alive": true
+      }
+    ],
+    "frozen": {},
+    "timing": {
+      "player_0": {
+        "max_step_s": 0.148,
+        "overage_left_s": 60.0
+      },
+      "player_1": {
+        "max_step_s": 0.191,
+        "overage_left_s": 60.0
+      }
+    }
+  },
+  "requests": {
+    "player_0": {
+      "unit_codes": {
+        "1": 2911,
+        "2": 1995,
+        "3": 1921,
+        "4": 3387,
+        "5": 2815,
+        "6": 127
+      },
+      "spawn_requests": 588
+    },
+    "player_1": {
+      "unit_codes": {
+        "1": 1061,
+        "2": 864,
+        "3": 902,
+        "4": 692,
+        "5": 2009,
+        "6": 74,
+        "8": 2,
+        "9": 3,
+        "11": 1
+      },
+      "spawn_requests": 4
+    }
+  }
+}

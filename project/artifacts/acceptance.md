@@ -1,0 +1,35 @@
+# Assignment acceptance evidence
+
+Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md). The numeric IDs follow the local plan.
+
+| Gate | Final criterion | Status and evidence |
+| --- | --- | --- |
+| A01 | Trained neural inference | NOT RUN |
+| A02 | Neural spatial extractor | NOT RUN |
+| A03 | Movement in final replay | NOT RUN |
+| A04 | Mining in final replay | NOT RUN |
+| A05 | Transfers in final replay | NOT RUN |
+| A06 | Construction in final replay | NOT RUN |
+| A07 | Spawning in final replay | NOT RUN |
+| A08 | Persistent state | NOT RUN |
+| A09 | Substantive change and measured effect | NOT RUN. Source comparison complete in [baseline notes](../docs/baseline.md). |
+| A10 | Immutable wrappers in extracted kit | NOT RUN. Both runtime copies match the pinned starter bytes. [Source hashes](stages/00-logs/wrapper-sha256.log) |
+| A11 | Docker validator | BLOCKED. Docker executable unavailable. [Build attempt](stages/00-logs/docker-build.log) |
+| A12 | Implementation quality | NOT RUN |
+| A13 | Learning curves | NOT RUN |
+| A14 | Full greedy held-out games | NOT RUN. [24 balanced cases reserved](../configs/held_out.json). |
+| A15 | Verified win rate | NOT RUN |
+| A16 | Matched no-memory training | NOT RUN |
+| A17 | Matched no-memory evaluation | NOT RUN |
+| A18 | Training reproducibility | NOT RUN. [Engine and environment pinned](stages/00.md). |
+| A19 | Evaluated weights match shipped weights | NOT RUN |
+| A20 | Mini report | NOT RUN |
+| A21 | Presentation PDF and PPTX | NOT RUN |
+| A22 | Final-policy replay demonstration | NOT RUN |
+| A23 | Tournament declaration | NOT RUN |
+| A24 | Attendance | NOT RUN |
+| A25 | NEPTUN-named standalone agent ZIP | NOT RUN |
+| A26 | Moodle ZIP | NOT RUN |
+| A27 | Provenance and authentic training history | NOT RUN. [Upstream attribution recorded](../docs/baseline.md). |
+| A28 | Release reproducibility | NOT RUN |
+| A29 | Student upload | NOT RUN |

@@ -1,0 +1,21 @@
+usage: akaiwa [-h] [--seed SEED] [--best-of BEST_OF] [-o OUT] [--no-fog]
+              [--soft-limit SOFT_LIMIT] [--overage OVERAGE]
+              [--log-dir LOG_DIR] [-v]
+              bots [bots ...]
+
+Project Akaiwa match runner (2-4 bots, best-of-N series)
+
+positional arguments:
+  bots                  paths to bot main.py files (2-4)
+
+options:
+  -h, --help            show this help message and exit
+  --seed SEED
+  --best-of BEST_OF     matches per game, seats rotate (default 3)
+  -o OUT, --out OUT     replay path prefix (writes <prefix>_mN.json)
+  --no-fog              full observability (debugging)
+  --soft-limit SOFT_LIMIT
+                        free seconds per step (default 3)
+  --overage OVERAGE     overage bank seconds per match (default 60)
+  --log-dir LOG_DIR     directory for per-agent stderr logs
+  -v, --verbose

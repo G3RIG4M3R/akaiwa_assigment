@@ -1,0 +1,19 @@
+usage: akaiwa bracket [-h] -o OUT [--seeds SEEDS] [--seed SEED] [--play-all]
+                      [--soft-limit SOFT_LIMIT] [--overage OVERAGE]
+                      submissions
+
+Single-elimination bracket tournament. Each pairing is a best-of-N on N
+different map seeds, seats swapping.
+
+positional arguments:
+  submissions           dir of kit folders and/or zip archives
+
+options:
+  -h, --help            show this help message and exit
+  -o OUT, --out OUT     output dir (tournament.json + replays)
+  --seeds SEEDS         games per pairing, each on its own map seed (default
+                        3)
+  --seed SEED           tournament seed
+  --play-all            play every game even after the pairing is decided
+  --soft-limit SOFT_LIMIT
+  --overage OVERAGE

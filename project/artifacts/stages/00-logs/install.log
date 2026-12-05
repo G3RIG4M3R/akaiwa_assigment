@@ -1,0 +1,40 @@
+Obtaining file:///home/adam/repos/akaiwa_assigment
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting numpy>=1.24 (from akaiwa==0.1.0)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pytest>=7 (from akaiwa==0.1.0)
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest>=7->akaiwa==0.1.0)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest>=7->akaiwa==0.1.0)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest>=7->akaiwa==0.1.0)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest>=7->akaiwa==0.1.0)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 411.8/411.8 kB 5.3 MB/s eta 0:00:00
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 11.1 MB/s eta 0:00:00
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 10.4 MB/s eta 0:00:00
+Checking if build backend supports build_editable: started
+Checking if build backend supports build_editable: finished with status 'done'
+Building wheels for collected packages: akaiwa
+  Building editable for akaiwa (pyproject.toml): started
+  Building editable for akaiwa (pyproject.toml): finished with status 'done'
+  Created wheel for akaiwa: filename=akaiwa-0.1.0-0.editable-py3-none-any.whl size=5307 sha256=481e43eb5adda70cb9a45dbeeed41c40fa822087cbcdaf37c5255205457d2fe1
+  Stored in directory: /tmp/pip-ephem-wheel-cache-c7471skf/wheels/23/f8/ef/2e19c897d7346b88588b3235cc461531eca08906087b74a867
+Successfully built akaiwa
+Installing collected packages: pygments, pluggy, packaging, numpy, iniconfig, pytest, akaiwa
+Successfully installed akaiwa-0.1.0 iniconfig-2.3.1 numpy-2.5.5 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0

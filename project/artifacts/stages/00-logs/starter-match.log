@@ -1,0 +1,4 @@
+match 0: winner=rules steps=1024 (player_0=starter, player_1=rules)
+
+game winner: rules  wins={'starter': 0, 'rules': 1}
+series summary: replays/project-stage-00/first_series.json

@@ -1,0 +1,13 @@
+usage: akaiwa validate [-h] [--steps STEPS] [--soft-limit SOFT_LIMIT]
+                       submission
+
+Check a submission zip/folder: structure, protocol, both seats, timing. Run
+inside the eval Docker image.
+
+positional arguments:
+  submission            path to teamname.zip or a kit folder
+
+options:
+  -h, --help            show this help message and exit
+  --steps STEPS
+  --soft-limit SOFT_LIMIT

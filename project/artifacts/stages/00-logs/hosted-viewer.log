@@ -1,0 +1,47 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0   162    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+
+  0   528    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 301
+server: GitHub.com
+content-type: text/html
+location: https://www.tamastheactual.com/akaiwa/
+x-github-request-id: 9AE4:2023B5:11EE19:157F7B:6B143AEA
+x-github-edge-region: switzerlandnorth
+accept-ranges: bytes
+age: 0
+date: Sat, 05 Dec 2026 16:25:15 GMT
+via: 1.1 varnish
+x-served-by: cache-vie6344-VIE
+x-cache: MISS
+x-cache-hits: 0
+x-timer: S1796487915.070185,VS0,VE156
+vary: Accept-Encoding
+x-fastly-request-id: d14ca14f962ce5e88c1cc98f0c4afeb820d09cae
+content-length: 162
+
+HTTP/2 200
+server: GitHub.com
+content-type: text/html; charset=utf-8
+last-modified: Fri, 31 Jul 2026 21:36:17 GMT
+access-control-allow-origin: *
+etag: "6a6d1551-210"
+expires: Sat, 05 Dec 2026 16:35:15 GMT
+cache-control: max-age=600
+x-proxy-cache: MISS
+x-github-request-id: 8066:12F9E1:2555419:25ADCAA:6B143AEB
+x-github-edge-region: fra
+accept-ranges: bytes
+age: 0
+date: Sat, 05 Dec 2026 16:25:15 GMT
+via: 1.1 varnish
+x-served-by: cache-sof1510055-SOF
+x-cache: MISS
+x-cache-hits: 0
+x-timer: S1796487915.428217,VS0,VE144
+vary: Accept-Encoding
+x-fastly-request-id: 7cb4d3f6b8428c2fda0a28019815da64032badbb
+content-length: 528
