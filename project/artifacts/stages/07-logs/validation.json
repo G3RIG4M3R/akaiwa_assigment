@@ -5,16 +5,21 @@
   "dockerfile_sha256": "dfe30d46176f33ffa366ac898b040dec08697e7994640ca1a03525d8b605977c",
   "local_exit": 0,
   "local_pass": true,
-  "docker_build_exit": 127,
-  "docker_inspect_exit": null,
-  "docker_image_id": null,
-  "docker_validate_exit": null,
-  "docker_pass": false,
+  "docker_build_exit": 0,
+  "docker_inspect_exit": 0,
+  "docker_image_id": "sha256:dfed2f99d3fe2d8ef45d51b6af7bd3a6147f4d73d6cf5b49bc1ee2adf4f2307d",
+  "docker_validate_exit": 0,
+  "docker_pass": true,
   "docker_runtime": {
     "network": "none",
     "memory": "2g",
     "cpus": 2,
     "agent_mount": "read-only"
   },
-  "elapsed_seconds": 3.9112424470004044
+  "elapsed_seconds": 3.9112424470004044,
+  "docker_version": "28.5.2",
+  "docker_build_network": "host for dependency installation only",
+  "docker_build_context": "Pinned git export of Dockerfile, .dockerignore, pyproject.toml, README.md, and src",
+  "docker_base_image_digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "docker_build_log_original_sha256": "1d4c8d2c2e455acc7f66096541869c454388f0221f3229bd1e277ce90522bea5"
 }

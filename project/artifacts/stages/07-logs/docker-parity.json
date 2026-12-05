@@ -1,0 +1,48 @@
+{
+  "seed": 72,
+  "full_match_steps": 1024,
+  "winner": 1,
+  "teams": [
+    {
+      "stage": 3,
+      "tp": 2672,
+      "alive": true
+    },
+    {
+      "stage": 3,
+      "tp": 11202,
+      "alive": true
+    }
+  ],
+  "exact_actions_states_terrain_and_parameters": true,
+  "host_timing": {
+    "player_0": {
+      "max_step_s": 17.587,
+      "overage_left_s": 45.4
+    },
+    "player_1": {
+      "max_step_s": 0.126,
+      "overage_left_s": 60.0
+    }
+  },
+  "docker_timing": {
+    "player_0": {
+      "max_step_s": 1.533,
+      "overage_left_s": 60.0
+    },
+    "player_1": {
+      "max_step_s": 0.109,
+      "overage_left_s": 60.0
+    }
+  },
+  "docker_replay_sha256": "8d1ade2f788ef145df7504324fc2177e3c83b06433fcee6793bd6e708ad13d7b",
+  "host_replay_sha256": "23cd126162bf3a89bb4de2d80e3f928d4c9fa4562e9e9f5802b40c8fcafdbc7a",
+  "docker_memory_samples": [
+    "161.6MiB / 2GiB",
+    "194.2MiB / 2GiB",
+    "196.5MiB / 2GiB",
+    "0B / 0B",
+    "0B / 0B"
+  ],
+  "daemon_stopped": true
+}

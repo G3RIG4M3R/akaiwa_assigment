@@ -1,0 +1,8 @@
+validating /sub.zip
+  [ok]   zip extracts cleanly (decompressed size within budget)
+  [ok]   seat 0: completed 40 steps, max step 2.147s
+  [warn] seat 0: slowest step is over half the 3.0s limit
+  [ok]   seat 1: completed 40 steps, max step 1.64s
+  [warn] seat 1: slowest step is over half the 3.0s limit
+  [ok]   agent issues real actions (not only noops)
+result: PASS, ready to submit
