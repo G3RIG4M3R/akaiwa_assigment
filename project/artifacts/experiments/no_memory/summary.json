@@ -1,0 +1,13 @@
+{
+  "run_id": "final-no_memory",
+  "start_steps": 0,
+  "env_steps": 24576,
+  "episodes": 24,
+  "updates": 96,
+  "optimizer_steps": 384,
+  "elapsed_seconds": 192.04281352399994,
+  "steps_per_second": 127.97146401382363,
+  "peak_rss_kib": 441252,
+  "rollout_bytes": 29980928,
+  "last_checkpoint": "checkpoints/000024576"
+}

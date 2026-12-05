@@ -1,0 +1,13 @@
+{
+  "run_id": "pilot",
+  "start_steps": 0,
+  "env_steps": 16384,
+  "episodes": 16,
+  "updates": 64,
+  "optimizer_steps": 256,
+  "elapsed_seconds": 83.48764023499825,
+  "steps_per_second": 196.24461721379186,
+  "peak_rss_kib": 441608,
+  "rollout_bytes": 29980928,
+  "last_checkpoint": "checkpoints/000016384"
+}

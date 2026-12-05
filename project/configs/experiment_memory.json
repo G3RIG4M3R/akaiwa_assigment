@@ -1,0 +1,14 @@
+{
+  "seed": 20261207,
+  "use_memory": true,
+  "num_envs": 4,
+  "horizon": 64,
+  "total_steps": 24576,
+  "checkpoint_every": 8192,
+  "learning_rate": 0.000075,
+  "entropy_coef": 0.005,
+  "epochs": 1,
+  "minibatch_size": 64,
+  "device": "cpu",
+  "cpu_threads": 2
+}

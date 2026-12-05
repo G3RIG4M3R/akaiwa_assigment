@@ -1,0 +1,15 @@
+{
+  "run_id": "final-no_memory",
+  "steps": 24576,
+  "source_sha256": "d4d7bf5712362a94ab9ecde7bbce06b502a6f9102712764521f47087709815d9",
+  "train_checkpoint_sha256": "176ca140dbab9e019ba2619b05b04b96541e967181888154f25a057ed3522991",
+  "weights_sha256": "850cb4d552cfb21d732b03a55346c6752120482293a0178a0069f6d9a36271ad",
+  "metadata_sha256": "c52590c831b34421c3a5a6d66f4dec58f224af2233a4afa71da05244dec0d040",
+  "resume_semantics": "new environments from next worker episode indices",
+  "active_lengths_at_save": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

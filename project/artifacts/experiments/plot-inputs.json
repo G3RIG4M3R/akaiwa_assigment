@@ -1,0 +1,21 @@
+{
+  "trailing_completed_episode_window": 8,
+  "runs": {
+    "Memory": {
+      "csv_sha256": "6a2657670cde8f3988baf645d9aeca2d676d5e320b886ef50ae868a98b87df9e",
+      "completed_episodes": 24,
+      "first_step": 4093,
+      "last_step": 24576,
+      "last_shaped_return": 175.28000000000122,
+      "last_final_tp": 2672.0
+    },
+    "No memory": {
+      "csv_sha256": "3840b0b6dd929d9aae5b0259a84905d3f79cd0a739ae497f4975cfce2b27e059",
+      "completed_episodes": 24,
+      "first_step": 4093,
+      "last_step": 24576,
+      "last_shaped_return": 182.14999999999992,
+      "last_final_tp": 2672.0
+    }
+  }
+}

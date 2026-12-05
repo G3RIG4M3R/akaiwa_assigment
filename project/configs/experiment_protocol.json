@@ -1,0 +1,26 @@
+{
+  "paired_training_seeds": [
+    20261207
+  ],
+  "checkpoint_steps": [
+    8192,
+    16384,
+    24576
+  ],
+  "selection_rule": "maximum greedy development wins, then highest mean TP, then earliest step",
+  "development_cases": "project/configs/development.json",
+  "development_sha256": "860179ea9b277c1421b3f070d0d6d050c1e431459d4b29bc79addefb6a4d5ee9",
+  "held_out_sha256": "faab8be8874b044eba595790271a3eaa79a66106f9ab18157bd5e6d285bc1d93",
+  "training_source_sha256": "d4d7bf5712362a94ab9ecde7bbce06b502a6f9102712764521f47087709815d9",
+  "memory_config_sha256": "10210689203d189ebda0963ac81be1855f4de8a77fcc0e8982c34cd503509cf1",
+  "no_memory_config_sha256": "eedc7ecf7ec7701695d07332b8775c372128a7f2b175997277cd6b9c5863a547",
+  "warm_start": {
+    "games": 10,
+    "epochs": 10,
+    "stride": 4,
+    "teacher_version": 1,
+    "teacher_source_sha256": "deded057887e52306bde84c6507546f8440ef0a63af0db1a5fe5dfa190b8edc9"
+  },
+  "ppo_steps_per_variant": 24576,
+  "budget_basis": "CPU smoke measured 204 learner transitions/s; one matched seed pair under the local run budget."
+}

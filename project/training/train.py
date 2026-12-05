@@ -120,7 +120,8 @@ def _record_episode(output, stats, env_index, case, start_step, counter, transit
     append_row(output / "episodes.csv", row)
 
 
-def train(config: TrainConfig, output: Path, resume: Path | None = None) -> dict:
+def train(config: TrainConfig, output: Path, resume: Path | None = None,
+          initialization: Path | None = None) -> dict:
     config.validate()
     start = perf_counter()
     torch.set_num_threads(config.cpu_threads)
@@ -133,6 +134,19 @@ def train(config: TrainConfig, output: Path, resume: Path | None = None) -> dict
     torch.manual_seed(config.seed)
     rng = np.random.default_rng(config.seed)
     policy = Policy().to(device)
+    init_info = None
+    if initialization:
+        if resume:
+            raise ValueError("Choose either initialization or resume")
+        metadata_path = initialization.with_name("initialization.json")
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if (metadata["kind"] != "training-only-imitation"
+                or metadata["use_memory"] is not config.use_memory or metadata["seed"] != config.seed
+                or metadata["weights_sha256"] != sha256(initialization)):
+            raise ValueError("Warm start metadata does not match the model variant, seed or file hash")
+        policy.load_state_dict(torch.load(initialization, map_location="cpu", weights_only=True))
+        init_info = {"weights_sha256": metadata["weights_sha256"],
+                     "metadata_sha256": sha256(metadata_path), "kind": metadata["kind"]}
     optimizer = torch.optim.Adam(policy.parameters(), lr=config.learning_rate, eps=1e-5)
     source = source_metadata()
     step, next_episodes = 0, [0] * config.num_envs
@@ -147,7 +161,7 @@ def train(config: TrainConfig, output: Path, resume: Path | None = None) -> dict
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / "config_resolved.json", {
         **asdict(config), "resolved_steps": config.resolved_steps, "resolved_device": str(device),
-        "resumed": resume_info,
+        "resumed": resume_info, "initialization": init_info,
     })
     write_json(output / "environment.json", {
         **source, "python": platform.python_version(), "machine": platform.machine(),
@@ -251,5 +265,6 @@ if __name__ == "__main__":
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--initialization", type=Path)
     args = parser.parse_args()
-    print(json.dumps(train(load_config(args.config), args.out, args.resume), indent=2))
+    print(json.dumps(train(load_config(args.config), args.out, args.resume, args.initialization), indent=2))

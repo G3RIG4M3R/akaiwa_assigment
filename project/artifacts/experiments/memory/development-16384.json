@@ -1,0 +1,492 @@
+{
+  "metadata": {
+    "run_id": "final-memory",
+    "steps": 16384,
+    "use_memory": true,
+    "artifact_kind": "ppo",
+    "spawn_target": 6,
+    "metal_buffer": 10,
+    "checkpoint_version": 1,
+    "observation_version": 1,
+    "action_version": 1,
+    "architecture": "circular-12-16-16-shared-64-v1",
+    "reward_version": 1
+  },
+  "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+  "development_sha256": "860179ea9b277c1421b3f070d0d6d050c1e431459d4b29bc79addefb6a4d5ee9",
+  "official_opponent": "RulesBot, RNG seed=opponent seat",
+  "greedy": true,
+  "games": 12,
+  "wins": 2,
+  "draws": 0,
+  "losses": 10,
+  "mean_tp": 3703.1666666666665,
+  "cases": [
+    {
+      "map_seed": 243063511,
+      "learner_seat": 0,
+      "opponent_rng_seed": 1,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 9248,
+      "opponent_tp": 4606,
+      "stage": 3,
+      "shaped_return": 261.4900000000007,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 2937,
+        "mine": 2755,
+        "transfer": 245,
+        "build": 12,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 2934,
+        "mine": 2755,
+        "transfer": 245,
+        "build": 12,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 4087,
+        "2": 415,
+        "3": 1469,
+        "4": 11,
+        "8": 2,
+        "5": 36,
+        "0": 2
+      },
+      "rejections": {
+        "construction slots or resources reserved": 35,
+        "move destination reserved": 36
+      },
+      "replay": "seed-243063511.json",
+      "replay_sha256": "219e845a6897dc62d3d8c077addb3fe6810a740fcfd532c1ae2a66554369d0eb"
+    },
+    {
+      "map_seed": 204477847,
+      "learner_seat": 1,
+      "opponent_rng_seed": 0,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 2672,
+      "opponent_tp": 11272,
+      "stage": 3,
+      "shaped_return": 296.67999999999836,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1451,
+        "mine": 4436,
+        "transfer": 174,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 1451,
+        "mine": 4436,
+        "transfer": 174,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 5223,
+        "3": 845,
+        "5": 6
+      },
+      "rejections": {
+        "move destination reserved": 7,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-204477847.json",
+      "replay_sha256": "160eb3d098d662b0f0c848da1eaddd07fd9cc93058d0b41f4455ef99c718cef4"
+    },
+    {
+      "map_seed": 279154152,
+      "learner_seat": 0,
+      "opponent_rng_seed": 1,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 10118,
+      "opponent_tp": 4626,
+      "stage": 3,
+      "shaped_return": 261.7600000000023,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 3623,
+        "mine": 2200,
+        "transfer": 126,
+        "build": 13,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 3618,
+        "mine": 2200,
+        "transfer": 126,
+        "build": 13,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 4293,
+        "2": 482,
+        "3": 1186,
+        "8": 6,
+        "4": 12,
+        "5": 42
+      },
+      "rejections": {
+        "move destination reserved": 18,
+        "construction slots or resources reserved": 39,
+        "construction footprint reserved": 2
+      },
+      "replay": "seed-279154152.json",
+      "replay_sha256": "5bc1dd9f6eca1a620b984aca0481584d276ab45968e4fcbc178582a9d342f52d"
+    },
+    {
+      "map_seed": 249960590,
+      "learner_seat": 1,
+      "opponent_rng_seed": 0,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 2672,
+      "opponent_tp": 10332,
+      "stage": 3,
+      "shaped_return": 404.52000000000197,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1604,
+        "mine": 4234,
+        "transfer": 246,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 1604,
+        "mine": 4234,
+        "transfer": 246,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 5099,
+        "3": 985,
+        "5": 6
+      },
+      "rejections": {
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-249960590.json",
+      "replay_sha256": "77bb2a8dd5abb3ffe415f36695fa03236a74bd662a9b38e7136b09b91ecdafee"
+    },
+    {
+      "map_seed": 270240801,
+      "learner_seat": 0,
+      "opponent_rng_seed": 1,
+      "steps": 1024,
+      "winner": 1,
+      "tp": 2672,
+      "opponent_tp": 11230,
+      "stage": 3,
+      "shaped_return": 335.5799999999998,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 2386,
+        "mine": 3473,
+        "transfer": 204,
+        "build": 11,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 2382,
+        "mine": 3473,
+        "transfer": 204,
+        "build": 11,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 4863,
+        "8": 5,
+        "2": 21,
+        "3": 1182,
+        "4": 10,
+        "5": 6
+      },
+      "rejections": {
+        "move destination reserved": 8,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-270240801.json",
+      "replay_sha256": "c5343fb308afcaa92eeb3c990d781d1d26b4fe7a13d2226e8ac6be102191ee60"
+    },
+    {
+      "map_seed": 287577667,
+      "learner_seat": 1,
+      "opponent_rng_seed": 0,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 2672,
+      "opponent_tp": 10072,
+      "stage": 3,
+      "shaped_return": 270.85999999999916,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1886,
+        "mine": 3999,
+        "transfer": 159,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 1884,
+        "mine": 3999,
+        "transfer": 159,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 5073,
+        "3": 988,
+        "5": 6,
+        "2": 2
+      },
+      "rejections": {
+        "move destination reserved": 19,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-287577667.json",
+      "replay_sha256": "364d95518b701efd46b0f0f24e98d585eb07f0e3de6be8b86a989699d1961a09"
+    },
+    {
+      "map_seed": 289484423,
+      "learner_seat": 0,
+      "opponent_rng_seed": 1,
+      "steps": 1024,
+      "winner": 1,
+      "tp": 2672,
+      "opponent_tp": 4690,
+      "stage": 3,
+      "shaped_return": 176.63000000000142,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1053,
+        "mine": 4867,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 1049,
+        "mine": 4867,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 5441,
+        "8": 3,
+        "2": 5,
+        "3": 566,
+        "5": 6
+      },
+      "rejections": {
+        "move destination reserved": 1,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-289484423.json",
+      "replay_sha256": "8f122bb7543795ccc07385c359f16c17a774d6c29005a0c492182a3fc9f53893"
+    },
+    {
+      "map_seed": 295301621,
+      "learner_seat": 1,
+      "opponent_rng_seed": 0,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 2672,
+      "opponent_tp": 11174,
+      "stage": 3,
+      "shaped_return": 358.27000000000055,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 2115,
+        "mine": 3716,
+        "transfer": 215,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 2113,
+        "mine": 3716,
+        "transfer": 215,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 4885,
+        "3": 1194,
+        "5": 6
+      },
+      "rejections": {
+        "move destination reserved": 33,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-295301621.json",
+      "replay_sha256": "6456fcfc800dcf4257c1bce70e846f00179a6f5d45a01c8e942a3029de999ec6"
+    },
+    {
+      "map_seed": 208570257,
+      "learner_seat": 0,
+      "opponent_rng_seed": 1,
+      "steps": 1024,
+      "winner": 1,
+      "tp": 1024,
+      "opponent_tp": 10988,
+      "stage": 3,
+      "shaped_return": 21.43999999999984,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "observed": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "macro_counts": {
+        "4": 2,
+        "2": 1026,
+        "3": 1020
+      },
+      "rejections": {},
+      "replay": "seed-208570257.json",
+      "replay_sha256": "2cb895b0f9eb1ce87d087c1ac60d82ea77931c5669565f9b245eb9b9d479b2e5"
+    },
+    {
+      "map_seed": 237591426,
+      "learner_seat": 1,
+      "opponent_rng_seed": 0,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 2672,
+      "opponent_tp": 8674,
+      "stage": 3,
+      "shaped_return": 182.07999999999834,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 896,
+        "mine": 5012,
+        "transfer": 98,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 896,
+        "mine": 5012,
+        "transfer": 98,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 5496,
+        "3": 517,
+        "5": 6
+      },
+      "rejections": {
+        "move destination reserved": 7,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-237591426.json",
+      "replay_sha256": "a10e9cf45d7a0a2b6b6e3fa26f19a69faabe410272069983b933e8b90488e555"
+    },
+    {
+      "map_seed": 288261245,
+      "learner_seat": 0,
+      "opponent_rng_seed": 1,
+      "steps": 1024,
+      "winner": 1,
+      "tp": 2672,
+      "opponent_tp": 12074,
+      "stage": 3,
+      "shaped_return": 382.7300000000018,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1860,
+        "mine": 3973,
+        "transfer": 235,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 1858,
+        "mine": 3973,
+        "transfer": 235,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 4929,
+        "3": 1151,
+        "5": 6
+      },
+      "rejections": {
+        "move destination reserved": 12,
+        "construction slots or resources reserved": 5
+      },
+      "replay": "seed-288261245.json",
+      "replay_sha256": "06e809b7bf1372d698c624913748fed5c93761246d2de478bb704786c19a1194"
+    },
+    {
+      "map_seed": 291841449,
+      "learner_seat": 1,
+      "opponent_rng_seed": 0,
+      "steps": 1024,
+      "winner": 0,
+      "tp": 2672,
+      "opponent_tp": 6866,
+      "stage": 3,
+      "shaped_return": 155.68999999999983,
+      "terminated": false,
+      "truncated": true,
+      "issued": {
+        "move": 1752,
+        "mine": 4159,
+        "transfer": 93,
+        "build": 1,
+        "spawn": 4
+      },
+      "observed": {
+        "move": 1748,
+        "mine": 4159,
+        "transfer": 93,
+        "build": 1,
+        "spawn": 4
+      },
+      "macro_counts": {
+        "1": 5128,
+        "3": 884,
+        "5": 6
+      },
+      "rejections": {
+        "construction slots or resources reserved": 5,
+        "move destination reserved": 8
+      },
+      "replay": "seed-291841449.json",
+      "replay_sha256": "77162d132a72b281e6b795968cbac70606fb922d622c5aaf2227c7092014d39d"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "generator_seed": 26052026,
+  "cases": [
+    {
+      "map_seed": 243063511,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 204477847,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 279154152,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 249960590,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 270240801,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 287577667,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 289484423,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 295301621,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 208570257,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 237591426,
+      "learner_seat": 1
+    },
+    {
+      "map_seed": 288261245,
+      "learner_seat": 0
+    },
+    {
+      "map_seed": 291841449,
+      "learner_seat": 1
+    }
+  ]
+}

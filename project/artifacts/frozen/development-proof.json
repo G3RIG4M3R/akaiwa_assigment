@@ -1,0 +1,143 @@
+{
+  "map_seed": 279154152,
+  "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+  "replay_sha256": "5bc1dd9f6eca1a620b984aca0481584d276ab45968e4fcbc178582a9d342f52d",
+  "compressed_sha256": "ca5e1e1b9742fcfae3e2e321932206ebe9fd587bf3e307185b3ae3def79a9a8a",
+  "seat": 0,
+  "steps": 1024,
+  "winner": 0,
+  "issued": {
+    "move": 3623,
+    "mine": 2200,
+    "transfer": 126,
+    "build": 13,
+    "spawn": 4
+  },
+  "confirmed": {
+    "move": 3623,
+    "mine": 2200,
+    "transfer": 126,
+    "build": 13,
+    "spawn": 4
+  },
+  "first": {
+    "move": {
+      "step": 0,
+      "slot": 0,
+      "before": {
+        "uid": 0,
+        "team": 0,
+        "slot": 0,
+        "x": 6,
+        "y": 7,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "after": {
+        "uid": 0,
+        "team": 0,
+        "slot": 0,
+        "x": 7,
+        "y": 7,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      }
+    },
+    "spawn": {
+      "step": 0,
+      "slot": 0,
+      "before": {
+        "bid": 0,
+        "team": 0,
+        "slot": 0,
+        "btype": 0,
+        "x": 7,
+        "y": 7,
+        "hp": 100
+      },
+      "after": {
+        "uid": 4,
+        "team": 0,
+        "slot": 2,
+        "x": 7,
+        "y": 8,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      }
+    },
+    "mine": {
+      "step": 5,
+      "slot": 2,
+      "before": {
+        "uid": 4,
+        "team": 0,
+        "slot": 2,
+        "x": 8,
+        "y": 11,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "after": {
+        "uid": 4,
+        "team": 0,
+        "slot": 2,
+        "x": 8,
+        "y": 11,
+        "hp": 4,
+        "ice": 0,
+        "ore": 1
+      }
+    },
+    "transfer": {
+      "step": 24,
+      "slot": 3,
+      "before": {
+        "uid": 6,
+        "team": 0,
+        "slot": 3,
+        "x": 9,
+        "y": 9,
+        "hp": 4,
+        "ice": 3,
+        "ore": 0
+      },
+      "after": {
+        "uid": 6,
+        "team": 0,
+        "slot": 3,
+        "x": 9,
+        "y": 9,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      }
+    },
+    "build": {
+      "step": 66,
+      "slot": 1,
+      "before": {
+        "uid": 1,
+        "team": 0,
+        "slot": 1,
+        "x": 9,
+        "y": 10,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "after": {
+        "bid": 3,
+        "team": 0,
+        "slot": 1,
+        "btype": 1,
+        "x": 8,
+        "y": 9,
+        "hp": 20
+      }
+    }
+  }
+}

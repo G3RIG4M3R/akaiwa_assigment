@@ -1,0 +1,28 @@
+{
+  "kind": "training-only-imitation",
+  "teacher_version": 1,
+  "use_memory": false,
+  "seed": 20261207,
+  "epochs": 10,
+  "games": 10,
+  "stride": 4,
+  "demonstration_steps": 10240,
+  "dataset_frames": 2720,
+  "learner_macro_counts": [
+    467,
+    8259,
+    4096,
+    2309,
+    10,
+    206,
+    8,
+    0,
+    96
+  ],
+  "weights_sha256": "80cf090a59708631d7e981e5242a66416c31a791acde14e98b55582690b399cb",
+  "demonstrations_sha256": "a704278176f24a50dad77787b1798f09f776d759349c37ed8f5268c582e1cfb5",
+  "imitation_log_sha256": "b83cb93626d6c77715388e32e9f11aaa7111082a0cb0ff1f55f3a94dfc4fc7dc",
+  "teacher_source_sha256": "deded057887e52306bde84c6507546f8440ef0a63af0db1a5fe5dfa190b8edc9",
+  "training_source_sha256": "d4d7bf5712362a94ab9ecde7bbce06b502a6f9102712764521f47087709815d9",
+  "elapsed_seconds": 102.35155159799615
+}

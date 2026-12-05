@@ -1,0 +1,14 @@
+{
+  "episodes.csv": {
+    "original_sha256": "122af0175e4bb1404a54992403fd23d9067b4a78149fbac77caf9f49c784a82f",
+    "archived_sha256": "1b447a2cfe146aba0d25a0b0985bafbfaf8a36b48d86e5748a0b67c2bfa6e34c"
+  },
+  "seeds.csv": {
+    "original_sha256": "2fe2af54ba5d1cd9127ba2144f3e58a5e6ba9c51af98241c5d24156f8c293cd4",
+    "archived_sha256": "ab60ff88bb827152fe60d3360d3e9143fec333b8f6a85fd49c29c54140ee89e9"
+  },
+  "updates.csv": {
+    "original_sha256": "67ce1e526c79764bd7c66ea6256b92b3657f8f45cd09f2fd60466602f590b115",
+    "archived_sha256": "729b912bbdfaccf257ad3e271e53449bb2539dee85b1be58e554cbaa1208a55a"
+  }
+}

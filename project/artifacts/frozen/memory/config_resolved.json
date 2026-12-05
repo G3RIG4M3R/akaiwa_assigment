@@ -1,0 +1,30 @@
+{
+  "seed": 20261207,
+  "use_memory": true,
+  "num_envs": 4,
+  "horizon": 64,
+  "total_steps": 24576,
+  "checkpoint_every": 8192,
+  "gamma": 0.995,
+  "gae_lambda": 0.95,
+  "learning_rate": 7.5e-05,
+  "clip": 0.2,
+  "epochs": 1,
+  "minibatch_size": 64,
+  "value_coef": 0.5,
+  "entropy_coef": 0.005,
+  "grad_norm": 0.5,
+  "target_kl": 0.03,
+  "spawn_target": 6,
+  "metal_buffer": 10,
+  "device": "cpu",
+  "cpu_threads": 2,
+  "resolved_steps": 24576,
+  "resolved_device": "cpu",
+  "resumed": null,
+  "initialization": {
+    "weights_sha256": "0f7e466b729ee632a41037287079d9e51beae7761f489961f1640a125c0432ea",
+    "metadata_sha256": "4d7e098a2773cba5f884266e43a13c4d654364f25fb2d8d6fc08a2e03339946d",
+    "kind": "training-only-imitation"
+  }
+}

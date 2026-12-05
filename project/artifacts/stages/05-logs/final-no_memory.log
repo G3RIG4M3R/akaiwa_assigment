@@ -1,0 +1,25 @@
+device=cpu rollout_bytes=29980928 budget=24576
+steps=256 episodes=0 loss=1.86129 sps=90.4
+steps=2560 episodes=0 loss=41.38890 sps=153.8
+steps=5120 episodes=4 loss=9.04665 sps=163.9
+steps=7680 episodes=4 loss=32.44509 sps=163.0
+steps=10240 episodes=8 loss=0.93568 sps=161.8
+steps=12800 episodes=12 loss=0.79507 sps=150.9
+steps=15360 episodes=12 loss=1.19598 sps=138.4
+steps=17920 episodes=16 loss=1.98672 sps=135.6
+steps=20480 episodes=20 loss=208.50840 sps=130.4
+steps=23040 episodes=20 loss=0.70042 sps=127.2
+steps=24576 episodes=24 loss=241.53454 sps=128.0
+{
+  "run_id": "final-no_memory",
+  "start_steps": 0,
+  "env_steps": 24576,
+  "episodes": 24,
+  "updates": 96,
+  "optimizer_steps": 384,
+  "elapsed_seconds": 192.04281352399994,
+  "steps_per_second": 127.97146401382363,
+  "peak_rss_kib": 441252,
+  "rollout_bytes": 29980928,
+  "last_checkpoint": "checkpoints/000024576"
+}

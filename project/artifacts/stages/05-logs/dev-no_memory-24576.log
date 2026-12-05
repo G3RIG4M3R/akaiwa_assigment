@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "run_id": "final-no_memory",
+    "steps": 24576,
+    "use_memory": false,
+    "artifact_kind": "ppo",
+    "spawn_target": 6,
+    "metal_buffer": 10,
+    "checkpoint_version": 1,
+    "observation_version": 1,
+    "action_version": 1,
+    "architecture": "circular-12-16-16-shared-64-v1",
+    "reward_version": 1
+  },
+  "weights_sha256": "850cb4d552cfb21d732b03a55346c6752120482293a0178a0069f6d9a36271ad",
+  "development_sha256": "860179ea9b277c1421b3f070d0d6d050c1e431459d4b29bc79addefb6a4d5ee9",
+  "official_opponent": "RulesBot, RNG seed=opponent seat",
+  "greedy": true,
+  "games": 12,
+  "wins": 1,
+  "draws": 0,
+  "losses": 11,
+  "mean_tp": 3035.1666666666665
+}

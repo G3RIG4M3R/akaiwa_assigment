@@ -1,0 +1,22 @@
+{
+  "episodes.csv": {
+    "original_sha256": "aaca74d4776f6eeb28d2d908b2f1bcc13d13e82ec3c2f2cde8ae79608653b53d",
+    "archived_sha256": "3840b0b6dd929d9aae5b0259a84905d3f79cd0a739ae497f4975cfce2b27e059"
+  },
+  "seeds.csv": {
+    "original_sha256": "11b1fc98e189d8e129d8e0ee399d80892e5301c9ce21149acf497b3c3d5b3a39",
+    "archived_sha256": "1c37a4a3788e363ef0e64d39ef0116bc25d98eec371a0b0092eb6684f0c9dee8"
+  },
+  "updates.csv": {
+    "original_sha256": "31ada96f1c8c14f7bf53d1055994b2363b4fd452eff86a384d18c6a57f1fdba4",
+    "archived_sha256": "c0ce6c84d7818168f51e6f470d5cac598754cbd21ce2f64152f668e837e0950f"
+  },
+  "demonstrations.csv": {
+    "original_sha256": "a704278176f24a50dad77787b1798f09f776d759349c37ed8f5268c582e1cfb5",
+    "archived_sha256": "bcc000e5c0635ca32b9f51cfd260745936423941214215dcdd136e6087917527"
+  },
+  "imitation.csv": {
+    "original_sha256": "b83cb93626d6c77715388e32e9f11aaa7111082a0cb0ff1f55f3a94dfc4fc7dc",
+    "archived_sha256": "ea01dc2f8924d9cf68e7089fa82438616c63d83ef7a235f562af2423bd88969d"
+  }
+}

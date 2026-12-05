@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "training_source_sha256": "d4d7bf5712362a94ab9ecde7bbce06b502a6f9102712764521f47087709815d9",
+  "selection_rule": "maximum greedy development wins, then highest mean TP, then earliest step",
+  "checkpoint_steps": [
+    8192,
+    16384,
+    24576
+  ],
+  "matched": {
+    "protocol": "paired",
+    "config_difference": "use_memory only, plus model initialization hashes",
+    "matched_worker_episode_assignments": 28,
+    "matched_demonstration_cases": 10,
+    "demonstration_steps_per_variant": 10240
+  },
+  "experiment_protocol_sha256": "266584d55b4fc3bc026ab80bcb4f0e551b14f40a821cd8489f38522a875f65aa",
+  "held_out_sha256": "faab8be8874b044eba595790271a3eaa79a66106f9ab18157bd5e6d285bc1d93",
+  "development_sha256": "860179ea9b277c1421b3f070d0d6d050c1e431459d4b29bc79addefb6a4d5ee9",
+  "development_proof_sha256": "5041ac36fe3fd20de0ada265ba61ce79bcca3744746e79a1aa315942e64f25ae",
+  "variants": {
+    "memory": {
+      "run_id": "final-memory",
+      "selected_steps": 16384,
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "train_checkpoint_sha256": "839e4fd5d651ca34bcc19df7a4c9ca7354ff69bf8b6e8a8309f7a710c3efdf72",
+      "kit_files_sha256": {
+        "agent.py": "6db21309c6c608291fb5a9db2515a9ae3434b24217b19dc0261d7604fb804c20",
+        "core/__init__.py": "8566f8433e10295fb52b52f2fa8e90fe248eff9b5e0d60c0d39ed8196001e91b",
+        "core/actions.py": "d776790be253f1dd2b21d3de3efe26cbf694ff180749e1628e2f673b32c8a7a5",
+        "core/checkpoint.py": "cca796bd5c5c9d76ccc9d9ff3d07b39b6a802bf3b6b531260df5a5dddf69c454",
+        "core/memory.py": "88daa4245de156c3a9afeaf8042bc94b7017ac3fd09f430205fbdd4c2dacff29",
+        "core/obs.py": "9c793306b4e08af46abe20b2ac01a061c52c15ab603751c7d61b8ab6c5662c93",
+        "core/planner.py": "c84bfb2384dd3316f650646d19d92357efed8a9383a714659bec148d61a8b679",
+        "core/policy.py": "b3e6d666c0a9f88a1e5626419a272826905b60fb4779f4424ed915da2cb69f8d",
+        "core/runtime.py": "d2f236e8f0c532ce0bf8a08990bdf95cb3aaca48c38c8cd82a0219c4a11e18a5",
+        "kit.py": "932f44c0d165f27421da7f67bfa49b3d42c3fed6a260e994a0ea941efe9de0e5",
+        "main.py": "de19948c7f89de9470a8c875c485c0227fa42324a02f63abad01e34ed92fee6f",
+        "weights.pt": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+        "model.json": "2d63aa78efb362a846267dacc0986c232f7763b5806c0bad98d6605cd29b7a90"
+      },
+      "inference_dir": "memory",
+      "config_sha256": "4faf2921d57922ddfabe30ed560d43d260095bd7aa459dff930c2aaa58b28fe5",
+      "development_summary": {
+        "games": 12,
+        "wins": 2,
+        "draws": 0,
+        "losses": 10,
+        "mean_tp": 3703.1666666666665
+      },
+      "development_evaluation_sha256": "b4670c5aa217b433f141fbe19bdbbd1e7ae43e8fb843152978c19618139ec00a"
+    },
+    "no_memory": {
+      "run_id": "final-no_memory",
+      "selected_steps": 8192,
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "train_checkpoint_sha256": "22652089bb1d061f003fa878cc4653fe6607ab07b6b57a6016148b617fea19f1",
+      "kit_files_sha256": {
+        "agent.py": "6db21309c6c608291fb5a9db2515a9ae3434b24217b19dc0261d7604fb804c20",
+        "core/__init__.py": "8566f8433e10295fb52b52f2fa8e90fe248eff9b5e0d60c0d39ed8196001e91b",
+        "core/actions.py": "d776790be253f1dd2b21d3de3efe26cbf694ff180749e1628e2f673b32c8a7a5",
+        "core/checkpoint.py": "cca796bd5c5c9d76ccc9d9ff3d07b39b6a802bf3b6b531260df5a5dddf69c454",
+        "core/memory.py": "88daa4245de156c3a9afeaf8042bc94b7017ac3fd09f430205fbdd4c2dacff29",
+        "core/obs.py": "9c793306b4e08af46abe20b2ac01a061c52c15ab603751c7d61b8ab6c5662c93",
+        "core/planner.py": "c84bfb2384dd3316f650646d19d92357efed8a9383a714659bec148d61a8b679",
+        "core/policy.py": "b3e6d666c0a9f88a1e5626419a272826905b60fb4779f4424ed915da2cb69f8d",
+        "core/runtime.py": "d2f236e8f0c532ce0bf8a08990bdf95cb3aaca48c38c8cd82a0219c4a11e18a5",
+        "kit.py": "932f44c0d165f27421da7f67bfa49b3d42c3fed6a260e994a0ea941efe9de0e5",
+        "main.py": "de19948c7f89de9470a8c875c485c0227fa42324a02f63abad01e34ed92fee6f",
+        "weights.pt": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+        "model.json": "f08f17d80566549bf7c157daff57bf83d56195289db9020a4425ec7f1e30f244"
+      },
+      "inference_dir": "no_memory",
+      "config_sha256": "d3d574ae49f041bdbbb3519964d97d98ddc749a353487a28ed1f19b0c24641e5",
+      "development_summary": {
+        "games": 12,
+        "wins": 1,
+        "draws": 0,
+        "losses": 11,
+        "mean_tp": 3397.3333333333335
+      },
+      "development_evaluation_sha256": "8164af2bedf956943bdbd6075a0079e1785588db0748a5e7cdbe6299f1a40c5c"
+    }
+  }
+}

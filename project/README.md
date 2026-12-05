@@ -23,3 +23,5 @@ The [macro action schema](docs/actions.md) describes the candidate masks, featur
 The [shared policy](docs/policy.md) documents the model, masked categorical action selection and CPU checkpoint format. [Stage 03 results](artifacts/stages/03.md)
 
 The [PPO trainer](docs/training.md) runs against the official RulesBot with fog enabled. It logs real episode metrics, update diagnostics and checkpoint lineage. [Stage 04 results](artifacts/stages/04.md)
+
+The [paired experiment](docs/experiments.md) trained memory and no-memory variants. The [learning curves](artifacts/experiments/learning-curves.pdf) and [frozen checkpoint manifest](artifacts/frozen/manifest.json) record the runs and development selection for held-out evaluation. [Stage 05 results](artifacts/stages/05.md)

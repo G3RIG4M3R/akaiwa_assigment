@@ -1,0 +1,15 @@
+{
+  "run_id": "pilot",
+  "steps": 16384,
+  "source_sha256": "979ecbd839eac898c5832ea9e86b27798a9ccce125ded5abf72346556531d427",
+  "train_checkpoint_sha256": "4ffeaafce525cc4ba087ea114b3e258a2dfef7ac941580bf5661d050ca39beee",
+  "weights_sha256": "b40135be14255ca91f16fbadd7abfc43304b4ff1801fc0f60c014e2e92b7e29f",
+  "metadata_sha256": "06d52afc549c1714074e16e6413eb53f693be2dd8e94def1ab1336caa5b5ead0",
+  "resume_semantics": "new environments from next worker episode indices",
+  "active_lengths_at_save": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

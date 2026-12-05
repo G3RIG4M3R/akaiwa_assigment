@@ -1,0 +1,22 @@
+device=cpu rollout_bytes=29980928 budget=16384
+steps=256 episodes=0 loss=-0.00878 sps=109.0
+steps=2560 episodes=0 loss=0.02083 sps=176.3
+steps=5120 episodes=4 loss=0.01317 sps=186.4
+steps=7680 episodes=4 loss=0.01219 sps=194.3
+steps=10240 episodes=8 loss=-0.00394 sps=200.6
+steps=12800 episodes=12 loss=0.10318 sps=204.3
+steps=15360 episodes=12 loss=0.06694 sps=200.4
+steps=16384 episodes=16 loss=9.94378 sps=196.3
+{
+  "run_id": "pilot",
+  "start_steps": 0,
+  "env_steps": 16384,
+  "episodes": 16,
+  "updates": 64,
+  "optimizer_steps": 256,
+  "elapsed_seconds": 83.48764023499825,
+  "steps_per_second": 196.24461721379186,
+  "peak_rss_kib": 441608,
+  "rollout_bytes": 29980928,
+  "last_checkpoint": "checkpoints/000016384"
+}
