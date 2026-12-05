@@ -1,0 +1,26 @@
+{
+  "sha256": "ef8d45c088bbe2c24708159feb9d9f31d54f5769d066fa9fad2cb2600a38df99",
+  "bytes": 123542,
+  "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+  "members": [
+    "ATTRIBUTION.txt",
+    "LICENSE",
+    "agent.py",
+    "core/__init__.py",
+    "core/actions.py",
+    "core/checkpoint.py",
+    "core/memory.py",
+    "core/obs.py",
+    "core/planner.py",
+    "core/policy.py",
+    "core/runtime.py",
+    "kit.py",
+    "main.py",
+    "model.json",
+    "weights.pt"
+  ],
+  "standalone_steps_per_seat": {
+    "0": 32,
+    "1": 32
+  }
+}

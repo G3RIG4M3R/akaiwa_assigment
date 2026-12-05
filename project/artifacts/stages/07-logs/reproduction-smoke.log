@@ -1,0 +1,34 @@
+device=cpu rollout_bytes=3747616 budget=128
+steps=32 episodes=0 loss=-0.01385 sps=22.6
+steps=128 episodes=0 loss=-0.01479 sps=65.5
+{
+  "run_id": "smoke",
+  "start_steps": 0,
+  "env_steps": 128,
+  "episodes": 0,
+  "updates": 4,
+  "optimizer_steps": 8,
+  "elapsed_seconds": 1.9602799939966644,
+  "steps_per_second": 65.2967945354738,
+  "peak_rss_kib": 356308,
+  "rollout_bytes": 3747616,
+  "last_checkpoint": "checkpoints/000000128"
+}
+{
+  "archive_sha256": "14506e25358298ec739a0b8dbc4926493a76a65c26203bf66a22b4e798c2003a",
+  "archive_bytes": 1060395,
+  "source_sha256": "d4d7bf5712362a94ab9ecde7bbce06b502a6f9102712764521f47087709815d9",
+  "smoke": {
+    "run_id": "smoke",
+    "start_steps": 0,
+    "env_steps": 128,
+    "episodes": 0,
+    "updates": 4,
+    "optimizer_steps": 8,
+    "elapsed_seconds": 1.9602799939966644,
+    "steps_per_second": 65.2967945354738,
+    "peak_rss_kib": 356308,
+    "rollout_bytes": 3747616,
+    "last_checkpoint": "checkpoints/000000128"
+  }
+}

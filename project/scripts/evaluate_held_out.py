@@ -67,10 +67,16 @@ def checked_manifest() -> dict:
     freeze = read_json(FROZEN / "manifest.json")
     if sha256(MANIFEST) != freeze["held_out_sha256"]:
         raise ValueError("Held-out manifest digest changed")
-    if source_metadata()["source_sha256"] != freeze["training_source_sha256"]:
+    source = source_metadata()
+    if source["source_sha256"] != freeze["training_source_sha256"]:
         raise ValueError("Frozen training/runtime or engine source changed")
-    subprocess.run(["git", "diff", "--exit-code", ENGINE_REVISION, "--", "src", "kits", "Dockerfile"],
-                   cwd=ROOT, check=True)
+    if source["git_head"] is not None:
+        subprocess.run(["git", "diff", "--exit-code", ENGINE_REVISION, "--", "src", "kits", "Dockerfile"],
+                       cwd=ROOT, check=True)
+    else:
+        verify = read_json(PROJECT / "artifacts/evaluation/protocol.json")
+        if verify["engine_revision"] != ENGINE_REVISION or verify["rules_sha256"] != sha256(ROOT / RULES):
+            raise ValueError("Engine or official rules kit differs from the exported pin")
     if not Path(__import__(AkaiwaEnv.__module__, fromlist=["__file__"]).__file__).is_relative_to(ROOT / "src"):
         raise ValueError("Installed engine is not imported from the pinned checkout")
     seeds = set()
