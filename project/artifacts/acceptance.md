@@ -1,6 +1,6 @@
 # Assignment acceptance evidence
 
-Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md), [Stage 02](stages/02.md) and [Stage 03](stages/03.md). The numeric IDs follow the local plan.
+Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md), [Stage 02](stages/02.md), [Stage 03](stages/03.md) and [Stage 04](stages/04.md). The numeric IDs follow the local plan.
 
 | Gate | Final criterion | Status and evidence |
 | --- | --- | --- |
@@ -16,12 +16,12 @@ Statuses below apply to the final assignment criteria. Stage-level checks are re
 | A10 | Immutable wrappers in extracted kit | NOT RUN. Both runtime copies match the pinned starter bytes. [Source hashes](stages/00-logs/wrapper-sha256.log) |
 | A11 | Docker validator | BLOCKED. Docker executable unavailable. [Build attempt](stages/00-logs/docker-build.log) |
 | A12 | Implementation quality | NOT RUN. Observation and action suites passed and planner profiled. [Stage 02](stages/02.md) |
-| A13 | Learning curves | NOT RUN |
+| A13 | Learning curves | NOT RUN. Instrumented PPO smoke completed on real games. [Stage 04](stages/04.md) |
 | A14 | Full greedy held-out games | NOT RUN. [24 balanced cases reserved](../configs/held_out.json). |
 | A15 | Verified win rate | NOT RUN |
 | A16 | Matched no-memory training | NOT RUN |
 | A17 | Matched no-memory evaluation | NOT RUN |
-| A18 | Training reproducibility | NOT RUN. [Engine and environment pinned](stages/00.md). |
+| A18 | Training reproducibility | NOT RUN. CPU smoke, restore and clean source verified. [Stage 04](stages/04.md) |
 | A19 | Evaluated weights match shipped weights | NOT RUN |
 | A20 | Mini report | NOT RUN |
 | A21 | Presentation PDF and PPTX | NOT RUN |

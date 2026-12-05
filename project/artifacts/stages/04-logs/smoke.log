@@ -1,0 +1,19 @@
+device=cpu rollout_bytes=29980928 budget=10240
+steps=256 episodes=0 loss=-0.00856 sps=111.4
+steps=2560 episodes=0 loss=0.00775 sps=194.6
+steps=5120 episodes=4 loss=0.01260 sps=201.7
+steps=7680 episodes=4 loss=0.01315 sps=200.2
+steps=10240 episodes=8 loss=-0.00613 sps=204.4
+{
+  "run_id": "smoke",
+  "start_steps": 0,
+  "env_steps": 10240,
+  "episodes": 8,
+  "updates": 40,
+  "optimizer_steps": 160,
+  "elapsed_seconds": 50.09592813799827,
+  "steps_per_second": 204.4078307480814,
+  "peak_rss_kib": 441540,
+  "rollout_bytes": 29980928,
+  "last_checkpoint": "checkpoints/000010240"
+}

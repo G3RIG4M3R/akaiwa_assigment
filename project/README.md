@@ -21,3 +21,5 @@ The [observation schema](docs/observations.md) describes the 28 map planes, glob
 The [macro action schema](docs/actions.md) describes the candidate masks, feature tensor, routing and shared resolver. Profile the action path with `.venv/bin/python -m project.scripts.profile_planner --seed 91 --teams 4 --seat 3 --buildings 23 --ticks 100`. [Stage 02 results](artifacts/stages/02.md)
 
 The [shared policy](docs/policy.md) documents the model, masked categorical action selection and CPU checkpoint format. [Stage 03 results](artifacts/stages/03.md)
+
+The [PPO trainer](docs/training.md) runs against the official RulesBot with fog enabled. It logs real episode metrics, update diagnostics and checkpoint lineage. [Stage 04 results](artifacts/stages/04.md)

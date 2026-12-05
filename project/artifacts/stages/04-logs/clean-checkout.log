@@ -1,0 +1,17 @@
+Verified engine imported from exported checkout
+device=cpu rollout_bytes=3747616 budget=128
+steps=32 episodes=0 loss=-0.01385 sps=22.7
+steps=128 episodes=0 loss=-0.01479 sps=63.8
+{
+  "run_id": "run-clean",
+  "start_steps": 0,
+  "env_steps": 128,
+  "episodes": 0,
+  "updates": 4,
+  "optimizer_steps": 8,
+  "elapsed_seconds": 2.012177017997601,
+  "steps_per_second": 63.61269354292595,
+  "peak_rss_kib": 356596,
+  "rollout_bytes": 3747616,
+  "last_checkpoint": "checkpoints/000000128"
+}

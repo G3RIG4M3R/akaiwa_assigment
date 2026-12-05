@@ -1,0 +1,15 @@
+{
+  "run_id": "smoke",
+  "steps": 10240,
+  "source_sha256": "979ecbd839eac898c5832ea9e86b27798a9ccce125ded5abf72346556531d427",
+  "train_checkpoint_sha256": "508a7709905a2df46a857a3b8a95c0e6c5054ece768cf49afc5f738b81306005",
+  "weights_sha256": "786483f8ea2410f6fe3d18fac6e30c5f540f33c07b9cbd12adcc35d54b531f1c",
+  "metadata_sha256": "ca7b22808012a7586e6c5e4ae2a82cc19206879daa0d3e1f9ab9b1dfa7c88af4",
+  "resume_semantics": "new environments from next worker episode indices",
+  "active_lengths_at_save": [
+    512,
+    512,
+    512,
+    512
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "smoke",
+  "start_steps": 0,
+  "env_steps": 10240,
+  "episodes": 8,
+  "updates": 40,
+  "optimizer_steps": 160,
+  "elapsed_seconds": 50.09592813799827,
+  "steps_per_second": 204.4078307480814,
+  "peak_rss_kib": 441540,
+  "rollout_bytes": 29980928,
+  "last_checkpoint": "checkpoints/000010240"
+}

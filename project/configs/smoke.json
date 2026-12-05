@@ -1,0 +1,11 @@
+{
+  "seed": 20261205,
+  "num_envs": 4,
+  "horizon": 64,
+  "total_steps": 10240,
+  "checkpoint_every": 5120,
+  "epochs": 1,
+  "minibatch_size": 64,
+  "device": "cpu",
+  "cpu_threads": 2
+}

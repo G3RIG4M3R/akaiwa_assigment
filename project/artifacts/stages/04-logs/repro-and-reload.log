@@ -1,0 +1,51 @@
+device=cpu rollout_bytes=3747616 budget=128
+steps=32 episodes=0 loss=-0.01385 sps=22.0
+steps=128 episodes=0 loss=-0.01479 sps=61.8
+{
+  "run_id": "repro-a",
+  "start_steps": 0,
+  "env_steps": 128,
+  "episodes": 0,
+  "updates": 4,
+  "optimizer_steps": 8,
+  "elapsed_seconds": 2.078593941005238,
+  "steps_per_second": 61.580089056786804,
+  "peak_rss_kib": 356368,
+  "rollout_bytes": 3747616,
+  "last_checkpoint": "checkpoints/000000128"
+}
+device=cpu rollout_bytes=3747616 budget=128
+steps=32 episodes=0 loss=-0.01385 sps=20.7
+steps=128 episodes=0 loss=-0.01479 sps=58.3
+{
+  "run_id": "repro-b",
+  "start_steps": 0,
+  "env_steps": 128,
+  "episodes": 0,
+  "updates": 4,
+  "optimizer_steps": 8,
+  "elapsed_seconds": 2.205298903005314,
+  "steps_per_second": 58.04201862412642,
+  "peak_rss_kib": 355700,
+  "rollout_bytes": 3747616,
+  "last_checkpoint": "checkpoints/000000128"
+}
+device=cpu rollout_bytes=3747616 budget=128
+steps=96 episodes=0 loss=-0.01326 sps=21.3
+steps=128 episodes=0 loss=-0.01254 sps=38.1
+{
+  "run_id": "repro-resumed",
+  "start_steps": 64,
+  "env_steps": 128,
+  "episodes": 0,
+  "updates": 2,
+  "optimizer_steps": 4,
+  "elapsed_seconds": 1.6878542720005498,
+  "steps_per_second": 37.917965467565644,
+  "peak_rss_kib": 355940,
+  "rollout_bytes": 3747616,
+  "last_checkpoint": "checkpoints/000000128"
+}
+CPU reproducibility: four identical rollout/metric traces, identical seeds and parameters.
+Resume: restarted two fresh episodes at index 1 after discarding 32 transitions per active episode.
+Smoke: strict CPU reload equals final trainer weights; checkpoint and weights hashes verified.
