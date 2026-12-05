@@ -1,0 +1,165 @@
+{
+  "cases": [
+    {
+      "case_id": "case-01",
+      "map_seed": 377174215,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-02",
+      "map_seed": 382215103,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-03",
+      "map_seed": 385817314,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-04",
+      "map_seed": 370287760,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-05",
+      "map_seed": 388291314,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-06",
+      "map_seed": 340429452,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-07",
+      "map_seed": 341937163,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-08",
+      "map_seed": 343731577,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-09",
+      "map_seed": 328875011,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-10",
+      "map_seed": 384365881,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-11",
+      "map_seed": 322918571,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-12",
+      "map_seed": 354624925,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-13",
+      "map_seed": 394521377,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-14",
+      "map_seed": 330419940,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-15",
+      "map_seed": 378085134,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-16",
+      "map_seed": 336156375,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-17",
+      "map_seed": 330330259,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-18",
+      "map_seed": 372417287,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-19",
+      "map_seed": 304003121,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-20",
+      "map_seed": 305072667,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-21",
+      "map_seed": 330030846,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-22",
+      "map_seed": 381561171,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    },
+    {
+      "case_id": "case-23",
+      "map_seed": 364472903,
+      "learner_seat": 0,
+      "opponent_seed": 1
+    },
+    {
+      "case_id": "case-24",
+      "map_seed": 375145186,
+      "learner_seat": 1,
+      "opponent_seed": 0
+    }
+  ],
+  "engine_revision": "a8b892b6f599b173d02b430770d5b344c47a20a8",
+  "rules_path": "kits/rules/main.py",
+  "rules_sha256": "269e5f7c42420a52b946bd795cf797a02b90bb9433d9f61a0af6fca85ae4a8ac",
+  "rules_implementation_sha256": "35f8a20c770fc0b2fa8bfb7b9757fdf903431ce994ac5c682187bdc26f3a06f3",
+  "freeze_sha256": "659a99759ef1078ff4bea2407280151e064552337eac1642577ae9a93844b6b7",
+  "held_out_sha256": "faab8be8874b044eba595790271a3eaa79a66106f9ab18157bd5e6d285bc1d93",
+  "weights_sha256": {
+    "memory": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+    "no_memory": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f"
+  },
+  "runner": "akaiwa.runner.episode.run_match",
+  "mode": "greedy",
+  "fog": true,
+  "max_steps": 1024,
+  "soft_limit": 3.0,
+  "overage": 60.0,
+  "opponent_rng": "official opponent seat"
+}

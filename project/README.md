@@ -25,3 +25,5 @@ The [shared policy](docs/policy.md) documents the model, masked categorical acti
 The [PPO trainer](docs/training.md) runs against the official RulesBot with fog enabled. It logs real episode metrics, update diagnostics and checkpoint lineage. [Stage 04 results](artifacts/stages/04.md)
 
 The [paired experiment](docs/experiments.md) trained memory and no-memory variants. The [learning curves](artifacts/experiments/learning-curves.pdf) and [frozen checkpoint manifest](artifacts/frozen/manifest.json) record the runs and development selection for held-out evaluation. [Stage 05 results](artifacts/stages/05.md)
+
+The [held-out evaluation](artifacts/stages/06.md) ran 48 official matches on 24 paired maps. The [evaluation artifacts](artifacts/evaluation) include all match results, paired analysis and a confirmed action-proof replay.

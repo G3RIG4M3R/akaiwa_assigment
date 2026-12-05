@@ -1,0 +1,231 @@
+{
+  "seat": 1,
+  "steps": 1024,
+  "winner": 1,
+  "issued": {
+    "move": 2215,
+    "mine": 3174,
+    "transfer": 188,
+    "build": 23,
+    "spawn": 4
+  },
+  "confirmed": {
+    "move": 2215,
+    "mine": 3174,
+    "transfer": 188,
+    "build": 23,
+    "spawn": 4
+  },
+  "first": {
+    "build": {
+      "step": 0,
+      "slot": 0,
+      "before": {
+        "uid": 2,
+        "team": 1,
+        "slot": 0,
+        "x": 7,
+        "y": 25,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "after": {
+        "bid": 3,
+        "team": 1,
+        "slot": 1,
+        "btype": 1,
+        "x": 6,
+        "y": 25,
+        "hp": 20
+      },
+      "issued": [
+        8,
+        -1,
+        0
+      ],
+      "stock_before": {
+        "energy": 150,
+        "water": 10,
+        "metal": 30,
+        "raw_ice": 0,
+        "raw_ore": 0
+      },
+      "stock_after": {
+        "energy": 168,
+        "water": 10,
+        "metal": 0,
+        "raw_ice": 0,
+        "raw_ore": 0
+      },
+      "footprint": [
+        [
+          6,
+          25
+        ]
+      ]
+    },
+    "move": {
+      "step": 1,
+      "slot": 0,
+      "before": {
+        "uid": 2,
+        "team": 1,
+        "slot": 0,
+        "x": 7,
+        "y": 25,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "after": {
+        "uid": 2,
+        "team": 1,
+        "slot": 0,
+        "x": 7,
+        "y": 24,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "issued": [
+        1,
+        0,
+        0
+      ]
+    },
+    "mine": {
+      "step": 6,
+      "slot": 1,
+      "before": {
+        "uid": 3,
+        "team": 1,
+        "slot": 1,
+        "x": 3,
+        "y": 22,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "after": {
+        "uid": 3,
+        "team": 1,
+        "slot": 1,
+        "x": 3,
+        "y": 22,
+        "hp": 4,
+        "ice": 0,
+        "ore": 1
+      },
+      "issued": [
+        5,
+        0,
+        0
+      ],
+      "stock_before": {
+        "energy": 238,
+        "water": 10,
+        "metal": 0,
+        "raw_ice": 0,
+        "raw_ore": 0
+      },
+      "stock_after": {
+        "energy": 254,
+        "water": 10,
+        "metal": 0,
+        "raw_ice": 0,
+        "raw_ore": 0
+      }
+    },
+    "transfer": {
+      "step": 59,
+      "slot": 0,
+      "before": {
+        "uid": 2,
+        "team": 1,
+        "slot": 0,
+        "x": 8,
+        "y": 22,
+        "hp": 4,
+        "ice": 0,
+        "ore": 50
+      },
+      "after": {
+        "uid": 2,
+        "team": 1,
+        "slot": 0,
+        "x": 8,
+        "y": 22,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "issued": [
+        6,
+        0,
+        0
+      ],
+      "stock_before": {
+        "energy": 500,
+        "water": 10,
+        "metal": 0,
+        "raw_ice": 0,
+        "raw_ore": 0
+      },
+      "stock_after": {
+        "energy": 500,
+        "water": 10,
+        "metal": 20,
+        "raw_ice": 0,
+        "raw_ore": 0
+      }
+    },
+    "spawn": {
+      "step": 60,
+      "slot": 0,
+      "before": {
+        "bid": 1,
+        "team": 1,
+        "slot": 0,
+        "btype": 0,
+        "x": 7,
+        "y": 23,
+        "hp": 100
+      },
+      "after": {
+        "uid": 6,
+        "team": 1,
+        "slot": 2,
+        "x": 7,
+        "y": 23,
+        "hp": 4,
+        "ice": 0,
+        "ore": 0
+      },
+      "issued": {
+        "spawn_slot": 0
+      },
+      "stock_before": {
+        "energy": 500,
+        "water": 10,
+        "metal": 20,
+        "raw_ice": 0,
+        "raw_ore": 0
+      },
+      "stock_after": {
+        "energy": 500,
+        "water": 10,
+        "metal": 10,
+        "raw_ice": 0,
+        "raw_ore": 0
+      }
+    }
+  },
+  "case_id": "case-08",
+  "map_seed": 343731577,
+  "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+  "replay_sha256": "00b72eb0013679d14983a4ffa3c5d1a87cb8bd99d79a5996d9a61036eda87043",
+  "compressed_sha256": "7f9396a234e44363cbeaaa1abd5d49acf2501a1c773f777faf3de04433c07497",
+  "learner_tp": 9748,
+  "opponent_tp": 4552
+}

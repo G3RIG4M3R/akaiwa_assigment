@@ -1,0 +1,165 @@
+{
+  "variants": {
+    "memory": {
+      "n": 24,
+      "wins": 2,
+      "losses": 22,
+      "draws": 0,
+      "win_rate": 0.08333333333333333,
+      "wilson_95": [
+        0.023158815297043306,
+        0.25848802193210685
+      ],
+      "mean_tp": 2865.5,
+      "median_tp": 2672.0,
+      "mean_opponent_tp": 7905.083333333333,
+      "stage_distribution": {
+        "3": 24
+      },
+      "freezes": 0,
+      "per_seat": {
+        "0": {
+          "n": 12,
+          "wins": 1,
+          "losses": 11,
+          "draws": 0,
+          "win_rate": 0.08333333333333333,
+          "wilson_95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ],
+          "mean_tp": 2787.3333333333335,
+          "median_tp": 2672.0,
+          "mean_opponent_tp": 8184.833333333333,
+          "stage_distribution": {
+            "3": 12
+          },
+          "freezes": 0
+        },
+        "1": {
+          "n": 12,
+          "wins": 1,
+          "losses": 11,
+          "draws": 0,
+          "win_rate": 0.08333333333333333,
+          "wilson_95": [
+            0.014865094404917095,
+            0.35387991114111694
+          ],
+          "mean_tp": 2943.6666666666665,
+          "median_tp": 2672.0,
+          "mean_opponent_tp": 7625.333333333333,
+          "stage_distribution": {
+            "3": 12
+          },
+          "freezes": 0
+        }
+      },
+      "issued": {
+        "move": 43482,
+        "mine": 75456,
+        "transfer": 4656,
+        "build": 108,
+        "spawn": 76
+      },
+      "confirmed": {
+        "move": 43474,
+        "mine": 75456,
+        "transfer": 4656,
+        "build": 108,
+        "spawn": 76
+      },
+      "all_actions_games": 19,
+      "max_step_s": 1.864
+    },
+    "no_memory": {
+      "n": 24,
+      "wins": 4,
+      "losses": 20,
+      "draws": 0,
+      "win_rate": 0.16666666666666666,
+      "wilson_95": [
+        0.06678676328632951,
+        0.3585307064969906
+      ],
+      "mean_tp": 3753.375,
+      "median_tp": 2672.0,
+      "mean_opponent_tp": 7939.333333333333,
+      "stage_distribution": {
+        "3": 24
+      },
+      "freezes": 0,
+      "per_seat": {
+        "0": {
+          "n": 12,
+          "wins": 2,
+          "losses": 10,
+          "draws": 0,
+          "win_rate": 0.16666666666666666,
+          "wilson_95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ],
+          "mean_tp": 4011,
+          "median_tp": 2672.0,
+          "mean_opponent_tp": 8182.166666666667,
+          "stage_distribution": {
+            "3": 12
+          },
+          "freezes": 0
+        },
+        "1": {
+          "n": 12,
+          "wins": 2,
+          "losses": 10,
+          "draws": 0,
+          "win_rate": 0.16666666666666666,
+          "wilson_95": [
+            0.04696514218385378,
+            0.4480308622529734
+          ],
+          "mean_tp": 3495.75,
+          "median_tp": 2672.0,
+          "mean_opponent_tp": 7696.5,
+          "stage_distribution": {
+            "3": 12
+          },
+          "freezes": 0
+        }
+      },
+      "issued": {
+        "move": 50689,
+        "mine": 90525,
+        "transfer": 3566,
+        "build": 51,
+        "spawn": 96
+      },
+      "confirmed": {
+        "move": 48778,
+        "mine": 90525,
+        "transfer": 3566,
+        "build": 51,
+        "spawn": 96
+      },
+      "all_actions_games": 24,
+      "max_step_s": 2.165
+    }
+  },
+  "paired": {
+    "win_rate_difference_pp": -8.333333333333334,
+    "mean_tp_difference": -887.875,
+    "win_difference_bootstrap_95_pp": [
+      -20.833333333333332,
+      0.0
+    ],
+    "tp_difference_bootstrap_95": [
+      -2410.6791666666663,
+      230.66666666666666
+    ],
+    "bootstrap_seed": 2746,
+    "bootstrap_draws": 10000
+  },
+  "protocol_sha256": "1d49a1098c85ffac6eadb77605f0a662600a5e388ac9a546f42d012291440343",
+  "matches_sha256": "7166f052f25a9c2a0148076da94c98bded0c56bd81e2432ae64e7e9b2614d916",
+  "action_proof_sha256": "92aea63297c8dc6a0d3418725e169ba81f169d78e8651168522fc9015a327996"
+}

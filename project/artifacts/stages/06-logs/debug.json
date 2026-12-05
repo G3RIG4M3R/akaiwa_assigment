@@ -1,0 +1,190 @@
+{
+  "runs": [
+    {
+      "debug": "repeat-a",
+      "teams": [
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        }
+      ],
+      "seed": 31,
+      "steps": 96,
+      "winner": 1,
+      "ranks": [
+        1,
+        0
+      ],
+      "rewards": [
+        0.0,
+        1.0
+      ],
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.17,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 2.077,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay": "replays/project-stage-06/debug/repeat-a/replay.json"
+    },
+    {
+      "debug": "repeat-b",
+      "teams": [
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        }
+      ],
+      "seed": 31,
+      "steps": 96,
+      "winner": 1,
+      "ranks": [
+        1,
+        0
+      ],
+      "rewards": [
+        0.0,
+        1.0
+      ],
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.147,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.783,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay": "replays/project-stage-06/debug/repeat-b/replay.json"
+    },
+    {
+      "debug": "three-team",
+      "teams": [
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        }
+      ],
+      "seed": 31,
+      "steps": 96,
+      "winner": 1,
+      "ranks": [
+        1,
+        2,
+        0
+      ],
+      "rewards": [
+        0.0,
+        1.0,
+        0.5
+      ],
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.221,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.206,
+          "overage_left_s": 60.0
+        },
+        "player_2": {
+          "max_step_s": 2.119,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay": "replays/project-stage-06/debug/three-team/replay.json"
+    },
+    {
+      "debug": "four-team",
+      "teams": [
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        },
+        {
+          "stage": 1,
+          "tp": 96,
+          "alive": true
+        }
+      ],
+      "seed": 31,
+      "steps": 96,
+      "winner": 1,
+      "ranks": [
+        1,
+        3,
+        2,
+        0
+      ],
+      "rewards": [
+        0.0,
+        1.0,
+        0.33333333333333337,
+        0.6666666666666667
+      ],
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.173,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.175,
+          "overage_left_s": 60.0
+        },
+        "player_2": {
+          "max_step_s": 0.175,
+          "overage_left_s": 60.0
+        },
+        "player_3": {
+          "max_step_s": 2.138,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay": "replays/project-stage-06/debug/four-team/replay.json"
+    }
+  ],
+  "greedy_debug_trace_equal": true
+}

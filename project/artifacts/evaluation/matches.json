@@ -1,0 +1,3125 @@
+{
+  "matches": [
+    {
+      "case_id": "case-01",
+      "map_seed": 377174215,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 4592,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 960,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 590,
+          "metal": 12,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 886,
+        "mine": 5026,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 886,
+        "mine": 5026,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.864,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.151,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "a1c9fb3f36405db6bdb9340253a1bc88c2082a70a0cbe339258f8cfec03a6d28",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-01/attempt-1/replay.json",
+      "stderr_dir": "memory/case-01/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-01",
+      "map_seed": 377174215,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 4592,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 960,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 590,
+          "metal": 12,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 886,
+        "mine": 5026,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 886,
+        "mine": 5026,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.864,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.154,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "0d3f7508c0cf03d35655f5945484258f592f675a99e7948b656ecb65156b13d0",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-01/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-01/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-02",
+      "map_seed": 382215103,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9766,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 1,
+          "metal": 715,
+          "raw_ice": 2,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 160,
+          "metal": 196,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 3145,
+        "mine": 2599,
+        "transfer": 102,
+        "build": 18,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 3145,
+        "mine": 2599,
+        "transfer": 102,
+        "build": 18,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.15,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.863,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "7529af56b7f5aff8c8ac21e7ffdf365a797a9e4ef82f907c4882a4a30bca91ad",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-02/attempt-1/replay.json",
+      "stderr_dir": "memory/case-02/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-02",
+      "map_seed": 382215103,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9766,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 384,
+          "water": 0,
+          "metal": 1420,
+          "raw_ice": 0,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 160,
+          "metal": 196,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2208,
+        "mine": 3690,
+        "transfer": 156,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2059,
+        "mine": 3690,
+        "transfer": 156,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.159,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.862,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "ae8aa8613b085d2653e980d90382beb70e03f05b59809703e7985b73dc2a8414",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-02/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-02/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-03",
+      "map_seed": 385817314,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9734,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1630,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 1020,
+          "metal": 188,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1661,
+        "mine": 4222,
+        "transfer": 166,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1661,
+        "mine": 4222,
+        "transfer": 166,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.519,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.019,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "b13d31f9fe4661abe8becf9cc1eb9dee246288c8fefcf96a9e8280bb4c3db759",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-03/attempt-1/replay.json",
+      "stderr_dir": "memory/case-03/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-03",
+      "map_seed": 385817314,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9734,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1644,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 1020,
+          "metal": 188,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1621,
+        "mine": 4258,
+        "transfer": 172,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1621,
+        "mine": 4258,
+        "transfer": 172,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.62,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.154,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "cd737b35745dbbda28e6e54937a09dc3ba6f2b2e8af9a0c19d80b31f8b80d62d",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-03/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-03/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-04",
+      "map_seed": 370287760,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 1024,
+      "opponent_tp": 1024,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 350,
+          "metal": 0,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 860,
+          "metal": 5,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "confirmed": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.305,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.607,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "b5776308f733eebac4e15f0a5a0f1c18df7cd34d6bbf269069cd6942d9996b71",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-04/attempt-1/replay.json",
+      "stderr_dir": "memory/case-04/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-04",
+      "map_seed": 370287760,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "W",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 8379,
+      "opponent_tp": 1024,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 6,
+          "metal": 800,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 850,
+          "metal": 5,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 4168,
+        "mine": 1770,
+        "transfer": 111,
+        "build": 6,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 3773,
+        "mine": 1770,
+        "transfer": 111,
+        "build": 6,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.138,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.621,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "74a8dd4d8c88f84fd39c17632539498dabf48be54dd2e5edd5a98d303db1abfd",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-04/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-04/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-05",
+      "map_seed": 388291314,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9594,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 190,
+          "water": 5,
+          "metal": 110,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 470,
+          "water": 560,
+          "metal": 188,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 5182,
+        "mine": 830,
+        "transfer": 34,
+        "build": 11,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 5174,
+        "mine": 830,
+        "transfer": 34,
+        "build": 11,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.594,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.117,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "ae1c1e6eebfb6794652e41acfdafda33a2309950599034d57bb9aaaf921bc322",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-05/attempt-1/replay.json",
+      "stderr_dir": "memory/case-05/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-05",
+      "map_seed": 388291314,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9594,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 4,
+          "metal": 1420,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 470,
+          "water": 560,
+          "metal": 188,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2183,
+        "mine": 3703,
+        "transfer": 149,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2183,
+        "mine": 3703,
+        "transfer": 149,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.552,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.129,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "b490d62bcdc5aa425df4d4044f5e95b388a9792234d2021342123c45a0a313e1",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-05/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-05/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-06",
+      "map_seed": 340429452,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5092,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 1,
+          "metal": 910,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 760,
+          "metal": 20,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1143,
+        "mine": 4774,
+        "transfer": 95,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1143,
+        "mine": 4774,
+        "transfer": 95,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.322,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.553,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "1f978e4cbf56f2c2e2a74f01a867101f7575a863d047170a890f57ec056512c3",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-06/attempt-1/replay.json",
+      "stderr_dir": "memory/case-06/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-06",
+      "map_seed": 340429452,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5092,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 1,
+          "metal": 886,
+          "raw_ice": 0,
+          "raw_ore": 2
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 760,
+          "metal": 20,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1161,
+        "mine": 4752,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1161,
+        "mine": 4752,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.322,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.591,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "72c352f8eecc4aee2c4b574a457f1430d472271aad49aeed5aa2f2cf188e182c",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-06/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-06/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-07",
+      "map_seed": 341937163,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11206,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 2140,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 890,
+          "metal": 366,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2097,
+        "mine": 3738,
+        "transfer": 217,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2097,
+        "mine": 3738,
+        "transfer": 217,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.46,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.387,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "7935c019fd203aedaa96d0a4fb6892fadd62545def51480d5444c7ed8534c94e",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-07/attempt-1/replay.json",
+      "stderr_dir": "memory/case-07/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-07",
+      "map_seed": 341937163,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11206,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 2140,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 890,
+          "metal": 366,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2097,
+        "mine": 3738,
+        "transfer": 217,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2097,
+        "mine": 3738,
+        "transfer": 217,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.485,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.281,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "dc7dd0649dfe2ae1dab5b07d6f9934430c55899ee6b08bf74b3d4e87560d202e",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-07/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-07/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-08",
+      "map_seed": 343731577,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "W",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 9748,
+      "opponent_tp": 4552,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 5,
+          "metal": 190,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 410,
+          "metal": 12,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2215,
+        "mine": 3174,
+        "transfer": 188,
+        "build": 23,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2215,
+        "mine": 3174,
+        "transfer": 188,
+        "build": 23,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.354,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.222,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "00b72eb0013679d14983a4ffa3c5d1a87cb8bd99d79a5996d9a61036eda87043",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-08/attempt-1/replay.json",
+      "stderr_dir": "memory/case-08/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-08",
+      "map_seed": 343731577,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "W",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 5660,
+      "opponent_tp": 5206,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 3,
+          "metal": 613,
+          "raw_ice": 2,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 190,
+          "metal": 28,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2159,
+        "mine": 3747,
+        "transfer": 82,
+        "build": 4,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2148,
+        "mine": 3747,
+        "transfer": 82,
+        "build": 4,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.354,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.526,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "c792c9a0b7a358a4071355d671dd118f27482d6439593ab2921eb23b8d722d0a",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-08/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-08/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-09",
+      "map_seed": 328875011,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9712,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1640,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 664,
+          "metal": 188,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1605,
+        "mine": 4282,
+        "transfer": 167,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1605,
+        "mine": 4282,
+        "transfer": 167,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.199,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.221,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "9a88d2d0076674f97d291e8c026479555be0b7a97a2bce1022acccdba590a808",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-09/attempt-1/replay.json",
+      "stderr_dir": "memory/case-09/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-09",
+      "map_seed": 328875011,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 9712,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1635,
+          "raw_ice": 0,
+          "raw_ore": 3
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 664,
+          "metal": 188,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1669,
+        "mine": 4206,
+        "transfer": 174,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1669,
+        "mine": 4206,
+        "transfer": 174,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.555,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.367,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "b8f69919e446b4bd340edebcf9d39a77257b785d2de3e8e5c16be2e1f29137a3",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-09/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-09/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-10",
+      "map_seed": 384365881,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5882,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 910,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 820,
+          "metal": 44,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1013,
+        "mine": 4899,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1013,
+        "mine": 4899,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.301,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.299,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "4f94206a0f62cddd250def224b67381c3a00f1737ce12043a6a0b8590dfe7170",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-10/attempt-1/replay.json",
+      "stderr_dir": "memory/case-10/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-10",
+      "map_seed": 384365881,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5882,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 1,
+          "metal": 900,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 820,
+          "metal": 44,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1104,
+        "mine": 4808,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1104,
+        "mine": 4808,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.312,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.557,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "0b5824d34f4002f99ffb8195bf9e49d6cdf6a46b1930189077ac218bc15893f9",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-10/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-10/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-11",
+      "map_seed": 322918571,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11618,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 2260,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 600,
+          "metal": 450,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1879,
+        "mine": 3958,
+        "transfer": 229,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1879,
+        "mine": 3958,
+        "transfer": 229,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.109,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.297,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "9321a64d7bf73e5de062391508533b52a4e0762d5eef7351f5c710678d80fa5a",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-11/attempt-1/replay.json",
+      "stderr_dir": "memory/case-11/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-11",
+      "map_seed": 322918571,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11618,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 408,
+          "water": 0,
+          "metal": 2251,
+          "raw_ice": 0,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 600,
+          "metal": 450,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1917,
+        "mine": 3910,
+        "transfer": 229,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1917,
+        "mine": 3910,
+        "transfer": 229,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.503,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.115,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "99320895c4a38261c8c3639be90d0c6ad5b201e01a61ad215165a61d4feb5023",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-11/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-11/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-12",
+      "map_seed": 354624925,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 12080,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1477,
+          "raw_ice": 0,
+          "raw_ore": 2
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 66,
+          "metal": 685,
+          "raw_ice": 0,
+          "raw_ore": 1
+        }
+      },
+      "issued": {
+        "move": 3069,
+        "mine": 2644,
+        "transfer": 322,
+        "build": 3,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 3069,
+        "mine": 2644,
+        "transfer": 322,
+        "build": 3,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.445,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.178,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "d7ff2b74fa8df21e1a400ed6f125e07a3f03355f9134b8790d27e4d79ee22166",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-12/attempt-1/replay.json",
+      "stderr_dir": "memory/case-12/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-12",
+      "map_seed": 354624925,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2910,
+      "opponent_tp": 12080,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 8,
+          "water": 0,
+          "metal": 1316,
+          "raw_ice": 2,
+          "raw_ore": 1
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 66,
+          "metal": 685,
+          "raw_ice": 0,
+          "raw_ore": 1
+        }
+      },
+      "issued": {
+        "move": 3392,
+        "mine": 2383,
+        "transfer": 248,
+        "build": 2,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2680,
+        "mine": 2383,
+        "transfer": 248,
+        "build": 2,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.445,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.651,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "567a04adfc6ff5d88333eb2085ee2cf269ebde98125116a798ecdb890c08fbc4",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-12/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-12/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-13",
+      "map_seed": 394521377,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5708,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 929,
+          "raw_ice": 0,
+          "raw_ore": 3
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 601,
+          "metal": 36,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 960,
+        "mine": 4951,
+        "transfer": 98,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 960,
+        "mine": 4951,
+        "transfer": 98,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.603,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.367,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "456b0a9906366c34977567e4e49f4d030f928d32c5719b38118ce7f8b2a7c6eb",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-13/attempt-1/replay.json",
+      "stderr_dir": "memory/case-13/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-13",
+      "map_seed": 394521377,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5708,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 929,
+          "raw_ice": 0,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 601,
+          "metal": 36,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 984,
+        "mine": 4927,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 984,
+        "mine": 4927,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 2.165,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.337,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "98e127ed0d47fbfae8dc3f3dc88a128fead93fe2d063bd79c3123e18883fa35a",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-13/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-13/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-14",
+      "map_seed": 330419940,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 1024,
+      "opponent_tp": 7004,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 265,
+          "metal": 0,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 559,
+          "metal": 124,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "confirmed": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.029,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.775,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "78f07c9cf1a0589f2c1a84ee3d7ae668c0afff008eb2052959941aed944acb86",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-14/attempt-1/replay.json",
+      "stderr_dir": "memory/case-14/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-14",
+      "map_seed": 330419940,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 1848,
+      "opponent_tp": 6988,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 2,
+          "metal": 658,
+          "raw_ice": 3,
+          "raw_ore": 2
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 549,
+          "metal": 124,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 4079,
+        "mine": 1895,
+        "transfer": 88,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 4013,
+        "mine": 1895,
+        "transfer": 88,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.312,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 2.15,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "19ef94d433323db8b336462269accced982fa266022936bf38745b2c8a1b2b18",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-14/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-14/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-15",
+      "map_seed": 378085134,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "W",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 5704,
+      "opponent_tp": 4630,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 5,
+          "metal": 706,
+          "raw_ice": 0,
+          "raw_ore": 3
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 600,
+          "metal": 12,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1412,
+        "mine": 4438,
+        "transfer": 139,
+        "build": 8,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1412,
+        "mine": 4438,
+        "transfer": 139,
+        "build": 8,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.542,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.304,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "f23908df6bc3e218d3bf0fd16dd18b4566f2fd9c066dd04458ac22d45848306d",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-15/attempt-1/replay.json",
+      "stderr_dir": "memory/case-15/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-15",
+      "map_seed": 378085134,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "W",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 5124,
+      "opponent_tp": 4630,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 9,
+          "metal": 669,
+          "raw_ice": 0,
+          "raw_ore": 1
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 600,
+          "metal": 12,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1946,
+        "mine": 3921,
+        "transfer": 136,
+        "build": 3,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1946,
+        "mine": 3921,
+        "transfer": 136,
+        "build": 3,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.556,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.229,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "545e542ce6a730b813f0c13d60c4c74244bff44ce2222dac8d561300359f703c",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-15/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-15/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-16",
+      "map_seed": 336156375,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 1024,
+      "opponent_tp": 10506,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 180,
+          "metal": 0,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 390,
+          "metal": 315,
+          "raw_ice": 0,
+          "raw_ore": 3
+        }
+      },
+      "issued": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "confirmed": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.319,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.625,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "9894c344ade15e72b989308564e85470b7dcd353e6b9849357f9bd64fe97c453",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-16/attempt-1/replay.json",
+      "stderr_dir": "memory/case-16/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-16",
+      "map_seed": 336156375,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 3496,
+      "opponent_tp": 10506,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 9,
+          "metal": 836,
+          "raw_ice": 0,
+          "raw_ore": 1
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 390,
+          "metal": 315,
+          "raw_ice": 0,
+          "raw_ore": 3
+        }
+      },
+      "issued": {
+        "move": 4331,
+        "mine": 1636,
+        "transfer": 108,
+        "build": 2,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 3911,
+        "mine": 1636,
+        "transfer": 108,
+        "build": 2,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.32,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.565,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "0864ee9ef036d0f6b2af7627429739ff4d3406417d1f43e746451242b7782c17",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-16/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-16/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-17",
+      "map_seed": 330330259,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 10108,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 490,
+          "water": 0,
+          "metal": 1705,
+          "raw_ice": 0,
+          "raw_ore": 1
+        },
+        "opponent": {
+          "energy": 478,
+          "water": 630,
+          "metal": 252,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1506,
+        "mine": 4380,
+        "transfer": 177,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1506,
+        "mine": 4380,
+        "transfer": 177,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.296,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.066,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "d8884d3a7b610c43bf1d116b50039b8b7a86a4c2aee078faf504bdacbd6c34ae",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-17/attempt-1/replay.json",
+      "stderr_dir": "memory/case-17/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-17",
+      "map_seed": 330330259,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 10108,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1632,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 478,
+          "water": 630,
+          "metal": 252,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1674,
+        "mine": 4213,
+        "transfer": 172,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1674,
+        "mine": 4213,
+        "transfer": 172,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.611,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.301,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "35190b98ae182a1dec85f75769594840b4b10af731d90e5cce7a06c24ad564fc",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-17/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-17/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-18",
+      "map_seed": 372417287,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 1024,
+      "opponent_tp": 8854,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 350,
+          "metal": 0,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 140,
+          "metal": 172,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "confirmed": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.331,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.78,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "458fe74e95ab41aefb72ff3e79126cb5c39da4557d896381b4cec7d692bd89af",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-18/attempt-1/replay.json",
+      "stderr_dir": "memory/case-18/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-18",
+      "map_seed": 372417287,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 8854,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 490,
+          "water": 3,
+          "metal": 1152,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 140,
+          "metal": 172,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2910,
+        "mine": 3014,
+        "transfer": 128,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2910,
+        "mine": 3014,
+        "transfer": 128,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.331,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.75,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "a2c845069db9fd04fdcdd615652072e06239185141d7d0312b9985d66efa4f45",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-18/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-18/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-19",
+      "map_seed": 304003121,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11144,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 488,
+          "water": 0,
+          "metal": 1850,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 491,
+          "water": 790,
+          "metal": 399,
+          "raw_ice": 0,
+          "raw_ore": 3
+        }
+      },
+      "issued": {
+        "move": 2389,
+        "mine": 3303,
+        "transfer": 191,
+        "build": 3,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2389,
+        "mine": 3303,
+        "transfer": 191,
+        "build": 3,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.224,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.016,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "2f90ea0de79e5dad3f8a5f8bdb41d869347b649887d5f79398b205f2e02e35cd",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-19/attempt-1/replay.json",
+      "stderr_dir": "memory/case-19/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-19",
+      "map_seed": 304003121,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 3560,
+      "opponent_tp": 11144,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 422,
+          "water": 5,
+          "metal": 1909,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 491,
+          "water": 790,
+          "metal": 399,
+          "raw_ice": 0,
+          "raw_ore": 3
+        }
+      },
+      "issued": {
+        "move": 2444,
+        "mine": 3393,
+        "transfer": 225,
+        "build": 2,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2321,
+        "mine": 3393,
+        "transfer": 225,
+        "build": 2,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.685,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.117,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "8a5cea0477128ad016b6bc3b61e1b03caf56a61da0a64efb809923a81222c7f7",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-19/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-19/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-20",
+      "map_seed": 305072667,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 10134,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 2,
+          "metal": 1505,
+          "raw_ice": 1,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 3,
+          "metal": 204,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1950,
+        "mine": 3914,
+        "transfer": 158,
+        "build": 2,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1950,
+        "mine": 3914,
+        "transfer": 158,
+        "build": 2,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.313,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.625,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "fdf417bb52d2994008ed13b38e310fa9fa39e8bb7b2962771905fcf68a8683be",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-20/attempt-1/replay.json",
+      "stderr_dir": "memory/case-20/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-20",
+      "map_seed": 305072667,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 10134,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1486,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 3,
+          "metal": 204,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2063,
+        "mine": 3840,
+        "transfer": 154,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2063,
+        "mine": 3840,
+        "transfer": 154,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.315,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.516,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "08624ff62e2251f44d7ad57de29bd8b338bd5b7a6455c9cb5a36ccaeb5f54e40",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-20/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-20/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-21",
+      "map_seed": 330030846,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 1024,
+      "opponent_tp": 5064,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 180,
+          "metal": 0,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 590,
+          "metal": 36,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "confirmed": {
+        "move": 1364,
+        "mine": 342,
+        "transfer": 340,
+        "build": 2,
+        "spawn": 0
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.183,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.012,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "359c863ce70e2995dddf294006c41d882491ba82216339c5c7172622d068049a",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-21/attempt-1/replay.json",
+      "stderr_dir": "memory/case-21/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-21",
+      "map_seed": 330030846,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "W",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 15400,
+      "opponent_tp": 5032,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 8,
+          "metal": 269,
+          "raw_ice": 0,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 600,
+          "metal": 20,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 2138,
+        "mine": 3561,
+        "transfer": 229,
+        "build": 14,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 2103,
+        "mine": 3561,
+        "transfer": 229,
+        "build": 14,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.577,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.109,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "81cb38cbbf325bc46a7fbf2932bf9b12570148d4333c3fbc14b6bedca2ec865a",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-21/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-21/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-22",
+      "map_seed": 381561171,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11022,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1592,
+          "raw_ice": 0,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 97,
+          "metal": 172,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1709,
+        "mine": 4088,
+        "transfer": 268,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1709,
+        "mine": 4088,
+        "transfer": 268,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.284,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.58,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "44bd118c9954b93e6d56c093b32f8b9b4c02559ea31393ce6bc7df712c2ac165",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-22/attempt-1/replay.json",
+      "stderr_dir": "memory/case-22/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-22",
+      "map_seed": 381561171,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 11022,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 1781,
+          "raw_ice": 0,
+          "raw_ore": 1
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 97,
+          "metal": 172,
+          "raw_ice": 2,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1304,
+        "mine": 4561,
+        "transfer": 202,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1304,
+        "mine": 4561,
+        "transfer": 202,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.317,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.544,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "a17a7941e4562c4d76ec8333bc4a8c86ab82b74d79737358a3d51fea710de381",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-22/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-22/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-23",
+      "map_seed": 364472903,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5108,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 890,
+          "raw_ice": 0,
+          "raw_ore": 3
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 830,
+          "metal": 20,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1125,
+        "mine": 4789,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1125,
+        "mine": 4789,
+        "transfer": 94,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.623,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.316,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "2d6ffcc76a5d754d395c49a13b260be7a8bbc7bba7d7b3796aa49c365cf9736d",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-23/attempt-1/replay.json",
+      "stderr_dir": "memory/case-23/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-23",
+      "map_seed": 364472903,
+      "learner_seat": 0,
+      "opponent_seed": 1,
+      "variant": "no_memory",
+      "winner": 1,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 2672,
+      "opponent_tp": 5108,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 0,
+          "metal": 960,
+          "raw_ice": 0,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 830,
+          "metal": 20,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 765,
+        "mine": 5147,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 765,
+        "mine": 5147,
+        "transfer": 99,
+        "build": 1,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 1.622,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 0.307,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "e40382edf77a9e616a22205bb0effe41a9f156f77964359652a3da08e3692c43",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-23/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-23/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-24",
+      "map_seed": 375145186,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 5448,
+      "opponent_tp": 5588,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 3,
+          "metal": 400,
+          "raw_ice": 2,
+          "raw_ore": 0
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 550,
+          "metal": 28,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1716,
+        "mine": 3737,
+        "transfer": 118,
+        "build": 19,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1716,
+        "mine": 3737,
+        "transfer": 118,
+        "build": 19,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.132,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.472,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "f2139344fd35de4039d92b030c1c0ae75bca2e8faf74d8a26b645f979b3fcf99",
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335",
+      "replay": "memory/case-24/attempt-1/replay.json",
+      "stderr_dir": "memory/case-24/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    },
+    {
+      "case_id": "case-24",
+      "map_seed": 375145186,
+      "learner_seat": 1,
+      "opponent_seed": 0,
+      "variant": "no_memory",
+      "winner": 0,
+      "outcome": "L",
+      "steps": 1024,
+      "termination": "step_limit",
+      "learner_tp": 3624,
+      "opponent_tp": 5804,
+      "learner_stage": 3,
+      "opponent_stage": 3,
+      "resources": {
+        "learner": {
+          "energy": 500,
+          "water": 5,
+          "metal": 797,
+          "raw_ice": 0,
+          "raw_ore": 4
+        },
+        "opponent": {
+          "energy": 500,
+          "water": 580,
+          "metal": 28,
+          "raw_ice": 0,
+          "raw_ore": 0
+        }
+      },
+      "issued": {
+        "move": 1486,
+        "mine": 4426,
+        "transfer": 96,
+        "build": 2,
+        "spawn": 4
+      },
+      "confirmed": {
+        "move": 1486,
+        "mine": 4426,
+        "transfer": 96,
+        "build": 2,
+        "spawn": 4
+      },
+      "frozen": {},
+      "timing": {
+        "player_0": {
+          "max_step_s": 0.294,
+          "overage_left_s": 60.0
+        },
+        "player_1": {
+          "max_step_s": 1.697,
+          "overage_left_s": 60.0
+        }
+      },
+      "replay_sha256": "68f01da5a83c265c0cad5aa4e80a03213794b99762c074ff63292a94cc5c264a",
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f",
+      "replay": "no_memory/case-24/attempt-1/replay.json",
+      "stderr_dir": "no_memory/case-24/attempt-1",
+      "attempts": [],
+      "stderr_bytes": {
+        "player_0.log": 0,
+        "player_1.log": 0
+      }
+    }
+  ],
+  "errors": []
+}
