@@ -1,11 +1,11 @@
 # Assignment acceptance evidence
 
-Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md) and [Stage 02](stages/02.md). The numeric IDs follow the local plan.
+Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md), [Stage 02](stages/02.md) and [Stage 03](stages/03.md). The numeric IDs follow the local plan.
 
 | Gate | Final criterion | Status and evidence |
 | --- | --- | --- |
-| A01 | Trained neural inference | NOT RUN |
-| A02 | Neural spatial extractor | NOT RUN. The spatial input schema and its tests passed. [Stage 01](stages/01.md) |
+| A01 | Trained neural inference | NOT RUN. Neural selection intervention and kit parity passed with debug weights. [Stage 03](stages/03.md) |
+| A02 | Neural spatial extractor | NOT RUN. Spatial input, circular CNN and gradient checks passed. [Stage 03](stages/03.md) |
 | A03 | Movement in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
 | A04 | Mining in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
 | A05 | Transfers in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |

@@ -1,0 +1,76 @@
+[
+  {
+    "seed": 39,
+    "steps": 96,
+    "winner": 1,
+    "ranks": [
+      1,
+      0
+    ],
+    "rewards": [
+      0.0,
+      1.0
+    ],
+    "teams": [
+      {
+        "stage": 1,
+        "tp": 96,
+        "alive": true
+      },
+      {
+        "stage": 1,
+        "tp": 96,
+        "alive": true
+      }
+    ],
+    "frozen": {},
+    "timing": {
+      "player_0": {
+        "max_step_s": 1.474,
+        "overage_left_s": 60.0
+      },
+      "player_1": {
+        "max_step_s": 0.19,
+        "overage_left_s": 60.0
+      }
+    },
+    "replay": "replays/project-stage-03/seat-0.json"
+  },
+  {
+    "seed": 40,
+    "steps": 96,
+    "winner": 0,
+    "ranks": [
+      0,
+      1
+    ],
+    "rewards": [
+      1.0,
+      0.0
+    ],
+    "teams": [
+      {
+        "stage": 1,
+        "tp": 96,
+        "alive": true
+      },
+      {
+        "stage": 1,
+        "tp": 96,
+        "alive": true
+      }
+    ],
+    "frozen": {},
+    "timing": {
+      "player_0": {
+        "max_step_s": 0.156,
+        "overage_left_s": 60.0
+      },
+      "player_1": {
+        "max_step_s": 1.369,
+        "overage_left_s": 60.0
+      }
+    },
+    "replay": "replays/project-stage-03/seat-1.json"
+  }
+]

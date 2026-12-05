@@ -19,3 +19,5 @@ The held-out [case manifest](configs/held_out.json) reserves 24 unique seeds and
 The [observation schema](docs/observations.md) describes the 28 map planes, global and per-rover inputs, and match-local terrain memory. [Stage 01 results](artifacts/stages/01.md)
 
 The [macro action schema](docs/actions.md) describes the candidate masks, feature tensor, routing and shared resolver. Profile the action path with `.venv/bin/python -m project.scripts.profile_planner --seed 91 --teams 4 --seat 3 --buildings 23 --ticks 100`. [Stage 02 results](artifacts/stages/02.md)
+
+The [shared policy](docs/policy.md) documents the model, masked categorical action selection and CPU checkpoint format. [Stage 03 results](artifacts/stages/03.md)
