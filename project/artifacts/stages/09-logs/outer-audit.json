@@ -1,0 +1,54 @@
+{
+  "status": "verified",
+  "outer_zip_sha256": "7a53bb12bed0db3e60870f4f4eb5054aed441fef897917b5398e3dc43b954b7c",
+  "outer_zip_bytes": 5048435,
+  "outer_file_count": 122,
+  "agent_sha256": "ef8d45c088bbe2c24708159feb9d9f31d54f5769d066fa9fad2cb2600a38df99",
+  "docker_image_id": "sha256:dfed2f99d3fe2d8ef45d51b6af7bd3a6147f4d73d6cf5b49bc1ee2adf4f2307d",
+  "report_and_slide_checks": {
+    "report_pages": 2,
+    "presentation_slides": 6,
+    "pptx_pdf_text_agrees": true,
+    "timed_slide_notes": 6,
+    "embedded_video_exact": true,
+    "decoded_video_frames": 719,
+    "decoded_video_duration_s": 28.76,
+    "tournament": "Tournament: I do not enter"
+  },
+  "replay_checks": {
+    "official_matches": 48,
+    "distinct_seeds": 24,
+    "memory": {
+      "wins": 2,
+      "losses": 22,
+      "draws": 0
+    },
+    "no_memory": {
+      "wins": 4,
+      "losses": 20,
+      "draws": 0
+    },
+    "action_proof": {
+      "move": 2215,
+      "mine": 3174,
+      "transfer": 188,
+      "build": 23,
+      "spawn": 4
+    }
+  },
+  "training_checks": {
+    "memory": {
+      "steps": 24576,
+      "optimizer_steps": 384,
+      "selected_steps": 16384,
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335"
+    },
+    "no_memory": {
+      "steps": 24576,
+      "optimizer_steps": 384,
+      "selected_steps": 8192,
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f"
+    }
+  },
+  "course_upload_size_limit": null
+}

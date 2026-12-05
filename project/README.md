@@ -29,3 +29,5 @@ The [paired experiment](docs/experiments.md) trained memory and no-memory varian
 The [held-out evaluation](artifacts/stages/06.md) ran 48 official matches on 24 paired maps. The [evaluation artifacts](artifacts/evaluation) include all match results, paired analysis and a confirmed action-proof replay.
 
 The frozen memory kit passed the [official Docker validator](artifacts/stages/07.md). The [mini report](artifacts/presentation/mini_report.pdf), [six-slide deck](artifacts/presentation/presentation.pptx) and [replay clip](artifacts/presentation/replay_clip.mp4) use the measured held-out results.
+
+The [release audit](artifacts/stages/09.md) records the verified Moodle archive, exact nested ZIP, and independent checks. The local output is under `replays/project-stage-09/`.

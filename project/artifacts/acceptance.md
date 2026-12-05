@@ -1,6 +1,6 @@
 # Assignment acceptance evidence
 
-Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md), [Stage 02](stages/02.md), [Stage 03](stages/03.md), [Stage 04](stages/04.md), [Stage 05](stages/05.md), [Stage 06](stages/06.md), [Stage 07](stages/07.md) and [Stage 08](stages/08.md). The numeric IDs follow the local plan.
+Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md), [Stage 02](stages/02.md), [Stage 03](stages/03.md), [Stage 04](stages/04.md), [Stage 05](stages/05.md), [Stage 06](stages/06.md), [Stage 07](stages/07.md), [Stage 08](stages/08.md) and [Stage 09](stages/09.md). The numeric IDs follow the local plan.
 
 | Gate | Final criterion | Status and evidence |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Statuses below apply to the final assignment criteria. Stage-level checks are re
 | A09 | Substantive change and measured effect | PASS. Architecture and macro changes with a matched, negative held-out ablation. [Report](presentation/mini_report.pdf) |
 | A10 | Immutable wrappers in extracted kit | PASS. Extracted runtime copies match the pinned starter bytes. [Kit smoke](stages/07-logs/kit-smoke.json) |
 | A11 | Docker validator | PASS. The exact kit passed in both seats in the pinned Docker image with network disabled and resource caps. [Docker log](stages/07-logs/docker-validation.log) |
-| A12 | Implementation quality | NOT RUN. Observation and action suites passed and planner profiled. [Stage 02](stages/02.md) |
+| A12 | Implementation quality | PASS. Clean source suite, runtime source review and dependency closure. [Final audit](stages/09.md) |
 | A13 | Learning curves | PASS. Plots regenerated from both 24-episode matched training runs. [Plots](experiments/learning-curves.pdf) |
 | A14 | Full greedy held-out games | PASS. 24 distinct full matches, 12 per seat. [Stage 06](stages/06.md) |
 | A15 | Verified win rate | PASS. 2/24 wins, verified from official replays. [Stage 06](stages/06.md) |
@@ -29,7 +29,7 @@ Statuses below apply to the final assignment criteria. Stage-level checks are re
 | A23 | Tournament declaration | PASS. Student confirmed opting out. [Presentation PDF](presentation/presentation.pdf) |
 | A24 | Attendance | PREPARED. The student presents using the checked deck and rehearsal notes. [Notes](presentation/presenter-notes.md) |
 | A25 | NEPTUN-named standalone agent ZIP | PASS. NEPTUN-named standalone ZIP, 123,542 bytes, passed official Docker validation. [Stage 07](stages/07.md) |
-| A26 | Moodle ZIP | NOT RUN |
-| A27 | Provenance and authentic training history | NOT RUN. [Upstream attribution recorded](../docs/baseline.md). |
-| A28 | Release reproducibility | NOT RUN. Source, weights, settings and untouched held-out seed list frozen. [Freeze](frozen/manifest.json) |
-| A29 | Student upload | NOT RUN |
+| A26 | Moodle ZIP | PASS. Extracted 122 members and verified the exact nested Docker-validated kit. [Outer audit](stages/09-logs/outer-audit.json) |
+| A27 | Provenance and authentic training history | PASS. Upstream attribution, assistance disclosure, actual run history and lineage inspected. [Final audit](stages/09.md) |
+| A28 | Release reproducibility | PASS. Frozen source, two checkpoints, isolated held-out cases and extraction smoke independently checked. [Final audit](stages/09.md) |
+| A29 | Student upload | PENDING. The student uploads the verified outer ZIP to Moodle. [Final audit](stages/09.md) |

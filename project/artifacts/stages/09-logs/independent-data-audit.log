@@ -1,0 +1,37 @@
+{
+  "held_out": {
+    "official_matches": 48,
+    "distinct_seeds": 24,
+    "memory": {
+      "wins": 2,
+      "losses": 22,
+      "draws": 0
+    },
+    "no_memory": {
+      "wins": 4,
+      "losses": 20,
+      "draws": 0
+    },
+    "action_proof": {
+      "move": 2215,
+      "mine": 3174,
+      "transfer": 188,
+      "build": 23,
+      "spawn": 4
+    }
+  },
+  "training": {
+    "memory": {
+      "steps": 24576,
+      "optimizer_steps": 384,
+      "selected_steps": 16384,
+      "weights_sha256": "8a4ad475b48a7e7a09eaa0ff7b11d019581040dc27937a0e06d5c6ebabdd4335"
+    },
+    "no_memory": {
+      "steps": 24576,
+      "optimizer_steps": 384,
+      "selected_steps": 8192,
+      "weights_sha256": "103a03951db4eaeffcb1be0c4bde19569ef0167cfa83dbbdc6021eada861f55f"
+    }
+  }
+}
