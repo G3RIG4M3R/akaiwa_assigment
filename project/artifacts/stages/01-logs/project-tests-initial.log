@@ -1,0 +1,34 @@
+.F...................                                                    [100%]
+=================================== FAILURES ===================================
+_______________ test_globals_safe_rover_slots_and_original_input _______________
+
+public_obs = ({'terrain': array([[-1, -1, -1, ..., -1, -1, -1],
+       [-1, -1, -1, ..., -1, -1, -1],
+       [-1, -1, -1, ..., -1, ...
+        [-1, -1, -1]]], dtype=int16), ...}, {'map_size': 32, 'max_steps': 1024, 'num_teams': 4, 'max_units': 16, ...})
+
+    def test_globals_safe_rover_slots_and_original_input(public_obs):
+        raw, p = public_obs
+        before = copy.deepcopy(raw)
+        f = ObservationEncoder("player_2", p).encode(raw)
+        g = dict(zip(GLOBAL_FEATURES, f.global_features))
+        assert f.observation.seat == 2
+        assert f.observation.teams_tp.tolist() == [245, 3, 5, 900]
+        assert g["own_stage"] == pytest.approx(2 / 3)
+        assert g["rival_max_stage"] == 1
+        assert g["rivals_alive"] == pytest.approx(2 / 3)
+        assert g["energy"] == 0.5
+        assert g["raw_ice"] == g["raw_ore"] == 1
+        assert g["own_rovers"] == 2 / 16
+        assert g["atmo"] == pytest.approx(1 / 24)
+        assert np.flatnonzero(f.alive).tolist() == [0, 5]
+        assert not f.positions[~f.alive].any()
+        assert not f.rover_features[~f.alive].any()
+        features = dict(zip(ROVER_FEATURES, f.rover_features[0]))
+>       assert features["hp"] == features["ice"] * 10 == features["alive"] == 1
+E       assert np.float32(1.0) == (np.float32(1.0) * 10)
+
+project/tests/test_observation.py:124: AssertionError
+=========================== short test summary info ============================
+FAILED project/tests/test_observation.py::test_globals_safe_rover_slots_and_original_input
+1 failed, 20 passed in 0.49s

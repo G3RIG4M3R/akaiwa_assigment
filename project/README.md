@@ -15,3 +15,5 @@ python3 -m venv .venv
 `project/kit/main.py` and `project/kit/kit.py` are immutable copies of the upstream protocol. Runtime modules are placed under `project/kit/core/`. Training, packaging and final validation are later stages. Keep hardware-specific PyTorch installs in separate virtual environments.
 
 The held-out [case manifest](configs/held_out.json) reserves 24 unique seeds and balances seats. Map seed ranges are debug 0–99,999, training 100,000–199,999,999, development 200,000,000–299,999,999, and held-out 300,000,000–399,999,999, all inclusive. Draw duplicates are skipped. To regenerate the manifest, run `.venv/bin/python -m project.scripts.seeds` from the repository root. Keep the held-out cases unused until evaluation is frozen. Stage summaries and raw logs live under `project/artifacts/stages/`. Large debug replays live locally under the ignored `replays/` directory.
+
+The [observation schema](docs/observations.md) describes the 28 map planes, global and per-rover inputs, and match-local terrain memory. [Stage 01 results](artifacts/stages/01.md)
