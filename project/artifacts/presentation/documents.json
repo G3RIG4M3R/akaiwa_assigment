@@ -1,0 +1,13 @@
+{
+  "files_sha256": {
+    "mini_report.pdf": "e479edbf19cdf59e4f8248a87f80dc78e0745e36136188d4a016361ec73c2994",
+    "presentation.pdf": "abc6960cc250756b0c74f7ec10b2fec13d2bfad5969b021981aa260822eb6ead",
+    "presentation.pptx": "b273edd6dba16b2d5caee8d7200d85e055ea526fb7e7d45983a098e2c5dd3455",
+    "replay_clip.mp4": "39978b1b0da4d1a702c58be43018195c9170e9d5240d0d6deecd7887000daa2e",
+    "replay_still.png": "4cf743d355485a91008ba5f6c9c7585b88a103244bdaf1be96e2b053a64a0765"
+  },
+  "source_summary_sha256": "4f22b38f7b838dcb5d074e03114e13e0565a852820b33218d3bdf5186eb1bdc7",
+  "proof_replay_sha256": "00b72eb0013679d14983a4ffa3c5d1a87cb8bd99d79a5996d9a61036eda87043",
+  "tournament": "Tournament: I do not enter",
+  "docker_pass_at_render": true
+}

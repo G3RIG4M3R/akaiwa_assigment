@@ -1,0 +1,11 @@
+{
+  "viewer_url": "https://www.tamastheactual.com/akaiwa/",
+  "chromium": "159.0.8154.6",
+  "selected_replay_sha256": "00b72eb0013679d14983a4ffa3c5d1a87cb8bd99d79a5996d9a61036eda87043",
+  "seed": 343731577,
+  "steps_per_second": 25,
+  "first_step": 0,
+  "stop_label": "721 / 1024",
+  "webm_sha256": "24442aa929ddfbab556862f2e9a540e2f733cf6d37e52f6d17fd3fdfdd082164",
+  "webm_bytes": 6396107
+}
