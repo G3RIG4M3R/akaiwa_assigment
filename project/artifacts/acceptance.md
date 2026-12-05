@@ -1,21 +1,21 @@
 # Assignment acceptance evidence
 
-Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md) and [Stage 01](stages/01.md). The numeric IDs follow the local plan.
+Statuses below apply to the final assignment criteria. Stage-level checks are recorded in [Stage 00](stages/00.md), [Stage 01](stages/01.md) and [Stage 02](stages/02.md). The numeric IDs follow the local plan.
 
 | Gate | Final criterion | Status and evidence |
 | --- | --- | --- |
 | A01 | Trained neural inference | NOT RUN |
 | A02 | Neural spatial extractor | NOT RUN. The spatial input schema and its tests passed. [Stage 01](stages/01.md) |
-| A03 | Movement in final replay | NOT RUN |
-| A04 | Mining in final replay | NOT RUN |
-| A05 | Transfers in final replay | NOT RUN |
-| A06 | Construction in final replay | NOT RUN |
-| A07 | Spawning in final replay | NOT RUN |
+| A03 | Movement in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
+| A04 | Mining in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
+| A05 | Transfers in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
+| A06 | Construction in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
+| A07 | Spawning in final replay | NOT RUN. Controlled engine transition passed. [Stage 02](stages/02.md) |
 | A08 | Persistent state | NOT RUN. Terrain memory and ablation encoding tests passed. [Stage 01](stages/01.md) |
 | A09 | Substantive change and measured effect | NOT RUN. Source comparison complete in [baseline notes](../docs/baseline.md). |
 | A10 | Immutable wrappers in extracted kit | NOT RUN. Both runtime copies match the pinned starter bytes. [Source hashes](stages/00-logs/wrapper-sha256.log) |
 | A11 | Docker validator | BLOCKED. Docker executable unavailable. [Build attempt](stages/00-logs/docker-build.log) |
-| A12 | Implementation quality | NOT RUN |
+| A12 | Implementation quality | NOT RUN. Observation and action suites passed and planner profiled. [Stage 02](stages/02.md) |
 | A13 | Learning curves | NOT RUN |
 | A14 | Full greedy held-out games | NOT RUN. [24 balanced cases reserved](../configs/held_out.json). |
 | A15 | Verified win rate | NOT RUN |

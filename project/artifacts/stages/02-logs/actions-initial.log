@@ -1,0 +1,38 @@
+.........F................                                               [100%]
+=================================== FAILURES ===================================
+_______ test_reserves_footprints_moved_into_and_shared_metal_for_spawns ________
+
+    def test_reserves_footprints_moved_into_and_shared_metal_for_spawns():
+        s = Scenario()
+        s.rover(0, 9, 8)
+        s.rover(1, 11, 8)
+        s.building(0, 15, 15)
+        for x in range(9, 12):
+            s.tile(x, 8)
+        s.resources(metal=35, water=0, stage=1)
+        p = s.plan()
+        assert p.candidates[0][Macro.SOLAR].target == p.candidates[1][Macro.SOLAR].target == (10, 8)
+        joint = choose(p, {0: Macro.SOLAR, 1: Macro.SOLAR})
+        assert joint.units[0].tolist() == [A_BUILD_SOLAR, 1, 0]
+        assert not joint.units[1].any()
+        assert joint.rejections[0].reason == "construction footprint reserved"
+        assert np.flatnonzero(joint.spawn).tolist() == [0]
+
+        s.obs["step"] = 1
+        s.resources(metal=34, water=0, stage=1)
+        joint = choose(s.plan(), {0: Macro.SOLAR, 1: Macro.SOLAR})
+        assert not joint.units[0].any()
+        assert joint.units[1].tolist() == [A_BUILD_SOLAR, -1, 0]
+        assert not joint.spawn.any()
+
+        s.obs["sensor_mask"][10, 7] = False
+        s.obs["step"] = 2
+        p = s.plan()
+>       assert p.candidates[1][Macro.EXPLORE].action == (A_WEST, 0, 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'action'
+
+project/tests/test_actions.py:247: AttributeError
+=========================== short test summary info ============================
+FAILED project/tests/test_actions.py::test_reserves_footprints_moved_into_and_shared_metal_for_spawns
+1 failed, 25 passed in 0.58s

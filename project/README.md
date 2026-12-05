@@ -17,3 +17,5 @@ python3 -m venv .venv
 The held-out [case manifest](configs/held_out.json) reserves 24 unique seeds and balances seats. Map seed ranges are debug 0–99,999, training 100,000–199,999,999, development 200,000,000–299,999,999, and held-out 300,000,000–399,999,999, all inclusive. Draw duplicates are skipped. To regenerate the manifest, run `.venv/bin/python -m project.scripts.seeds` from the repository root. Keep the held-out cases unused until evaluation is frozen. Stage summaries and raw logs live under `project/artifacts/stages/`. Large debug replays live locally under the ignored `replays/` directory.
 
 The [observation schema](docs/observations.md) describes the 28 map planes, global and per-rover inputs, and match-local terrain memory. [Stage 01 results](artifacts/stages/01.md)
+
+The [macro action schema](docs/actions.md) describes the candidate masks, feature tensor, routing and shared resolver. Profile the action path with `.venv/bin/python -m project.scripts.profile_planner --seed 91 --teams 4 --seat 3 --buildings 23 --ticks 100`. [Stage 02 results](artifacts/stages/02.md)

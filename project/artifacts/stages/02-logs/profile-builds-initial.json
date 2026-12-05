@@ -1,0 +1,32 @@
+{
+  "seed": 91,
+  "seat": 3,
+  "teams": 4,
+  "ticks": 100,
+  "memory": true,
+  "own_rovers": 16,
+  "own_buildings": 23,
+  "available_build_candidates_total": 6400,
+  "timing_ms": {
+    "encode": {
+      "median": 0.673,
+      "p95": 0.784,
+      "max": 0.836
+    },
+    "plan": {
+      "median": 8.865,
+      "p95": 9.766,
+      "max": 15.161
+    },
+    "resolve": {
+      "median": 0.077,
+      "p95": 0.125,
+      "max": 0.842
+    },
+    "total": {
+      "median": 9.628,
+      "p95": 10.548,
+      "max": 15.938
+    }
+  }
+}
